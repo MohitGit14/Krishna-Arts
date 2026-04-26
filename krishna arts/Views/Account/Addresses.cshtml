@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "My Addresses";
+}
+
+<div class="shop-page-wrapper bg-light header-clearance min-vh-100 pb-5">
+    <div class="container py-4">
+        
+        <div class="row">
+            <!-- Sidebar Nav -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="bg-white rounded-3 shadow-sm p-4">
+                    <h5 class="serif-font mb-4">My Account</h5>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                        <li><a href="/product/OrderHistory" class="text-decoration-none text-dark d-flex align-items-center gap-2"><i class="far fa-file-alt text-muted" style="width: 20px;"></i> My Orders</a></li>
+                        <li><a href="/Account/Addresses" class="text-decoration-none fw-bold text-maroon d-flex align-items-center gap-2"><i class="fas fa-map-marker-alt" style="width: 20px;"></i> My Address</a></li>
+                        <li><a href="/product/Wishlist" class="text-decoration-none text-dark d-flex align-items-center gap-2"><i class="far fa-heart text-muted" style="width: 20px;"></i> Wishlist</a></li>
+                        <li><a href="/Home/Faq" class="text-decoration-none text-dark d-flex align-items-center gap-2"><i class="far fa-comments text-muted" style="width: 20px;"></i> Help & Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <div class="bg-white rounded-3 shadow-sm p-lg-5 p-4" style="min-height: 500px;">
+                    <h4 class="mb-4 pb-3 border-bottom" style="font-weight: 500;">Saved Addresses</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <!-- Dashed box trigger for Offcanvas (Uses the global version in _Layout) -->
+                            <a href="#" class="text-decoration-none" data-bs-toggle="offcanvas" data-bs-target="#addAddressSidebar" aria-controls="addAddressSidebar">
+                                <div class="card h-100 border-1 border-maroon border-dashed bg-transparent text-center transition-smooth" style="border-style: dashed; padding: 40px 20px; border-radius: 8px;">
+                                    <div class="card-body py-4 d-flex flex-column align-items-center justify-content-center">
+                                        <div class="mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 45px; height: 45px; background-color: var(--luxury-maroon);">
+                                            <i class="fas fa-plus text-white fs-5"></i>
+                                        </div>
+                                        <span class="text-dark" style="font-weight: 500; font-size: 1.1rem;">Add New Address</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* Dashed border utility */
+    .border-dashed { border-style: dashed !important; }
+    
+    .transition-smooth { transition: all 0.3s ease; }
+    .transition-smooth:hover { transform: translateY(-5px); border-color: var(--luxury-maroon) !important; }
+</style>

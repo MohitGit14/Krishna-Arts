@@ -1,0 +1,638 @@
+@model krishna_arts.ViewModels.ProductDetailViewModel
+@{
+    ViewData["Title"] = (Model?.Name ?? "Product Details") + " - Krishna Arts Boutique";
+    var primaryImage = Model?.Images.FirstOrDefault() ?? "/images/SAPP01AB6314_11.jpg";
+}
+
+@* Style moved to site.css *@
+
+<div class="shop-page-wrapper bg-white pt-4 min-vh-100 pb-5 mobile-sticky-wrapper">
+    <div class="container-fluid px-md-5">
+        <!-- Minimal Breadcrumbs (Matching Photo) -->
+        <nav class="mb-4" data-aos="fade-right">
+            <span class="text-uppercase text-muted small letter-spacing-1">HOME</span> 
+            <span class="mx-2 text-muted small">/</span> 
+            <span class="text-uppercase text-muted small letter-spacing-1">SAREES</span> 
+            <span class="mx-2 text-muted small">/</span> 
+            <span class="text-uppercase text-dark small fw-bold letter-spacing-1">@Model.Name</span>
+        </nav>
+
+        <div class="row g-5">
+            <!-- Left: Dual Column Gallery (As per photo) -->
+            <div class="col-lg-7">
+                <div class="row g-2 sticky-top" style="top: 190px; z-index: 10;">
+                    <!-- Vertical Thumbnails -->
+                    <div class="col-2 d-none d-lg-flex flex-column gap-2">
+                        @foreach (var img in Model.Images)
+                        {
+                            var thumbPath = img;
+                            if (!string.IsNullOrEmpty(thumbPath) && !thumbPath.StartsWith("/") && !thumbPath.StartsWith("http")) {
+                                thumbPath = "/images/" + thumbPath;
+                            }
+                            <div class="pdp-thumb-wrapper small-thumb" onclick="updateMainImage('@thumbPath', this)">
+                                <img class="w-100 h-100 object-fit-cover pdp-thumb" src="@thumbPath" 
+                                     onerror="this.onerror=null; this.src='/images/SAPP01AB6314_11.jpg';">
+                            </div>
+                        }
+                    </div>
+                    
+                    <!-- Main Dual View -->
+                    <div class="col-lg-10 col-12">
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6">
+                                <div class="catalog-img-container shadow-sm overflow-hidden position-relative" style="aspect-ratio: 2/3;">
+                                    @{
+                                        var mainImg1 = primaryImage;
+                                        if (!string.IsNullOrEmpty(mainImg1) && !mainImg1.StartsWith("/") && !mainImg1.StartsWith("http")) {
+                                            mainImg1 = "/images/" + mainImg1;
+                                        }
+                                    }
+                                    <img id="pdp-main-image-1" src="@mainImg1" class="w-100 h-100 object-fit-cover transition-smooth" onclick="openPdpZoom(this.src)"
+                                         onerror="this.onerror=null; this.src='/images/SAPP01AB6314_11.jpg';">
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-none d-md-block">
+                                <div class="catalog-img-container shadow-sm overflow-hidden position-relative" style="aspect-ratio: 2/3;">
+                                    @{
+                                        var mainImg2 = (Model.Images.Skip(1).FirstOrDefault() ?? primaryImage);
+                                        if (!string.IsNullOrEmpty(mainImg2) && !mainImg2.StartsWith("/") && !mainImg2.StartsWith("http")) {
+                                            mainImg2 = "/images/" + mainImg2;
+                                        }
+                                    }
+                                    <img id="pdp-main-image-2" src="@mainImg2" class="w-100 h-100 object-fit-cover transition-smooth" onclick="openPdpZoom(this.src)"
+                                         onerror="this.onerror=null; this.src='/images/SAPP01AB6314_11.jpg';">
+                                    <a href="javascript:void(0)" class="view-similar-btn bg-white bg-opacity-75 position-absolute bottom-0 start-0 m-3 rounded-pill px-3 py-1 shadow-sm small text-dark"><i class="fas fa-camera me-1"></i> VIEW SIMILAR</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Product Info (MATCHING PHOTO EXACTLY) -->
+            <div class="col-lg-5">
+                <div class="ps-lg-5 py-4">
+                    <!-- Category Label -->
+                    <span class="text-uppercase text-muted fw-bold mb-1 d-block letter-spacing-2" style="font-size: 0.75rem;">@(Model.CategoryName ?? "SAREES")</span>
+                    
+                    <!-- Main Title (Lowercase serif) -->
+                    <h1 class="text-dark mb-2 text-lowercase" style="font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: normal; line-height: 1.1; letter-spacing: -0.5px;">@Model.Name</h1>
+                    <p class="text-muted italic-font fs-6 mb-2" style="opacity: 0.8;">with Unstitched Blouse Piece</p>
+                    
+                    <!-- Interactive Masterpiece Rating -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <div class="interactive-stars text-warning cursor-pointer" style="font-size: 1.1rem;" id="pdpRatingWidget">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="far fa-star rating-star" data-value="@i" onclick="submitStorefrontRating(@Model.Id, @i)" onmouseover="highlightStars(@i)" onmouseout="resetStars()"></i>
+                                }
+                            </div>
+                            @if(Model.Rating > 0) {
+                                <span class="ms-2 text-dark fw-bold" id="pdpAverageRating">@Model.Rating.ToString("F1")</span>
+                                <span class="text-muted small">(@Model.Stock sold)</span>
+                            }
+                        </div>
+                        <div class="tiny-font text-muted letter-spacing-1 text-uppercase opacity-75" id="ratingPrompt">Rate this Masterpiece</div>
+                    </div>
+
+@* Style moved to site.css *@
+
+                    <script>
+                        let currentAvg = @Model.Rating.ToString("F1");
+                        
+                        function highlightStars(val) {
+                            const stars = document.querySelectorAll('.rating-star');
+                            stars.forEach((s, idx) => {
+                                if (idx < val) {
+                                    s.classList.remove('far');
+                                    s.classList.add('fas');
+                                } else {
+                                    s.classList.remove('fas');
+                                    s.classList.add('far');
+                                }
+                            });
+                        }
+
+                        function resetStars() {
+                            renderDefaultStars(currentAvg);
+                        }
+
+                        function renderDefaultStars(rating) {
+                            const stars = document.querySelectorAll('.rating-star');
+                            stars.forEach((s, idx) => {
+                                const starVal = idx + 1;
+                                if (rating >= starVal) {
+                                    s.classList.remove('far', 'fa-star-half-alt');
+                                    s.classList.add('fas', 'fa-star');
+                                } else if (rating >= starVal - 0.5) {
+                                    s.classList.remove('far', 'fa-star');
+                                    s.classList.add('fas', 'fa-star-half-alt');
+                                } else {
+                                    s.classList.remove('fas', 'fa-star-half-alt');
+                                    s.classList.add('far', 'fa-star');
+                                }
+                            });
+                        }
+
+                        function submitStorefrontRating(productId, val) {
+                            const prompt = document.getElementById('ratingPrompt');
+                            prompt.innerHTML = "<i class='fas fa-spinner fa-spin me-2'></i> Submitting...";
+                            
+                            $.post('/product/SubmitRating', { productId: productId, rating: val }, function(res) {
+                                if (res.success) {
+                                    prompt.innerHTML = "<span class='text-success fw-bold'><i class='fas fa-check-circle me-1'></i> Masterpiece Rated!</span>";
+                                    
+                                    // Update global average in memory so it doesn't reset on mouse-out
+                                    currentAvg = parseFloat(res.newRating);
+                                    
+                                    if (document.getElementById('pdpAverageRating')) {
+                                        document.getElementById('pdpAverageRating').innerText = res.newRating;
+                                    }
+                                    
+                                    // Lock the widget
+                                    document.getElementById('pdpRatingWidget').style.pointerEvents = 'none';
+                                    renderDefaultStars(currentAvg);
+                                } else {
+                                    prompt.innerText = res.message;
+                                }
+                            });
+                        }
+
+                        // Initial render
+                        document.addEventListener('DOMContentLoaded', () => renderDefaultStars(currentAvg));
+                    </script>
+                    
+                    <!-- Pricing Hub -->
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="fs-1 fw-bold text-dark">₹ @Model.Price.ToString("N0")</span>
+                        <div class="d-flex flex-column">
+                            @if (Model.OriginalPrice.HasValue && Model.OriginalPrice > Model.Price)
+                            {
+                                <span class="text-muted text-decoration-line-through small">₹ @Model.OriginalPrice?.ToString("N0")</span>
+                                <span class="badge bg-success bg-opacity-75 rounded-pill px-3 py-2 mt-1 small fw-bold text-white letter-spacing-1" style="background-color: #2e7d32 !important;">@(Model.DiscountPercentage)% OFF</span>
+                            }
+                        </div>
+                    </div>
+                    <span class="text-muted small d-block mb-4">Inclusive of all taxes</span>
+
+                    <!-- Stock Status -->
+                    <div class="@(Model.Stock > 0 ? "text-danger" : "text-muted") fw-bold mb-5 small text-uppercase letter-spacing-1">
+                        @if (Model.Stock > 0)
+                        {
+                            <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                            <span>Only @Model.Stock left in stock!</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger fs-5"><i class="fas fa-times-circle me-1"></i> OUT OF STOCK</span>
+                        }
+                    </div>
+
+                    <!-- Size Selection (MATCHING PHOTO CIRCLES) -->
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold text-dark small text-uppercase letter-spacing-1">Select Size</span>
+                            <a href="javascript:void(0)" onclick="showSizeChart()" class="text-dark small text-uppercase letter-spacing-1 fw-bold text-decoration-none border-bottom border-dark pb-1" style="font-size: 0.7rem;">SIZE CHART <i class="fas fa-chevron-right ms-1" style="font-size: 0.5rem;"></i></a>
+                        </div>
+                        <input type="hidden" id="selectedSize" name="Size" value="">
+                        <div class="d-flex gap-3">
+                            <label class="size-circle-option">
+                                <input type="radio" name="productSize" value="S" onchange="selectSizeDb(this, 'S')">
+                                <span class="qv-size-circle-btn">S</span>
+                            </label>
+                            <label class="size-circle-option">
+                                <input type="radio" name="productSize" value="M" onchange="selectSizeDb(this, 'M')">
+                                <span class="qv-size-circle-btn">M</span>
+                            </label>
+                            <label class="size-circle-option">
+                                <input type="radio" name="productSize" value="L" onchange="selectSizeDb(this, 'L')">
+                                <span class="qv-size-circle-btn">L</span>
+                            </label>
+                            <label class="size-circle-option">
+                                <input type="radio" name="productSize" value="XL" onchange="selectSizeDb(this, 'XL')">
+                                <span class="qv-size-circle-btn">XL</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Premium Color Selection Gallery (Myntra-Inspired) -->
+                    @if (Model.ColorVariants != null && Model.ColorVariants.Count > 1)
+                    {
+                        <div class="mb-5 pb-2">
+                            <div class="mb-3">
+                                <span class="fw-bold text-dark small text-uppercase letter-spacing-1">Select Color</span>
+                                <span class="ms-2 text-muted small fw-normal">@(Model.Color ?? "Solid")</span>
+                            </div>
+                            
+                            <div class="variant-scroll-wrapper shadow-none">
+                                <div class="d-flex gap-3 pb-2 variant-scroll-inner">
+                                    @foreach (var variant in Model.ColorVariants)
+                                    {
+                                        <a href="/product/Details/@variant.Id" class="variant-tile-link @(variant.IsCurrent ? "active" : "")">
+                                            <div class="variant-tile shadow-sm overflow-hidden border">
+                                                @{
+                                                    var swatchImg = variant.PrimaryImage;
+                                                    if (!string.IsNullOrEmpty(swatchImg) && !swatchImg.StartsWith("/") && !swatchImg.StartsWith("http")) {
+                                                        swatchImg = "/images/" + swatchImg;
+                                                    }
+                                                }
+                                                <img src="@swatchImg" alt="@variant.ColorName" class="w-100 h-100 object-fit-cover">
+                                                
+                                                @if (variant.IsCurrent)
+                                                {
+                                                    <div class="active-badge shadow-sm">
+                                                        <i class="fas fa-check"></i>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+@* Style moved to site.css *@
+
+                    <!-- Attributes List (MATCHING PHOTO VERTICAL) -->
+                    <div class="mb-5 d-flex flex-column gap-3 text-muted small border-top pt-4">
+                        <div class="d-flex gap-4">
+                            <span class="text-uppercase fw-bold text-dark" style="min-width: 80px; letter-spacing: 1px;">Craft</span>
+                            <span>@(Model.Fabric ?? "Handloom")</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="text-uppercase fw-bold text-dark" style="min-width: 80px; letter-spacing: 1px;">Fabric</span>
+                            <span>Premium Silk</span>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <span class="text-uppercase fw-bold text-dark" style="min-width: 80px; letter-spacing: 1px;">Color</span>
+                            <span>@(Model.Color ?? "Heritage")</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Row -->
+                    <div class="d-flex gap-3 align-items-center mt-5">
+                        <!-- Circular Wishlist -->
+                        <button class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 qv-wishlist-circle shadow-sm" style="width: 55px; height: 55px;" onclick="addToWishlistDb(@Model.Id, this)">
+                            <i class="@(Model.IsInWishlist ? "fas text-maroon" : "far") fa-heart fs-5"></i>
+                        </button>
+
+                        <!-- Hollow Add to Bag -->
+                        <button id="addToBagBtn" class="btn btn-outline-dark flex-grow-1 rounded-pill fw-bold letter-spacing-2 shadow-sm hvr-grow @(Model.Stock <= 0 ? "opacity-50 pe-none" : "")" 
+                                style="height: 55px;" onclick="addToCartDb(@Model.Id)" @(Model.Stock <= 0 ? "disabled" : "")>
+                            @(Model.Stock > 0 ? "ADD TO BAG" : "STOCKED OUT")
+                        </button>
+
+                        <!-- Solid Maroon Buy Now -->
+                        <button id="buyNowBtnDirect" class="btn bg-maroon text-white flex-grow-1 rounded-pill fw-bold letter-spacing-2 shadow-lg hvr-grow @(Model.Stock <= 0 ? "opacity-50 pe-none" : "")" 
+                                style="height: 55px;" onclick="buyNowDb(@Model.Id)" @(Model.Stock <= 0 ? "disabled" : "")>
+                            BUY NOW
+                        </button>
+                    </div>
+
+                    <!-- AI Studio Entry Point -->
+                    <div class="mt-4 anim-fade-up-delay-2">
+                        <a href="/AIVirtual/Studio?productId=@Model.Id" class="btn btn-outline-warning w-100 py-3 rounded-pill fw-bold letter-spacing-2 shadow-sm d-flex align-items-center justify-content-center gap-3" 
+                           style="border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.03);">
+                            <i class="fas fa-magic"></i>
+                            AI VIRTUAL TRY-ON
+                            <span class="badge bg-warning text-dark tiny-font ms-2">NEW</span>
+                        </a>
+                        <p class="text-center text-muted small mt-2 italic-font opacity-75">Visualize this masterpiece on yourself using our Couture AI</p>
+                    </div>
+
+                    <!-- Interactive Action Footer -->
+                    <div class="d-flex justify-content-between align-items-center pt-4 border-top mt-5 mb-2">
+                        <div class="d-flex gap-4">
+                            <a href="javascript:void(0)" class="text-decoration-none text-muted small hover-maroon d-flex align-items-center gap-2" onclick="toggleProductFeedback(this, 'love')">
+                                <i class="far fa-thumbs-up"></i> <span>Love This!</span>
+                            </a>
+                            <a href="javascript:void(0)" class="text-decoration-none text-muted small hover-maroon d-flex align-items-center gap-2" onclick="toggleProductFeedback(this, 'refuse')">
+                                <i class="far fa-thumbs-down"></i> <span>Not For Me</span>
+                            </a>
+                        </div>
+                        <a href="javascript:void(0)" class="text-maroon fs-5" title="Copy Product Link" onclick="shareProduct(@Model.Id, '@Model.Name.Replace("'", "\\'")')">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Size Chart Modal -->
+<div class="modal fade" id="sizeChartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-0 shadow-lg">
+            <div class="modal-header border-0 pb-0 shadow-sm p-4">
+                <h5 class="modal-title serif-font fs-3 text-maroon">SIZE GUIDE</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 p-md-5">
+                <div class="table-responsive">
+                    <table class="table align-middle text-center">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="py-3 letter-spacing-1">SIZE</th>
+                                <th class="py-3 letter-spacing-1">BUST</th>
+                                <th class="py-3 letter-spacing-1">WAIST</th>
+                                <th class="py-3 letter-spacing-1">HIP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="fw-bold">S</td><td>34-35</td><td>28-29</td><td>36-37</td></tr>
+                            <tr><td class="fw-bold">M</td><td>36-37</td><td>30-31</td><td>38-39</td></tr>
+                            <tr><td class="fw-bold">L</td><td>38-39</td><td>32-33</td><td>40-41</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Zoom Modal (Enhanced Premium Fix) -->
+<div class="modal fade" id="pdpZoomModal" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(12px);">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+            <!-- Distinct Visible Close Button -->
+            <div class="modal-header border-0 p-0 position-absolute top-0 end-0 m-4 z-5">
+                <button type="button" class="btn btn-dark rounded-circle d-flex align-items-center justify-content-center p-0 shadow-lg" 
+                        data-bs-dismiss="modal" style="width: 50px; height: 50px; border: 2px solid white;">
+                    <i class="fas fa-times fs-4"></i>
+                </button>
+            </div>
+            <div class="modal-body p-0 text-center" onclick="bootstrap.Modal.getInstance(document.getElementById('pdpZoomModal')).hide()">
+                <img id="pdp-zoom-img" src="" class="img-fluid rounded-3 shadow-2xl" style="max-height: 85vh; border: 4px solid white;">
+                <div class="mt-3 text-white small opacity-75 letter-spacing-2 text-uppercase">Click anywhere to close</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- RATINGS & REVIEWS SECTION (STRUCTURAL RESTORATION) -->
+<!-- ============================================================= -->
+<div class="container-fluid py-5 bg-light border-top mt-5 shadow-sm">
+    <div class="container py-lg-5">
+        <div class="row g-5">
+            <!-- Left Side: Patron Rating Summary -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    <h3 class="serif-font mb-4" style="color: #7B2B3E;">Ratings & Reviews</h3>
+                    
+                    <div class="d-flex align-items-center mb-5">
+                        <div class="display-4 fw-bold me-4" style="color: #333;">@Model.Rating.ToString("F1")</div>
+                        <div>
+                            <div class="text-warning fs-5 mb-1">
+                                @for(int i = 1; i <= 5; i++) {
+                                    <i class="@(i <= Math.Round(Model.Rating) ? "fas" : "far") fa-star"></i>
+                                }
+                            </div>
+                            <p class="text-muted small mb-0 letter-spacing-1">Based on @Model.Reviews.Count heritage reviews</p>
+                        </div>
+                    </div>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <button class="btn btn-outline-dark rounded-pill px-5 py-3 fw-bold letter-spacing-1 w-100 mb-3 transition-smooth hvr-grow" 
+                                style="border: 2px solid #7B2B3E; color: #7B2B3E; background-color: white;"
+                                onclick="$('#reviewFormSection').toggle(400)"
+                                onmouseover="this.style.backgroundColor='#7B2B3E'; this.style.color='white';"
+                                onmouseout="this.style.backgroundColor='white'; this.style.color='#7B2B3E';">
+                            RATE & REVIEW
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login?returnUrl=@Context.Request.Path" class="btn btn-outline-dark rounded-pill px-5 py-3 fw-bold letter-spacing-1 w-100 hvr-grow">
+                            LOGIN TO REVIEW
+                        </a>
+                    }
+                    <p class="text-center tiny-font text-muted italic-font mt-2">Only verified patrons can share their experience.</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Testimonials & Feedback Form -->
+            <div class="col-lg-8">
+                <!-- Review Submission Form (Premium Toggle) -->
+                <div id="reviewFormSection" class="bg-white rounded-4 shadow-lg p-4 p-md-5 mb-5" style="display:none; border-top: 5px solid #7B2B3E;">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-light">
+                        <h4 class="serif-font mb-0" style="color: #7B2B3E;">Your Masterpiece Feedback</h4>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="testimonial-stars fs-4 text-secondary d-flex gap-1" style="cursor: pointer;">
+                                <i class="far fa-star hvr-star" data-val="1"></i>
+                                <i class="far fa-star hvr-star" data-val="2"></i>
+                                <i class="far fa-star hvr-star" data-val="3"></i>
+                                <i class="far fa-star hvr-star" data-val="4"></i>
+                                <i class="far fa-star hvr-star" data-val="5"></i>
+                            </div>
+                            <input type="hidden" id="testimonialRating" value="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="tiny-font text-muted text-uppercase fw-bold letter-spacing-1 d-block mb-3">Rate your interaction with this Piece</label>
+                        <textarea id="testimonialComment" class="form-control rounded-4 p-3 border-light shadow-sm" rows="4" style="background: #fafafa; border: 1px solid #eee;" placeholder="Describe your experience with the craftsmanship, fit, and elegance..."></textarea>
+                    </div>
+
+                    <div class="text-end">
+                        <button class="btn text-white rounded-pill px-5 py-3 fw-bold letter-spacing-2 shadow-sm hvr-grow" 
+                                onclick="submitPatronReview(@Model.Id)" style="background: #7B2B3E; min-width: 200px;">
+                            PUBLISH REVIEW
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Verified Patron Feed -->
+                <div id="patronReviewsList" class="d-flex flex-column gap-5">
+                    @if (Model.Reviews.Any())
+                    {
+                        foreach (var review in Model.Reviews)
+                        {
+                            <div class="review-item anim-fade-up">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <div class="fw-bold serif-font fs-5 text-dark mb-1">@review.UserName</div>
+                                        <div class="text-warning small mb-2">
+                                            @for(int i = 1; i <= 5; i++) {
+                                                <i class="@(i <= review.Rating ? "fas" : "far") fa-star"></i>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="text-muted tiny-font">@review.CreatedAt.ToString("dd MMM yyyy")</div>
+                                </div>
+                                <p class="text-muted lh-lg italic-font mb-3" style="font-size: 0.95rem; border-left: 3px solid #eee; padding-left: 20px;">
+                                    "@review.Comment"
+                                </p>
+                                @if (review.IsVerified)
+                                {
+                                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-success bg-opacity-10 text-success fw-bold" style="font-size: 0.65rem; letter-spacing: 0.5px;">
+                                        <i class="fas fa-certificate"></i> VERIFIED PURCHASE
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 border rounded-4 bg-white shadow-sm" style="border: 2px dashed #eee !important;">
+                            <div class="opacity-25 mb-3">
+                                <i class="fas fa-quote-right fa-3x"></i>
+                            </div>
+                            <h5 class="serif-font text-muted mb-2">No reviews yet</h5>
+                            <p class="text-muted small italic-font mb-0">Be the first to share your experience with this creation.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Style moved to site.css *@
+
+@section Scripts {
+    <script>
+        // Tracking Recently Viewed Masterpiece
+        $(document).ready(function() {
+            const product = {
+                id: @Model.Id,
+                name: "@Model.Name",
+                price: "@Model.Price.ToString("N0")",
+                image: "@primaryImage"
+            };
+            
+            let recent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+            
+            // Remove if already exists to move to top
+            recent = recent.filter(p => p.id !== product.id);
+            
+            // Add to top
+            recent.unshift(product);
+            
+            // Keep only last 10
+            localStorage.setItem('recentlyViewed', JSON.stringify(recent.slice(0, 10)));
+        });
+
+        function updateMainImage(src, element) {
+            const featuredImg = document.getElementById('pdp-main-image-1');
+            featuredImg.style.opacity = '0.5';
+            setTimeout(() => {
+                featuredImg.src = src;
+                featuredImg.style.opacity = '1';
+                document.querySelectorAll('.pdp-thumb-wrapper').forEach(el => el.classList.remove('active'));
+                element.classList.add('active');
+            }, 150);
+        }
+
+        function selectSizeDb(input, size) {
+            const hiddenInput = document.getElementById('selectedSize');
+            if (hiddenInput) {
+                hiddenInput.value = size;
+            }
+        }
+
+        function showSizeChart() {
+            const chartModal = new bootstrap.Modal(document.getElementById('sizeChartModal'));
+            chartModal.show();
+        }
+
+        function openPdpZoom(src) {
+            const zoomModal = new bootstrap.Modal(document.getElementById('pdpZoomModal'));
+            document.getElementById('pdp-zoom-img').src = src;
+            zoomModal.show();
+        }
+
+        // --- PATRON TESTIMONIALS LOGIC ---
+        
+        // Star Selection Interaction
+        $('.testimonial-stars i').hover(function() {
+            const val = $(this).data('val');
+            $(this).prevAll().addBack().addClass('fas').removeClass('far');
+            $(this).nextAll().addClass('far').removeClass('fas');
+        }, function() {
+            const currentVal = $('#testimonialRating').val();
+            updateStarDisplay(currentVal);
+        });
+
+        $('.testimonial-stars i').click(function() {
+            const val = $(this).data('val');
+            $('#testimonialRating').val(val);
+            updateStarDisplay(val);
+        });
+
+        function updateStarDisplay(val) {
+            $('.testimonial-stars i').each(function() {
+                if ($(this).data('val') <= val) {
+                    $(this).addClass('fas active').removeClass('far');
+                } else {
+                    $(this).addClass('far').removeClass('fas active');
+                }
+            });
+        }
+
+        function submitPatronReview(productId) {
+            const rating = $('#testimonialRating').val();
+            const comment = $('#testimonialComment').val().trim();
+
+            if (rating == 0) {
+                alert("Please honor this masterpiece with a star rating.");
+                return;
+            }
+            if (!comment) {
+                alert("Please share your exquisite thoughts in the comment section.");
+                return;
+            }
+
+            // AJAX Submission
+            $.ajax({
+                url: '/product/SubmitReview',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    rating: rating,
+                    comment: comment,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(res) {
+                    if (res.success) {
+                        // Success Feedback
+                        const newReviewHtml = `
+                            <div class="mb-4 pb-4 border-bottom anim-fade-up bg-light p-3 rounded-4 shadow-sm">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="fw-bold fs-5 serif-font text-maroon">${res.userName}</div>
+                                    <div class="text-muted tiny-font">${res.date}</div>
+                                </div>
+                                <div class="mb-3 text-warning small">
+                                    ${Array(parseInt(rating)).fill('<i class="fas fa-star"></i>').join('')}
+                                    ${Array(5 - parseInt(rating)).fill('<i class="far fa-star"></i>').join('')}
+                                    <span class="ms-2 badge bg-primary text-white tiny-font">JUST PUBLISHED</span>
+                                </div>
+                                <p class="text-muted lh-lg italic-font">"${comment}"</p>
+                            </div>
+                        `;
+                        
+                        $('#patronReviewsList').prepend(newReviewHtml);
+                        $('#reviewFormSection').slideUp(500);
+                        $('#testimonialComment').val('');
+                        $('#testimonialRating').val(0);
+                        updateStarDisplay(0);
+                        
+                        // Update Overall Rating Display if needed
+                        // (Requires selecting the rating element in the header)
+                        
+                        alert(res.message);
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function() {
+                    alert("A technical disturbance occurred. Please try sharing your thoughts again shortly.");
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Luxury Gift Cards - Krishna Arts Boutique";
+}
+
+<div class="shop-page-wrapper bg-light pt-5 min-vh-100 pb-5">
+    <div class="container py-4">
+        <div class="row g-5 align-items-center">
+            <!-- Left Side: Card Preview -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="gift-card-preview border-0 rounded overflow-hidden shadow">
+                    <!-- Place the image you uploaded here -->
+                    <img src="/images/gift_card_banner.jpg" class="w-100" alt="Boutique Gift Card" style="object-fit: cover; object-position: center;" onerror="this.src='/images/gift_card_premium.png';">
+                </div>
+                <div class="mt-4 text-center px-4">
+                    <h4 class="serif-font mb-3">Krishna Arts Specialty Gift</h4>
+                    <p class="text-muted small lh-lg">Present your loved ones with the gift of choice from our hand-woven heritage collection. Valid for all online and boutique store purchases.</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Form -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="p-lg-5 p-4 bg-white shadow-soft rounded-4">
+                    <h2 class="serif-font mb-4">Give a Beautiful Gift</h2>
+                    
+                    <!-- Amount Selection -->
+                    <div class="mb-5">
+                        <label class="boutique-label mb-3 d-block">Select Card Amount</label>
+                        <div class="row g-3">
+                            <div class="col-6 col-sm-3">
+                                <button class="gift-amount-btn w-100 active">₹ 1,000</button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button class="gift-amount-btn w-100">₹ 2,000</button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button class="gift-amount-btn w-100">₹ 5,000</button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button class="gift-amount-btn w-100">₹ 10,000</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Form -->
+                    <form>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <label class="boutique-label">Recipient Name</label>
+                                    <input type="text" class="form-control boutique-input" placeholder="Enter name">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="boutique-label">Recipient Email</label>
+                                    <input type="email" class="form-control boutique-input" placeholder="Enter email">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="boutique-label">Occasion</label>
+                                    <select class="form-select boutique-input border-bottom">
+                                        <option>Birthday</option>
+                                        <option>Wedding</option>
+                                        <option>Anniversary</option>
+                                        <option>Traditional Celebration</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="boutique-label">Personal Message</label>
+                                    <textarea class="form-control boutique-input" rows="3" placeholder="Add a heartfelt message..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <button type="submit" class="btn bg-maroon text-white w-100 py-3 rounded-pill fw-bold letter-spacing-1 shadow-lg transition-smooth">
+                                PROCEED TO PAY <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

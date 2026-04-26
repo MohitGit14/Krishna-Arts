@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "FAQs";
+}
+
+<div class="container py-5 mt-5 bg-white min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-5">
+            <span class="text-uppercase text-muted fw-bold mb-2 d-block" style="letter-spacing: 2px;">SUPPORT</span>
+            <h1 class="serif-font display-4 text-dark mb-3">Frequently Asked Questions</h1>
+        </div>
+        
+        <div class="col-lg-8" style="line-height: 1.8; color: #555;">
+            <div class="accordion" id="faqAccordion">
+                <!-- FAQ 1 -->
+                <div class="accordion-item mb-3 border bg-light rounded overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-light fw-bold text-dark border-0 p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
+                            Do you ship internationally?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body bg-white p-4">
+                            Yes! Krishna Arts ships handloom sarees worldwide. International shipping usually takes 7-14 business days. Customs duties, if any, must be borne by the customer.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item mb-3 border bg-light rounded overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-light fw-bold text-dark border-0 collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            Can I return or exchange my Saree?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body bg-white p-4">
+                            We accept returns within 7 days of delivery only in the case of manufacturing defects or an incorrect shipment. Handloom items naturally feature minor irregularities which are signs of authentic craftsmanship, not defects.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item mb-3 border bg-light rounded overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-light fw-bold text-dark border-0 collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            Do the sarees come with a blouse piece?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body bg-white p-4">
+                            The majority of our sarees do come with matching unstitched blouse pieces (approximately 0.8 meters). If a saree does not include a blouse piece, it will be explicitly mentioned on the product page.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

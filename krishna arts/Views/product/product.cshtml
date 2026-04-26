@@ -1,0 +1,117 @@
+@using System.Data;
+@model DataTable
+
+@{
+    ViewData["Title"] = "Boutique Collection";
+}
+
+<!-- Boutique Header -->
+<section class="py-5 text-center bg-white border-bottom mb-5" data-aos="fade-down" style="padding: 8rem 0;">
+    <div class="container py-4">
+        <h6 class="text-uppercase letter-spacing-2 text-muted mb-3">Exquisite Heritage</h6>
+        <h1 class="display-3 serif-font mb-4">The Krishna Boutique</h1>
+        <p class="lead text-muted mx-auto lh-lg" style="max-width: 700px;">Explore our curated selection of hand-woven wonders, each a masterpiece of Indian textile tradition, bridging ancient looms with modern grace.</p>
+        <div class="mx-auto bg-accent mt-5" style="width: 60px; height: 2px;"></div>
+    </div>
+</section>
+
+<div class="container pb-5" style="margin-bottom: 100px;">
+    <div class="row g-5">
+        <!-- Minimal Sidebar (Filter) -->
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sticky-top" style="top: 120px;">
+                <div class="mb-5" data-aos="fade-right">
+                    <h6 class="text-uppercase letter-spacing-2 fw-bold mb-4 small">Shop By Craft</h6>
+                    <ul class="list-unstyled small text-muted lh-lg">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted transition-smooth hover-primary">Kanjeevaram Silk</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted transition-smooth hover-primary">Banarasi Handloom</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted transition-smooth hover-primary">Chanderi Silks</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-muted transition-smooth hover-primary">Cotton & Linens</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Boutique Area -->
+        <div class="col-lg-9">
+            <!-- 1. The Heritage Sample Collection (Always Professional) -->
+            <div class="mb-5" data-aos="fade-up">
+                <h6 class="text-uppercase letter-spacing-2 text-muted mb-4 small fw-bold">Signature Pieces</h6>
+                <div class="row g-4 pt-2">
+                    <!-- Sample 1: From User Image -->
+                    <div class="col-md-4 col-sm-6 mb-4">
+                        <div class="product-card">
+                            <div class="product-image-container mb-3 shadow-soft bg-light-pattern" style="height: 400px;">
+                                <img src="/images/SAPP01AB6314_11.jpg" class="product-image w-100 h-100" style="object-fit: cover;">
+                            </div>
+                            <div class="text-center">
+                                <h6 class="serif-font mb-1 fs-5">Block Print Floral</h6>
+                                <p class="text-primary fw-bold small text-uppercase">Signature Selection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sample 2: From User Image -->
+                    <div class="col-md-4 col-sm-6 mb-4">
+                        <div class="product-card">
+                            <div class="product-image-container mb-3 shadow-soft bg-light-pattern" style="height: 400px;">
+                                <img src="/images/SAPP01AB6314_11.jpg" class="product-image w-100 h-100" style="object-fit: cover;">
+                            </div>
+                            <div class="text-center">
+                                <h6 class="serif-font mb-1 fs-5">Indigo Geometric</h6>
+                                <p class="text-primary fw-bold small text-uppercase">Boutique Choice</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sample 3: Heritage Silk -->
+                    <div class="col-md-4 col-sm-6 mb-4">
+                        <div class="product-card">
+                            <div class="product-image-container mb-3 shadow-soft bg-light-pattern" style="height: 400px;">
+                                <img src="/images/SAIH01AC2165_1.webp" class="product-image w-100 h-100" style="object-fit: cover;">
+                            </div>
+                            <div class="text-center">
+                                <h6 class="serif-font mb-1 fs-5">Royal Banarasi</h6>
+                                <p class="text-primary fw-bold small text-uppercase">Festive Edit</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Dynamic Live Inventory Section -->
+            @if(Model != null && Model.Rows.Count > 0)
+            {
+                <div class="mt-5 pt-5 border-top" data-aos="fade-up">
+                    <h6 class="text-uppercase letter-spacing-2 text-muted mb-4 small fw-bold">Live Inventory Dashboard</h6>
+                    <div class="row g-4 pt-2">
+                        @foreach (DataRow dr in Model.Rows)
+                        {
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="product-card">
+                                    <div class="product-image-container mb-3 shadow-soft bg-light-pattern" style="height: 300px;">
+                                        @{
+                                            var imgPathLive = dr["pro_image"]?.ToString() ?? "";
+                                            if (!string.IsNullOrEmpty(imgPathLive) && !imgPathLive.StartsWith("/") && !imgPathLive.StartsWith("http"))
+                                            {
+                                                imgPathLive = "/images/" + imgPathLive;
+                                            }
+                                        }
+                                        <img src="@imgPathLive" 
+                                             class="product-image w-100 h-100" 
+                                             style="object-fit: cover;"
+                                             onerror="this.onerror=null; this.src='/images/SAPP01AB6314_11.jpg';">
+                                    </div>
+                                    <div class="text-center">
+                                        <h6 class="serif-font mb-1">@dr["pro_name"]</h6>
+                                        <span class="text-muted small">Live Store Piece</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

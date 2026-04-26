@@ -1,0 +1,103 @@
+@model List<krishna_arts.ViewModels.ProductListViewModel>
+
+@{
+    ViewData["Title"] = "New Arrivals - Krishna Arts Boutique";
+}
+
+<div class="shop-page-wrapper bg-light pt-4 min-vh-100">
+    <div class="container pb-5">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb-boutique mb-4" data-aos="fade-right">
+            <a href="/" class="text-decoration-none text-muted small">Home</a> 
+            <span class="mx-2 small text-muted">/</span> 
+            <span class="text-dark fw-bold small text-uppercase letter-spacing-1">New Arrivals</span>
+        </nav>
+
+        <!-- Page Header & Mobile Filter Toggle -->
+        <div class="shop-header-row d-flex justify-content-between align-items-end mb-4 border-bottom pb-4" data-aos="fade-up">
+            <div class="header-left">
+                <h1 class="display-5 serif-font mb-1 text-uppercase letter-spacing-2">NEW ARRIVALS</h1>
+                <p class="text-muted small text-uppercase letter-spacing-1 font-inter mb-0">Discover our latest handcrafted additions (@(Model?.Count ?? 0) pieces)</p>
+            </div>
+            
+            <div class="header-right d-flex align-items-center gap-3">
+                <!-- Mobile Filter Trigger -->
+                <button class="btn btn-outline-dark d-lg-none rounded-pill px-4 py-2 small fw-bold" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileFilterDrawer">
+                    <i class="fas fa-filter me-2"></i> FILTER
+                </button>
+
+                <div class="sort-dropdown-wrapper d-none d-md-flex align-items-center gap-3">
+                    <span class="small text-muted text-uppercase fw-bold letter-spacing-1">Sort By :</span>
+                    <div class="dropdown">
+                        <button class="btn border shadow-sm bg-white rounded-pill px-4 py-2 small fw-bold text-uppercase letter-spacing-1 dropdown-toggle" type="button" data-bs-toggle="dropdown" id="currentSortLabel">
+                            @(ViewBag.Sort == "price_low" ? "Price: Low to High" : ViewBag.Sort == "price_high" ? "Price: High to Low" : ViewBag.Sort == "discount_high" ? "Discount: Peak to Base" : "Newest First")
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-lg p-2 rounded-3 mt-2">
+                            <li><a class="dropdown-item py-2 rounded-2 small" href="javascript:void(0)" onclick="changeSort('newest', 'Newest First')">Newest First</a></li>
+                            <li><a class="dropdown-item py-2 rounded-2 small" href="javascript:void(0)" onclick="changeSort('price_low', 'Price: Low to High')">Price: Low to High</a></li>
+                            <li><a class="dropdown-item py-2 rounded-2 small" href="javascript:void(0)" onclick="changeSort('price_high', 'Price: High to Low')">Price: High to Low</a></li>
+                            <li><a class="dropdown-item py-2 rounded-2 small" href="javascript:void(0)" onclick="changeSort('discount_high', 'Discount: Peak to Base')">Discount: Peak to Base</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Filters Chips -->
+        @await Html.PartialAsync("Partials/_AppliedFiltersChips")
+
+        <div class="row g-4">
+            <!-- Desktop Sidebar Filters -->
+            <div class="col-lg-3 d-none d-lg-block transition-smooth" id="sidebarContainer">
+                @await Html.PartialAsync("Partials/_BoutiqueSidebar")
+            </div>
+
+            <!-- Product Grid -->
+            <div class="col-lg-9 transition-smooth" id="productGridContainer">
+                <!-- Show Filters Toggle (for Desktop) -->
+                <div class="d-none mb-4" id="showSidebarBtn">
+                    <button class="btn btn-dark rounded-pill px-4 py-2 small fw-bold">
+                        <i class="fas fa-filter me-2"></i> SHOW FILTERS
+                    </button>
+                </div>
+
+                <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 g-3 g-lg-5">
+                    @if(Model != null && Model.Count > 0)
+                    {
+                        foreach (var p in Model)
+                        {
+                            <div class="col">
+                                @await Html.PartialAsync("Partials/_ProductCard", p)
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h4 class="serif-font">No pieces found</h4>
+                            <p class="text-muted">Try adjusting your filters or search criteria.</p>
+                            <a asp-action="NewArrivals" class="btn btn-maroon rounded-pill px-5 py-2 mt-3">Reset Filters</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Filter Drawer (Offcanvas) -->
+<div class="offcanvas offcanvas-start border-0 shadow-lg" tabindex="-1" id="mobileFilterDrawer" aria-labelledby="mobileFilterDrawerLabel" style="width: 300px;">
+    <div class="offcanvas-header border-bottom py-4 bg-white">
+        <h5 class="offcanvas-title serif-font letter-spacing-2" id="mobileFilterDrawerLabel">REFINE SEARCH</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-4 bg-white" style="padding-bottom: 100px !important;">
+        @await Html.PartialAsync("Partials/_BoutiqueSidebar")
+    </div>
+    <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-white border-top" style="z-index: 10; box-shadow: 0 -10px 25px rgba(0,0,0,0.05);">
+        <button class="btn btn-maroon w-100 rounded-pill py-3 fw-bold text-uppercase letter-spacing-1 shadow" data-bs-dismiss="offcanvas">
+            Apply Selection
+        </button>
+    </div>
+</div>

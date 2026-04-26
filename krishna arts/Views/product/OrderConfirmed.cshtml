@@ -1,0 +1,102 @@
+@model krishna_arts.Models.Order
+@{
+    bool isCod = Model.PaymentMethod.Contains("Cash") || Model.PaymentMethod.Contains("COD");
+    ViewData["Title"] = isCod ? "Order Confirmed - Krishna Arts" : "Payment Successful - Krishna Arts";
+}
+
+<div class="min-vh-100 bg-light py-5">
+    <div class="container d-flex flex-column align-items-center justify-content-center">
+        <div class="order-confirmation-card bg-white shadow-premium rounded-5 overflow-hidden" style="max-width: 650px; width: 100%;">
+            <!-- Header Banner -->
+            <div class="bg-maroon text-white p-4 text-center">
+                <h2 class="serif-font mb-0 letter-spacing-1">@(isCod ? "Order Confirmed!" : "Payment Successful!")</h2>
+            </div>
+
+            <!-- Status Box -->
+            <div class="p-5">
+                <div class="alert alert-success border-0 rounded-4 p-4 mb-4 d-flex align-items-start gap-3">
+                    <div class="rounded-circle bg-white d-flex align-items-center justify-content-center mt-1" style="width: 40px; height: 40px; flex-shrink: 0;">
+                        <i class="fas fa-check text-success"></i>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-success fw-bold">@(isCod ? "Your order has been placed!" : "Your payment was successful!")</p>
+                        <p class="small mb-2 opacity-75">
+                            @(isCod 
+                                ? "Thank you for your order. Your heritage selection is now being curated for shipment. Total payment will be collected at the time of delivery." 
+                                : "Thank you for your order. Your transaction has been securely processed and your heritage piece is now being curated for shipment.")
+                        </p>
+                        <p class="small text-muted mb-3"><i class="fas fa-envelope-open-text me-2 text-maroon"></i> A confirmation email has been sent to your registered address.</p>
+                        <div class="text-success small fw-bold uppercase letter-spacing-1" style="font-size: 0.7rem;">
+                            Transaction ID: <span class="text-dark">#@Model.OrderCode</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Address Section (High Fidelity) -->
+                <div class="update-address-section border rounded-4 overflow-hidden mb-5">
+                    <button class="btn w-100 p-4 text-start d-flex justify-content-between align-items-center bg-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#addressForm">
+                        <span class="fw-bold"><i class="fas fa-map-marker-alt me-2 text-maroon"></i> Update Shipping Address</span>
+                        <i class="fas fa-chevron-down text-muted small transition-rotate"></i>
+                    </button>
+                    <div class="collapse" id="addressForm">
+                        <div class="p-4 bg-light border-top">
+                            <form asp-controller="Home" asp-action="UpdateOrderAddress" method="post">
+                                <input type="hidden" name="orderId" value="@Model.Id" />
+                                <div class="mb-3">
+                                    <textarea name="newAddress" class="form-control rounded-3 border-0 py-3 px-4 shadow-sm" rows="3" placeholder="Enter your updated shipping address...">@Model.ShippingAddress</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-maroon w-100 py-3 rounded-pill fw-bold text-uppercase letter-spacing-1">Confirm Order & Address</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Details Summary -->
+                <div class="mb-5">
+                    <h6 class="fw-bold uppercase mb-4 letter-spacing-2 text-muted" style="font-size: 0.75rem;">Heritage Details</h6>
+                    @foreach (var d in Model.OrderDetails)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                             <div class="d-flex align-items-center gap-3">
+                                <span class="bg-light px-2 py-1 rounded small fw-bold text-maroon">@d.Quantity ×</span>
+                                <div>
+                                    <span class="small fw-bold d-block">@d.Product?.Name</span>
+                                    <span class="text-muted tiny d-block">Size: @(d.Size ?? "Free Size")</span>
+                                </div>
+                            </div>
+                            <span class="small fw-bold">₹@((d.Price * d.Quantity).ToString("N0"))</span>
+                        </div>
+                    }
+                    <hr class="my-4 opacity-10">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-muted">@(isCod ? "Total Amount Due" : "Total Amount Paid")</span>
+                        <span class="fs-4 fw-bold text-maroon">₹@Model.TotalAmount.ToString("N0")</span>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex gap-3">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark rounded-pill py-3 flex-grow-1 fw-bold">Return Home</a>
+                    <a asp-controller="product" asp-action="OrderHistory" class="btn btn-maroon rounded-pill py-3 flex-grow-1 fw-bold">View History</a>
+                </div>
+            </div>
+        </div>
+        
+        <p class="mt-5 text-muted small">
+            <i class="fas fa-shield-alt me-2"></i> Secured by Krishna Arts Heritage Registry
+        </p>
+    </div>
+</div>
+
+<style>
+    .bg-maroon { background-color: #7B2B3E; }
+    .btn-maroon { background-color: #7B2B3E; color: white; transition: all 0.3s ease; }
+    .btn-maroon:hover { background-color: #632232; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(123, 43, 62, 0.3); }
+    .text-maroon { color: #7B2B3E; }
+    .shadow-premium { box-shadow: 0 15px 50px rgba(0,0,0,0.1) !important; }
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .uppercase { text-transform: uppercase; }
+    .transition-rotate { transition: transform 0.3s ease; }
+    button[aria-expanded="true"] .transition-rotate { transform: rotate(180deg); }
+</style>

@@ -1,0 +1,293 @@
+@model krishna_arts.ViewModels.AIVirtualStudioViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "AI Virtual Couture Studio";
+}
+
+<div class="ai-studio-wrapper py-5" style="background: #0a0a0a; min-height: 90vh; color: white;">
+    <div class="container py-lg-5">
+        <div class="text-center mb-5 anim-fade-up position-relative">
+            <!-- Studio Settings Toggle -->
+            <div class="position-absolute top-0 end-0">
+                <button class="btn btn-outline-secondary border-0 text-muted" onclick="$('#studioSettings').fadeToggle(300)">
+                    <i class="fas fa-cog fs-5 hvr-rotate"></i>
+                </button>
+                <div id="studioSettings" class="couture-card p-4 shadow-2xl text-start position-absolute end-0 mt-2 z-max" style="display:none; width: 300px; background: #1a1a1a; border: 1px solid #333 !important; z-index: 1050;">
+                    <h6 class="serif-font text-warning mb-3">Studio Settings</h6>
+                    <label class="tiny-font text-muted text-uppercase letter-spacing-1 mb-2">AI API Token</label>
+                    <input type="password" id="aiApiToken" class="form-control bg-dark border-secondary text-white small mb-3" placeholder="Enter Replicate Token...">
+                    <div class="form-check form-switch small">
+                        <input class="form-check-input" type="checkbox" id="liveMappingToggle">
+                        <label class="form-check-label text-muted" for="liveMappingToggle">Enable Live Face-Mapping</label>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="serif-font display-4 text-warning mb-2">AI Virtual Studio</h1>
+            <p class="letter-spacing-2 text-uppercase small opacity-75">Curating your heritage vision through Artificial Intelligence</p>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+            <!-- Left: Selection -->
+            <div class="col-lg-5 anim-fade-up-delay">
+                <div class="couture-card h-100 p-4 border-0 shadow-lg" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05) !important;">
+                    
+                    <!-- Toggle Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+                        <h4 class="serif-font mb-0">Selection</h4>
+                        <div class="btn-group btn-group-sm rounded-pill overflow-hidden" style="border: 1px solid rgba(255,255,255,0.1);">
+                            <button class="btn btn-outline-warning small py-1 px-3 active" id="btnShopProduct" onclick="toggleSelectionMode('shop')">SHOP</button>
+                            <button class="btn btn-outline-warning small py-1 px-3" id="btnCustomSaree" onclick="toggleSelectionMode('custom')">CUSTOM</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mode 1: Shop Masterpiece -->
+                    <div id="shopProductMode" class="text-center mb-4">
+                        <img src="@Model.ProductImage" class="img-fluid rounded-3 shadow-sm mb-3" style="max-height: 250px; border: 2px solid rgba(245, 158, 11, 0.3);">
+                        <h5 class="fw-bold">@Model.ProductName</h5>
+                        <p class="text-muted small">Boutique Masterpiece</p>
+                    </div>
+
+                    <!-- Mode 2: Custom Saree Upload -->
+                    <div id="customSareeMode" class="text-center mb-4 d-none">
+                        <div class="upload-zone p-4 rounded-4 text-center border-dashed position-relative mb-3" style="border: 2px dashed rgba(255,255,255,0.1);">
+                            <input type="file" id="customSareePhoto" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" style="cursor: pointer;" onchange="handleCustomSaree(this)">
+                            <div id="customSareePlaceholder">
+                                <i class="fas fa-tshirt fs-2 mb-2 opacity-50 text-warning"></i>
+                                <p class="tiny-font text-muted">Upload Custom Saree Image</p>
+                            </div>
+                            <img id="customSareePreview" class="img-fluid rounded-3 d-none shadow-sm" style="max-height: 200px; border: 2px solid #f59e0b;">
+                        </div>
+                        <h5 class="fw-bold">Your Masterpiece</h5>
+                        <p class="text-muted small italic-font">Upload any saree to see the magic</p>
+                    </div>
+
+                    <div class="border-top border-secondary pt-4">
+                        <h4 class="serif-font mb-4">Upload Your Portrait</h4>
+                        <div class="upload-zone p-5 rounded-4 text-center border-dashed position-relative" style="border: 2px dashed rgba(255,255,255,0.1); transition: all 0.3s ease;">
+                            <input type="file" id="patronPhoto" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" style="cursor: pointer;" onchange="handlePatronPhoto(this)">
+                            <div id="uploadPlaceholder">
+                                <i class="fas fa-user-circle fs-1 mb-3 opacity-50"></i>
+                                <p class="small text-muted">Click or drag your front-profile portrait here</p>
+                            </div>
+                            <img id="photoPreview" class="img-fluid rounded-4 d-none shadow-lg">
+                        </div>
+                        <p class="tiny-font text-muted mt-2 italic-font">* Your portrait will be used only for this AI curation and will not be stored permanently.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Actions -->
+            <div class="col-lg-2 d-flex align-items-center justify-content-center py-4 py-lg-0">
+                <div class="text-center">
+                    <button id="curateBtn" class="btn btn-warning rounded-circle shadow-lg hvr-grow d-flex align-items-center justify-content-center" 
+                            style="width: 80px; height: 80px; background: #f59e0b; border: none;" onclick="startAiCuration()">
+                        <i class="fas fa-magic fs-3 text-dark"></i>
+                    </button>
+                    <div class="mt-3 letter-spacing-2 small fw-bold text-warning">CURATE</div>
+                </div>
+            </div>
+
+            <!-- Right: Results -->
+            <div class="col-lg-5 anim-fade-up-delay-2">
+                <div class="couture-card h-100 p-4 border-0 shadow-lg d-flex flex-column align-items-center justify-content-center overflow-hidden" 
+                     style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05) !important; min-height: 400px;">
+                    
+                    <!-- Result Placeholder / Gallery -->
+                    <div id="resultPlaceholder" class="text-center opacity-25">
+                        <i class="fas fa-wand-sparkles fs-1 mb-3"></i>
+                        <p class="serif-font fs-5">Awaiting AI Visualization</p>
+                    </div>
+
+                    <!-- AI Result -->
+                    <div id="aiResultArea" class="d-none text-center w-100 h-100">
+                        <img id="finalVisualImage" src="" class="img-fluid rounded-3 shadow-2xl mb-4" style="border: 3px solid #f59e0b;">
+                        <h4 class="serif-font mb-3">Exquisite Match</h4>
+                        <div class="d-flex gap-3 justify-content-center">
+                            <button class="btn btn-outline-light rounded-pill px-4 py-2 small fw-bold" onclick="location.reload()"><i class="fas fa-redo me-2"></i> RETRY</button>
+                            <a href="/product/Details/@Model.ProductId" class="btn btn-warning rounded-pill px-4 py-2 small fw-bold text-dark shadow-lg">PURCHASE LOOK</a>
+                        </div>
+                    </div>
+
+                    <!-- Cinematic Loading -->
+                    <div id="loadingOverlay" class="d-none text-center p-5">
+                        <div class="spinner-border text-warning mb-4" role="status" style="width: 4rem; height: 4rem; border-width: 0.3em;"></div>
+                        <h4 class="serif-font text-warning animate-pulse">Curation in Progress...</h4>
+                        <p id="curationStatus" class="small text-muted letter-spacing-2 mt-3 text-uppercase">Analyzing Heritage Fabric</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<canvas id="fusionCanvas" class="d-none"></canvas>
+
+<style>
+    .border-dashed:hover { background: rgba(245, 158, 11, 0.05); border-color: #f59e0b !important; }
+    .animate-pulse { animation: pulse 2s infinite; }
+    @@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); }
+    .tiny-font { font-size: 0.65rem; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+</style>
+
+@section Scripts {
+    <script>
+        let curationInterval;
+        function updateStatusMsg(msg) {
+            const statusEl = document.getElementById('curationStatus');
+            if (statusEl) statusEl.innerText = msg;
+        }
+
+        function handlePatronPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#uploadPlaceholder').addClass('d-none');
+                    $('#photoPreview').attr('src', e.target.result).removeClass('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        let selectionMode = 'shop';
+        function toggleSelectionMode(mode) {
+            selectionMode = mode;
+            $('.btn-outline-warning').removeClass('active');
+            if (mode === 'shop') {
+                $('#btnShopProduct').addClass('active');
+                $('#shopProductMode').removeClass('d-none');
+                $('#customSareeMode').addClass('d-none');
+            } else {
+                $('#btnCustomSaree').addClass('active');
+                $('#shopProductMode').addClass('d-none');
+                $('#customSareeMode').removeClass('d-none');
+            }
+        }
+
+        function handleCustomSaree(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#customSareePlaceholder').addClass('d-none');
+                    $('#customSareePreview').attr('src', e.target.result).removeClass('d-none');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function startAiCuration() {
+            const photoInput = document.getElementById('patronPhoto');
+            if (!photoInput.files || !photoInput.files[0]) {
+                alert("Noble patron, please provide a portrait for curation.");
+                return;
+            }
+
+            const customSareeInput = document.getElementById('customSareePhoto');
+            if (selectionMode === 'custom' && (!customSareeInput.files || !customSareeInput.files[0])) {
+                alert("Please upload your custom saree masterpiece to continue.");
+                return;
+            }
+
+            $('#resultPlaceholder').addClass('d-none');
+            $('#loadingOverlay').removeClass('d-none');
+            $('#curateBtn').prop('disabled', true).addClass('opacity-50');
+
+            // Cinematic status messages
+            const statuses = [
+                "Establishing Gemini Link...",
+                "Analyzing Heritage Fabric...",
+                "Mapping Facial Geometry...",
+                "Synthesizing Photorealistic Vision..."
+            ];
+            let step = 0;
+            clearInterval(curationInterval);
+            curationInterval = setInterval(() => {
+                updateStatusMsg(statuses[step % statuses.length]);
+                step++;
+            }, 1000);
+
+            // AJAX Request
+            const formData = new FormData();
+            formData.append('productId', @Model.ProductId);
+            formData.append('userPhoto', photoInput.files[0]);
+            formData.append('apiToken', $('#aiApiToken').val());
+            formData.append('isLive', $('#liveMappingToggle').is(':checked'));
+            
+            if (selectionMode === 'custom') {
+                formData.append('customSaree', customSareeInput.files[0]);
+            }
+
+            $.ajax({
+                url: '/AIVirtual/GenerateVisualization',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    if (res.success) {
+                        if (res.isPolling) {
+                            // PROFESSIONAL GENERATIVE PATH: START POLLING
+                            pollPredictionStatus(res.predictionId);
+                        } else {
+                            // SIMULATION PATH: PERFORM FUSION
+                            finalizeCuration(res.resultImage);
+                        }
+                    } else {
+                        clearInterval(statusInterval);
+                        alert(res.message);
+                        resetStudio();
+                    }
+                },
+                error: function() {
+                    clearInterval(statusInterval);
+                    alert("A technical disturbance occurred in the AI Studio.");
+                    resetStudio();
+                }
+            });
+        }
+
+        function pollPredictionStatus(predictionId) {
+            const pollInterval = setInterval(() => {
+                $.get('/AIVirtual/CheckStatus', { predictionId: predictionId }, function(res) {
+                    updateStatusMsg(res.message);
+                    
+                    if (res.status === 'succeeded') {
+                        clearInterval(pollInterval);
+                        clearInterval(curationInterval);
+                        finalizeCuration(res.resultImage);
+                    } else if (res.status === 'failed') {
+                        clearInterval(pollInterval);
+                        clearInterval(curationInterval);
+                        alert("AI Curation failed to dream the vision.");
+                        resetStudio();
+                    }
+                });
+            }, 1500); // Poll faster (1.5s) for better responsiveness
+        }
+
+        function finalizeCuration(resultImage) {
+            const statusEl = document.getElementById('curationStatus');
+            if (statusEl) statusEl.innerText = "Revealing Masterpiece...";
+            
+            setTimeout(() => {
+                $('#loadingOverlay').addClass('d-none');
+                $('#finalVisualImage').attr('src', resultImage).css({
+                    'filter': 'contrast(1.02) saturate(1.05)',
+                    'border': '2px solid #f59e0b',
+                    'box-shadow': '0 0 50px rgba(245, 158, 11, 0.3)'
+                });
+                
+                $('#aiResultArea h4').text("Exquisite Heritage Match");
+                $('#aiResultArea').removeClass('d-none').addClass('anim-fade-up');
+            }, 800);
+        }
+
+        function resetStudio() {
+            $('#loadingOverlay').addClass('d-none');
+            $('#resultPlaceholder').removeClass('d-none');
+            $('#curateBtn').prop('disabled', false).removeClass('opacity-50');
+        }
+    </script>
+}

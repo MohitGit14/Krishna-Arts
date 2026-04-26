@@ -1,0 +1,94 @@
+@model List<krishna_arts.ViewModels.ProductListViewModel>
+@{
+    ViewData["Title"] = "My Wishlist - Krishna Arts Boutique";
+}
+
+<div class="shop-page-wrapper bg-light pt-4 min-vh-100">
+    <div class="container pb-5">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb-boutique" data-aos="fade-right">
+            <span>Home</span> <span class="mx-2">/</span> <span class="text-dark fw-bold">My Wishlist</span>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+            <div>
+                <h1 class="display-4 serif-font mb-2">MY WISHLIST</h1>
+                <span class="text-muted small text-uppercase letter-spacing-1" id="wishlist-count-span">@Model.Count Items</span>
+            </div>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <!-- Empty State -->
+            <div id="wishlist-empty-state" class="text-center py-5 my-5" data-aos="fade-up">
+                <div class="mb-4 text-muted" style="opacity: 0.2;">
+                    <i class="far fa-heart fa-5x"></i>
+                </div>
+                <h2 class="serif-font mb-3">Your wishlist is empty</h2>
+                <p class="text-muted mb-5">Save the pieces you love for later. Explore our heritage collections.</p>
+                <a href="/product/Sarees" class="btn bg-maroon text-white px-5 py-3 rounded-pill fw-bold letter-spacing-1 shadow-sm">
+                    EXPLORE COLLECTIONS
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Render Container -->
+            <div id="wishlist-render-container" class="row g-5">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4" data-aos="fade-up" id="wishlist-item-@item.Id">
+                        <div class="product-card">
+                            <div class="taneira-card-img mb-4 position-relative" style="height: 520px; overflow: hidden; border-radius: 40px !important;">
+                                <a asp-action="Details" asp-route-id="@item.Id">
+                                    <img src="@item.PrimaryImage" class="product-image w-100 h-100" style="object-fit: cover; transition: transform 0.6s ease;" alt="@item.Name" onerror="this.src='/images/SAPP01AB6314_11.jpg';">
+                                </a>
+                                <div class="shop-hover-tools">
+                                    <button class="shop-tool-btn" onclick="removeFromWishlist(@item.Id)" title="Remove from Wishlist">
+                                        <i class="far fa-trash-alt"></i>
+                                    </button>
+                                    <button class="shop-tool-btn" onclick="addToCartDb(@item.Id)" title="Add to Bag">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center px-2">
+                                <span class="product-label-main">@(item.CategoryName ?? "Designer Pieces")</span>
+                                <h6 class="serif-font mb-2 fs-5 text-dark">@item.Name</h6>
+                                <div class="product-price-container">
+                                    <span class="product-price-maroon fs-5">₹ @item.Price.ToString("N0")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function removeFromWishlist(productId) {
+            Swal.fire({
+                title: 'Remove Favorited Item?',
+                text: "Removing this piece from your wishlist.",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#7B2B3E',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Remove'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('/product/RemoveFromWishlist', { productId: productId }, function(res) {
+                        if(res.success) {
+                            location.reload();
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}

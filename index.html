@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Arts | Royal Heritage Saree Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --maroon: #4A0404; --gold: #D4AF37; --cream: #fffaf0; --text: #333; }
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior: smooth; }
+        body { background: #fff; color: var(--text); font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3, .brand { font-family: 'Cinzel Decorative', cursive; }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; padding: 1.2rem 5%; background: var(--maroon); display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 2px solid var(--gold); }
+        .brand { color: var(--gold); font-size: 1.5rem; text-decoration: none; font-weight: bold; letter-spacing: 2px; }
+        .nav-links a { color: var(--gold); text-decoration: none; font-size: 0.75rem; text-transform: uppercase; margin-left: 2rem; letter-spacing: 1px; font-weight: 600; }
+
+        /* Hero */
+        .hero { height: 85vh; background: linear-gradient(rgba(74, 4, 4, 0.8), rgba(74, 4, 4, 0.4)), url('https://images.unsplash.com/photo-1583394838336-acd977730f90?q=80&w=2000') center/cover; display: flex; align-items: center; padding: 0 10%; margin-top: 60px; }
+        .hero-content { max-width: 800px; color: #fff; }
+        .hero h2 { color: var(--gold); font-size: 1rem; border-left: 2px solid var(--gold); padding-left: 15px; margin-bottom: 1.5rem; font-family: 'Montserrat'; text-transform: uppercase; letter-spacing: 4px; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5rem); margin-bottom: 1.5rem; line-height: 1.1; }
+        .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; font-family: 'Playfair Display'; }
+        .btn { padding: 1rem 3rem; background: var(--gold); color: var(--maroon); text-decoration: none; font-weight: bold; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; display: inline-block; }
+        .btn:hover { background: #fff; transform: translateY(-3px); }
+
+        /* Sections */
+        section { padding: 100px 5%; text-align: center; }
+        .section-header { margin-bottom: 60px; }
+        .section-header h6 { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+        .section-header h2 { font-size: 3rem; color: var(--maroon); }
+
+        /* Products Mapping */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .card { background: #fff; border: 1px solid #eee; overflow: hidden; transition: 0.4s; position: relative; }
+        .card:hover { border-color: var(--gold); }
+        .card img { width: 100%; height: 380px; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+        .card-body { padding: 20px; text-align: left; }
+        .card-tag { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; font-weight: bold; margin-bottom: 5px; display: block; }
+        .card-title { font-family: 'Playfair Display'; font-size: 1.3rem; color: var(--maroon); margin-bottom: 10px; }
+        .price { font-weight: bold; color: var(--maroon); font-size: 1.1rem; }
+
+        /* Footer */
+        footer { background: var(--maroon); color: #fffaf0; padding: 80px 10% 40px; border-top: 4px solid var(--gold); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; text-align: left; margin-bottom: 60px; }
+        .footer-logo { color: var(--gold); font-size: 2rem; margin-bottom: 1.5rem; }
+        .footer-text { font-size: 0.95rem; color: rgba(255,250,240,0.6); line-height: 1.8; font-family: 'Playfair Display'; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 2rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-col ul { list-unstyled; list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; font-size: 0.85rem; color: rgba(255,250,240,0.6); }
+        .copyright { border-top: 1px solid rgba(212,175,55,0.1); padding-top: 30px; font-size: 0.75rem; color: var(--gold); display: flex; justify-content: space-between; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand">KRISHNA ARTS</a>
+        <div class="nav-links">
+            <a href="#collection">Sarees</a>
+            <a href="#collection">Kurtas</a>
+            <a href="#collection">Dress Materials</a>
+            <a href="#collection">Blouses</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h2>Heritage Excellence</h2>
+            <h1>The Imperial <br>Selection</h1>
+            <p>Step into a world where every handloom is a masterpiece of royal Rajasthani legacy. Preserving the majestic craft of centuries past.</p>
+            <a href="#collection" class="btn">Explore Catalog</a>
+        </div>
+    </header>
+
+    <section id="collection">
+        <div class="section-header">
+            <h6>Legacy Masterpieces</h6>
+            <h2>Imperial Collections</h2>
+        </div>
+        <div class="grid">
+            <!-- These match your website's main categories -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1610030469618-2e861a357731?q=80&w=1000" alt="Royal Sarees">
+                <div class="card-body">
+                    <span class="card-tag">Heritage Sarees</span>
+                    <h3 class="card-title">Royal Banarasi Silk</h3>
+                    <p class="price">View Collection</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1000" alt="Boutique Kurtas">
+                <div class="card-body">
+                    <span class="card-tag">Artisan Kurtas</span>
+                    <h3 class="card-title">Couture Weave Sets</h3>
+                    <p class="price">View Collection</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621149650337-33ea7cf60773?q=80&w=1000" alt="Dress Materials">
+                <div class="card-body">
+                    <span class="card-tag">Designer Boutique</span>
+                    <h3 class="card-title">Dress Materials</h3>
+                    <p class="price">View Collection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">KRISHNA ARTS</div>
+                <p class="footer-text">Preserving the majestic heritage of Rajasthani looms. Every thread tells a story of royal craftsmanship, passed down through the gilded halls of time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Heritage Lines</h4>
+                <ul>
+                    <li>Royal Banarasi</li>
+                    <li>Gilded Kanjeevarum</li>
+                    <li>Palace Handlooms</li>
+                    <li>Heritage Silk</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Concierge</h4>
+                <ul>
+                    <li>Track Acquisition</li>
+                    <li>Palace Shipping</li>
+                    <li>Returns & Exchange</li>
+                    <li>Contact the Scribe</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Krishna Arts Palace. Royal Heritage Sustained.</p>
+            <div>
+                <i data-lucide="instagram" style="margin-left: 15px; width: 18px;"></i>
+                <i data-lucide="facebook" style="margin-left: 15px; width: 18px;"></i>
+                <i data-lucide="mail" style="margin-left: 15px; width: 18px;"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

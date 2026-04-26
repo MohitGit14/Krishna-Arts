@@ -1,0 +1,66 @@
+@if (TempData["RecoveryEmail"] == null)
+{
+    <script>window.location.href = '/Account/ForgotPassword';</script>
+}
+
+@{
+    ViewData["Title"] = "Heritage Verification - Krishna Arts";
+    ViewData["HideHeaderFooter"] = true;
+}
+
+<div class="auth-portal-wrapper" style="background-image: url('/images/Golden-Cocoon_WebBanner.jpg');">
+    <div class="auth-portal-blur-bg"></div>
+    <div class="auth-portal-overlay"></div>
+    
+    <div class="auth-glass-card anim-reveal">
+        <a href="/Account/ForgotPassword" class="auth-close-btn" title="Back">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <div class="text-center mb-4">
+            <h1 class="auth-title-brand m-0">KRISHNA ARTS</h1>
+            <p class="auth-subtitle-brand m-0">Heritage Boutique</p>
+        </div>
+
+        <div class="mb-4 text-center">
+            <h2 class="serif-font fw-bold mb-1" style="font-size: 1.8rem;">Identify Yourself</h2>
+            <p class="small" style="color: rgba(255,255,255,0.65);">Verify your registered contact details to restore access.</p>
+        </div>
+
+        <div asp-validation-summary="All" class="alert alert-danger small mb-4 rounded-3 p-3 anim-shake bg-danger border-0 text-white" style="display:none; --bs-bg-opacity: .4; backdrop-filter: blur(10px);"></div>
+
+        <form asp-controller="Account" asp-action="VerifyIdentity" method="post">
+            @Html.AntiForgeryToken()
+            
+            <div class="rajwadi-input-group mb-4">
+                <label for="lastFourDigits" class="rajwadi-label">Last 4 Digits of Registered Phone</label>
+                <input name="lastFourDigits" type="text" class="form-control text-center fw-bold" placeholder="e.g. 1234" maxlength="4" style="font-size: 1.5rem; letter-spacing: 5px;" required autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-rajwadi-cta w-100 mb-4">
+                Verify Connection
+            </button>
+            
+            <div class="text-center">
+                <a href="/Account/Login" class="auth-link-premium small fw-bold">Cancel Discovery</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            gsap.from(".anim-reveal", { y: 50, opacity: 0, duration: 1.2, ease: "power4.out" });
+            if ($('.validation-summary-errors li').length > 0) {
+                $('.alert-danger').show();
+                gsap.from(".anim-shake", { x: 10, repeat: 5, yoyo: true, duration: 0.1 });
+            }
+
+            // Auto-focus the input
+            $('input[name="lastFourDigits"]').focus();
+        });
+    </script>
+}

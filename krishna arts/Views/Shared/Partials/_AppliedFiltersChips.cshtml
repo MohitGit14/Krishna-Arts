@@ -1,0 +1,102 @@
+@using krishna_arts.ViewModels
+@using Microsoft.AspNetCore.Http
+@{
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Sarees";
+    var query = ViewContext.HttpContext.Request.Query;
+}
+
+<div class="filter-chip-bar mb-4" data-aos="fade-in">
+    @if (ViewBag.MinPrice != null || ViewBag.MaxPrice != null || !string.IsNullOrEmpty(ViewBag.Search) || (ViewBag.Fabrics != null && ((string[])ViewBag.Fabrics).Length > 0) || (ViewBag.Colors != null && ((string[])ViewBag.Colors).Length > 0) || ViewBag.MinDiscount != null)
+    {
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="text-muted small text-uppercase fw-bold letter-spacing-1 me-2">Applied Filters:</span>
+            
+            @if (ViewBag.MinPrice != null || ViewBag.MaxPrice != null)
+            {
+                var priceParams = new Dictionary<string, string>(query.Select(x => new KeyValuePair<string, string>(x.Key, x.Value.ToString()!)));
+                priceParams.Remove("minPrice");
+                priceParams.Remove("maxPrice");
+                var priceUrl = "?" + string.Join("&", priceParams.Select(x => $"{x.Key}={x.Value}"));
+
+                <span class="filter-chip">
+                    ₹@ViewBag.MinPrice - ₹@ViewBag.MaxPrice 
+                    <a href="@priceUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                </span>
+            }
+
+            @if (!string.IsNullOrEmpty(ViewBag.Search))
+            {
+                var searchParams = new Dictionary<string, string>(query.Select(x => new KeyValuePair<string, string>(x.Key, x.Value.ToString()!)));
+                searchParams.Remove("search");
+                var searchUrl = "?" + string.Join("&", searchParams.Select(x => $"{x.Key}={x.Value}"));
+
+                <span class="filter-chip">
+                    "@ViewBag.Search"
+                    <a href="@searchUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                </span>
+            }
+
+            @if (ViewBag.Fabrics != null)
+            {
+                foreach (var fabric in (string[])ViewBag.Fabrics)
+                {
+                    // Build URL excluding THIS fabric
+                    var fabricParams = query.Where(k => k.Key != "fabrics" || (k.Key == "fabrics" && !query["fabrics"].Contains(fabric)))
+                                           .SelectMany(x => x.Value.Select(v => $"{x.Key}={v}"));
+                    var fabricUrl = "?" + string.Join("&", fabricParams);
+
+                    <span class="filter-chip">
+                        @fabric
+                        <a href="@fabricUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                    </span>
+                }
+            }
+
+            @if (ViewBag.Colors != null)
+            {
+                foreach (var color in (string[])ViewBag.Colors)
+                {
+                    // Build URL excluding THIS color
+                    var colorParams = query.Where(k => k.Key != "colors" || (k.Key == "colors" && !query["colors"].Contains(color)))
+                                          .SelectMany(x => x.Value.Select(v => $"{x.Key}={v}"));
+                    var colorUrl = "?" + string.Join("&", colorParams);
+
+                    <span class="filter-chip">
+                        @color
+                        <a href="@colorUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                    </span>
+                }
+            }
+
+            @if (ViewBag.MinDiscount != null)
+            {
+                var discParams = new Dictionary<string, string>(query.Select(x => new KeyValuePair<string, string>(x.Key, x.Value.ToString()!)));
+                discParams.Remove("minDiscount");
+                var discUrl = "?" + string.Join("&", discParams.Select(x => $"{x.Key}={x.Value}"));
+
+                <span class="filter-chip">
+                    @ViewBag.MinDiscount% & Above
+                    <a href="@discUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                </span>
+            }
+
+            @if (ViewBag.RegionsSelected != null)
+            {
+                foreach (var region in (string[])ViewBag.RegionsSelected)
+                {
+                    // Build URL excluding THIS region
+                    var regionParams = query.Where(k => k.Key != "regions" || (k.Key == "regions" && !query["regions"].Contains(region)))
+                                            .SelectMany(x => x.Value.Select(v => $"{x.Key}={v}"));
+                    var regionUrl = "?" + string.Join("&", regionParams);
+
+                    <span class="filter-chip">
+                        @region
+                        <a href="@regionUrl" class="remove-chip text-decoration-none"><i class="fas fa-times-circle"></i></a>
+                    </span>
+                }
+            }
+
+            <a asp-action="@currentAction" class="clear-all-filters ms-3">Clear All</a>
+        </div>
+    }
+</div>

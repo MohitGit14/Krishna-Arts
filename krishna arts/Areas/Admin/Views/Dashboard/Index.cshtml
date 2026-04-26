@@ -1,0 +1,292 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Couture Command - Krishna Arts";
+}
+@model krishna_arts.ViewModels.AdminDashboardViewModel
+
+<div class="py-4 px-2">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-5 anim-fade-up">
+        <div>
+            <h1 class="serif-font display-4 mb-1" style="letter-spacing: -1px;">Manager Dashboard</h1>
+            <p class="text-white-50 small text-uppercase letter-spacing-2">Real-time performance of your boutique and orders</p>
+        </div>
+        <div class="d-none d-md-flex align-items-center gap-3">
+            @if (Model.SelectedDate.HasValue)
+            {
+                <a asp-action="Index" class="btn-admin-outline px-3 py-2 text-decoration-none" style="font-size: 0.75rem;">
+                    <i class="fas fa-times me-1"></i> Clear Selection
+                </a>
+            }
+            <div class="p-2 couture-card d-flex align-items-center gap-3">
+                <input type="date" id="dashboardDatePicker" class="admin-form-control py-1 px-2 border-0 bg-transparent text-white small" 
+                       value="@(Model.SelectedDate?.ToString("yyyy-MM-dd"))"
+                       onchange="window.location.href='?date=' + this.value"
+                       style="font-size: 0.75rem; cursor: pointer; outline: none;" />
+                <div class="stat-icon m-0" style="background:rgba(168, 48, 80, 0.1); width: 32px; height: 32px;">
+                    <i class="fas fa-calendar-alt" style="color:var(--admin-accent); font-size: 0.8rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.SelectedDate.HasValue)
+    {
+        <div class="alert mb-5 anim-fade-up" style="background: rgba(123, 43, 62, 0.1); border: 1px solid rgba(123, 43, 62, 0.2); border-left: 4px solid var(--admin-accent); color: white;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="serif-font mb-1 text-uppercase letter-spacing-2" style="font-size: 0.7rem; color: var(--admin-accent);">Active Filter Applied</h6>
+                    <p class="mb-0 small opacity-75">Viewing sales and orders for <strong>@Model.SelectedDate.Value.ToString("dd MMMM, yyyy")</strong></p>
+                </div>
+                <div class="d-flex gap-4 text-end">
+                    <div>
+                        <div class="tiny-font text-muted text-uppercase letter-spacing-1">Daily Sales</div>
+                        <div class="fw-bold text-admin-accent">₹@Model.DailyRevenue?.ToString("N0")</div>
+                    </div>
+                    <div>
+                        <div class="tiny-font text-muted text-uppercase letter-spacing-1">Daily Orders</div>
+                        <div class="fw-bold text-admin-accent">@Model.DailyOrders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Boutique Statistics Grid -->
+    <div class="row g-4 mb-5 anim-fade-up-delay">
+        <div class="col-sm-6 col-xl-3">
+            <div class="couture-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-label">Total Products</div>
+                    <i class="fas fa-gem text-admin-accent opacity-50"></i>
+                </div>
+                <div class="stat-value stat-pulse">@Model.TotalProducts</div>
+                <div class="text-white-50 small">Unique Boutique Items</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="couture-card" style="border-top-color: #fbbf24 !important;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-label">Total Orders</div>
+                    <i class="fas fa-shopping-bag text-warning opacity-50"></i>
+                </div>
+                <div class="stat-value stat-pulse">@Model.TotalOrders</div>
+                <div class="text-white-50 small">Confirmed Orders</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="couture-card" style="border-top-color: #60a5fa !important;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-label">Total Customers</div>
+                    <i class="fas fa-users text-info opacity-50"></i>
+                </div>
+                <div class="stat-value stat-pulse">@Model.TotalUsers</div>
+                <div class="text-white-50 small">Registered Users</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="couture-card" style="border-top-color: #34d399 !important;">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-label">Total Revenue</div>
+                    <i class="fas fa-coins text-success opacity-50"></i>
+                </div>
+                <div class="stat-value stat-pulse" style="font-size: 1.8rem;">₹@Model.TotalRevenue.ToString("N0")</div>
+                <div class="text-white-50 small">Net Boutique Proceeds</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Performance Narrative (Graph) -->
+        <div class="col-12 anim-fade-up-delay-2">
+            <div class="couture-card" style="border-top-color: var(--admin-accent) !important; background: rgba(30, 41, 59, 0.4) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="serif-font mb-0 text-uppercase letter-spacing-1">Sales Performance</h5>
+                    <div class="tiny-font text-white-50 italic-font">Last 7 Operating Days</div>
+                </div>
+                <div style="height: 300px; width: 100%;">
+                    <canvas id="salesPerformanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Acquisitions Table -->
+        <div class="col-lg-8 anim-fade-up-delay-2">
+            <div class="admin-table shadow-premium border-0" style="background: rgba(30, 41, 59, 0.4) !important; backdrop-filter: blur(10px);">
+                <div class="px-4 py-4 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                    <h5 class="serif-font mb-0 text-uppercase letter-spacing-1">Recent Orders</h5>
+                    <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="btn-admin-outline py-1 px-3" style="font-size: 0.65rem;">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Order ID</th>
+                                <th>Customer</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th class="pe-4 text-end">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td class="ps-4"><span class="small text-admin-accent opacity-75 font-monospace">@order.OrderCode</span></td>
+                                    <td>
+                                        <div class="fw-bold text-white small">@order.UserName</div>
+                                    </td>
+                                    <td class="fw-bold">₹@order.TotalAmount.ToString("N0")</td>
+                                    <td>
+                                        <span class="badge-@order.Status.ToLower() py-1 px-2" style="font-size: 0.6rem;">@order.Status</span>
+                                    </td>
+                                    <td class="pe-4 text-end text-muted small">@order.CreatedDate.ToString("dd MMM")</td>
+                                </tr>
+                            }
+                            @if (!Model.RecentOrders.Any())
+                            {
+                                <tr><td colspan="5" class="text-center py-5 text-muted italic-font">Boutique floor is quiet. No recent transactions.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manager's Toolkit -->
+        <div class="col-lg-4 anim-fade-up-delay-2">
+            <div class="couture-card h-100" style="border-top-color: var(--admin-border) !important;">
+                <h5 class="serif-font mb-4 text-uppercase letter-spacing-1 border-bottom border-secondary pb-3">Manager's Toolkit</h5>
+                
+                <div class="d-flex flex-column gap-4 mt-4">
+                    <a asp-area="Admin" asp-controller="Products" asp-action="Create" class="text-decoration-none group">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4 transition-all hover:bg-white/5" style="background: rgba(255,255,255,0.03); border: 1px solid var(--admin-border);">
+                            <div class="stat-icon m-0" style="background:var(--admin-maroon); width: 45px; height: 45px;">
+                                <i class="fas fa-plus text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-white small text-uppercase letter-spacing-1">Add Product</div>
+                                <div class="text-white-50 tiny-font mt-1">Upload new boutique items</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Create" class="text-decoration-none">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4 transition-all hover:bg-white/5" style="background: rgba(255,255,255,0.03); border: 1px solid var(--admin-border);">
+                            <div class="stat-icon m-0" style="background:#4b5563; width: 45px; height: 45px;">
+                                <i class="fas fa-tags text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-white small text-uppercase letter-spacing-1">Manage Categories</div>
+                                <div class="text-white-50 tiny-font mt-1">Organize sections & looks</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="text-decoration-none">
+                        <div class="d-flex align-items-center gap-3 p-3 rounded-4 transition-all hover:bg-white/5" style="background: rgba(255,255,255,0.03); border: 1px solid var(--admin-border);">
+                            <div class="stat-icon m-0" style="background:#1e293b; width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.1);">
+                                <i class="fas fa-truck-loading text-white"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-white small text-uppercase letter-spacing-1">Order Management</div>
+                                <div class="text-white-50 tiny-font mt-1">Track deliveries & fulfillment</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="mt-5 pt-4 text-center">
+                    <p class="tiny-font text-white italic-font opacity-50">
+                        "Handweaving is the language of silk and heritage."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('salesPerformanceChart').getContext('2d');
+        
+        // Premium Gradient for luxurious look
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(123, 43, 62, 0.4)');
+        gradient.addColorStop(1, 'rgba(123, 43, 62, 0)');
+
+        const labels = @Html.Raw(Json.Serialize(Model.SalesTrend.Select(x => x.Label)));
+        const data = @Html.Raw(Json.Serialize(Model.SalesTrend.Select(x => x.Value)));
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Daily Revenue',
+                    data: data,
+                    borderColor: '#7B2B3E',
+                    borderWidth: 3,
+                    backgroundColor: gradient,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#7B2B3E',
+                    pointBorderColor: 'rgba(255, 255, 255, 0.5)',
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        titleFont: { family: 'Playfair Display', size: 14 },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return '₹' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: 'rgba(255, 255, 255, 0.5)', font: { size: 10 } }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { 
+                            color: 'rgba(255, 255, 255, 0.5)',
+                            font: { size: 10 },
+                            callback: function(value) { return '₹' + value.toLocaleString(); }
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+<style>
+    .anim-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    .anim-fade-up-delay { animation: fadeUp 0.8s 0.2s ease-out forwards; opacity: 0; }
+    .anim-fade-up-delay-2 { animation: fadeUp 0.8s 0.4s ease-out forwards; opacity: 0; }
+
+    @@keyframes fadeUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .tiny-font { font-size: 0.65rem; }
+    .transition-all { transition: all 0.3s ease; }
+    .hover\:bg-white\/5:hover { background: rgba(255,255,255,0.08) !important; transform: scale(1.02); }
+</style>

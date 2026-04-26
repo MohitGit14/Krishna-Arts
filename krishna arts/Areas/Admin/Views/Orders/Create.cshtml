@@ -1,0 +1,192 @@
+@model krishna_arts.Models.Order
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Create Manual Order";
+    var users = (List<krishna_arts.Models.ApplicationUser>)ViewBag.Users;
+    var products = (List<krishna_arts.Models.Product>)ViewBag.Products;
+}
+
+<div class="mb-4 d-flex align-items-center gap-3">
+    <a asp-action="Index" class="btn-admin-outline text-decoration-none px-3 py-1 rounded-pill" style="font-size: 0.75rem;">
+        <i class="fas fa-arrow-left me-2"></i> Back to Orders
+    </a>
+    <div class="ms-2">
+        <h5 class="mb-1 fw-semibold text-white">Create Manual Order</h5>
+        <small class="text-white-50">Manually record a bespoke or offline transaction in the boutique registry.</small>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" id="manualOrderForm">
+    @Html.AntiForgeryToken()
+    
+    <div class="row g-4">
+        <!-- Left Column: Patron & Logistics -->
+        <div class="col-lg-5">
+            <div class="admin-card bg-white/5 border border-white/10 rounded-4 p-4 h-100">
+                <h6 class="serif-font text-white mb-4 border-bottom border-white/10 pb-2">Patron & Logistics</h6>
+                
+                <div class="mb-4">
+                    <label class="form-label text-white small text-uppercase letter-spacing-1 fw-bold opacity-75 mb-2">Select Patron *</label>
+                    <select name="userId" class="admin-form-control w-100 py-2" required onchange="updateAddressFromUser(this)">
+                        <option value="">-- Search for a Patron --</option>
+                        @foreach (var user in users)
+                        {
+                            <option value="@user.Id" data-address="@user.Address" data-city="@user.City" data-zip="@user.ZipCode">
+                                @(user.FullName ?? user.Email) (@user.Email)
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-white small text-uppercase letter-spacing-1 fw-bold opacity-75 mb-2">Shipping Address *</label>
+                    <textarea id="shippingAddress" name="shippingAddress" class="admin-form-control w-100" rows="4" placeholder="Enter full delivery address..." required></textarea>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-white small text-uppercase letter-spacing-1 fw-bold opacity-75 mb-2">Payment Method</label>
+                        <select name="paymentMethod" class="admin-form-control w-100">
+                            <option value="COD">Cash on Delivery (COD)</option>
+                            <option value="Online">Online Payment</option>
+                            <option value="Boutique Credit">Boutique Credit</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Masterpiece Builder (Order Items) -->
+        <div class="col-lg-7">
+            <div class="admin-card bg-white/5 border border-white/10 rounded-4 p-4 h-100 d-flex flex-column">
+                <h6 class="serif-font text-white mb-4 border-bottom border-white/10 pb-2">Masterpiece Builder</h6>
+                
+                <div id="orderItemsContainer" class="flex-grow-1 overflow-auto pe-2" style="max-height: 400px;">
+                    <!-- Initial Item Row -->
+                    <div class="order-item-row bg-white/5 p-3 rounded-3 mb-3 border border-white/5 transition-smooth">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-7">
+                                <label class="tiny-font text-white-50 text-uppercase mb-2 d-block">Select Masterpiece</label>
+                                <select name="productIds" class="admin-form-control w-100 product-select" required onchange="updateLineTotal(this)">
+                                    <option value="">-- Select from Registry --</option>
+                                    @foreach (var prod in products)
+                                    {
+                                        <option value="@prod.Id" data-price="@prod.Price" data-stock="@prod.Stock">
+                                            @prod.Name (₹@prod.Price.ToString("N0") | Stock: @prod.Stock)
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="tiny-font text-white-50 text-uppercase mb-2 d-block">Quantity</label>
+                                <input type="number" name="quantities" class="admin-form-control w-100 quantity-input" value="1" min="1" required onchange="updateLineTotal(this)" />
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-circle remove-item-btn opacity-50 hover-opacity-100 d-none" onclick="removeItemRow(this)">
+                                    <i class="fas fa-times-circle fs-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 border-top border-white/10 pt-4">
+                    <button type="button" class="btn btn-sm btn-admin-outline w-100 rounded-3 mb-4 py-2" onclick="addItemRow()">
+                        <i class="fas fa-plus me-2"></i> ADD ANOTHER MASTERPIECE
+                    </button>
+                    
+                    <div class="d-flex justify-content-between align-items-center bg-white/5 p-3 rounded-3">
+                        <div class="serif-font text-white-50">Estimated Total Valuation</div>
+                        <div class="h3 serif-font text-admin-accent mb-0" id="grandTotal">₹0</div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn-admin-primary w-100 py-3 rounded-pill fw-bold letter-spacing-1">
+                            <i class="fas fa-file-invoice me-2"></i> RECORD TRANSACTION
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+    .admin-form-control {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #fff;
+        border-radius: 12px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+    .admin-form-control:focus {
+        background: rgba(255,255,255,0.06);
+        border-color: var(--admin-accent);
+        box-shadow: 0 0 0 4px rgba(123, 43, 62, 0.2);
+        outline: none;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function updateAddressFromUser(select) {
+            const selectedOpt = select.options[select.selectedIndex];
+            if (selectedOpt.value) {
+                const addr = selectedOpt.getAttribute('data-address') || '';
+                const city = selectedOpt.getAttribute('data-city') || '';
+                const zip = selectedOpt.getAttribute('data-zip') || '';
+                
+                document.getElementById('shippingAddress').value = `${addr}\n${city} - ${zip}`.trim();
+            }
+        }
+
+        function addItemRow() {
+            const container = document.getElementById('orderItemsContainer');
+            const firstRow = container.querySelector('.order-item-row');
+            const newRow = firstRow.cloneNode(true);
+            
+            // Reset values
+            newRow.querySelector('.product-select').value = '';
+            newRow.querySelector('.quantity-input').value = '1';
+            
+            // Show remove button
+            const removeBtn = newRow.querySelector('.remove-item-btn');
+            removeBtn.classList.remove('d-none');
+            
+            container.appendChild(newRow);
+            calculateGrandTotal();
+        }
+
+        function removeItemRow(btn) {
+            btn.closest('.order-item-row').remove();
+            calculateGrandTotal();
+        }
+
+        function updateLineTotal() {
+            calculateGrandTotal();
+        }
+
+        function calculateGrandTotal() {
+            let total = 0;
+            const rows = document.querySelectorAll('.order-item-row');
+            
+            rows.forEach(row => {
+                const select = row.querySelector('.product-select');
+                const qtyInput = row.querySelector('.quantity-input');
+                const opt = select.options[select.selectedIndex];
+                
+                if (opt && opt.value) {
+                    const price = parseFloat(opt.getAttribute('data-price'));
+                    const qty = parseInt(qtyInput.value) || 0;
+                    total += (price * qty);
+                }
+            });
+            
+            document.getElementById('grandTotal').innerText = `₹${total.toLocaleString()}`;
+        }
+
+        // Initialize total calculation
+        document.addEventListener('DOMContentLoaded', calculateGrandTotal);
+    </script>
+}

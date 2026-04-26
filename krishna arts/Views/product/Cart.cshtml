@@ -1,0 +1,191 @@
+@{
+    ViewData["Title"] = "Shopping Bag - Krishna Arts";
+}
+@model List<krishna_arts.ViewModels.CartItemDisplayViewModel>
+
+<div class="shop-page-wrapper bg-white min-vh-100 py-5">
+    <div class="container-fluid px-md-5">
+        <div id="cart-container" class="@(Model == null || !Model.Any() ? "d-none" : "")">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="bg-white p-4 shadow-sm rounded-4 border border-light">
+                        @foreach (var item in Model ?? new List<krishna_arts.ViewModels.CartItemDisplayViewModel>())
+                        {
+                            var itemSize = item.Size ?? "Free Size";
+                            <div class="d-flex align-items-center gap-4 py-4 border-bottom border-light cart-item-row" 
+                                 id="cart-item-@item.ProductId-@itemSize.Replace(" ", "-")" 
+                                 data-product-id="@item.ProductId" 
+                                 data-size="@itemSize">
+                                <img src="@item.ProductImage" 
+                                     style="width:120px;height:160px;object-fit:cover;border-radius:15px;" 
+                                     alt="@item.ProductName"
+                                     onerror="this.src='/images/SAPP01AB6314_11.jpg';">
+                                <div class="flex-grow-1">
+                                    <h6 class="serif-font fs-5 text-dark mb-1">@item.ProductName</h6>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="badge bg-light text-dark border rounded-pill px-3 py-1 small fw-normal">Size: @itemSize</span>
+                                    </div>
+                                    <p class="text-muted small mb-3 letter-spacing-1">₹ @item.Price.ToString("N0")</p>
+                                    <div class="d-flex align-items-center gap-4">
+                                        <div class="cart-qty-wrapper border rounded-pill d-flex align-items-center px-2 py-1" style="background:#f9f9f9; width: 120px;">
+                                            <button type="button" class="btn btn-sm border-0 qty-btn" onclick="updateQty(@item.ProductId, '@itemSize', -1)">
+                                                <i class="fas fa-minus small"></i>
+                                            </button>
+                                            <span id="qty-@item.ProductId-@itemSize.Replace(" ", "-")" data-stock="@item.Stock" class="px-3 fw-bold text-dark flex-grow-1 text-center">@item.Quantity</span>
+                                            <button type="button" class="btn btn-sm border-0 qty-btn" onclick="updateQty(@item.ProductId, '@itemSize', 1)">
+                                                <i class="fas fa-plus small"></i>
+                                            </button>
+                                        </div>
+                                        <button type="button" onclick="removeItem(@item.ProductId, '@itemSize')" class="btn btn-link text-maroon p-0 text-decoration-none small fw-bold mt-1">
+                                            <i class="far fa-trash-alt me-1"></i> REMOVE
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="fw-bold fs-5 text-dark" id="line-@item.ProductId-@itemSize.Replace(" ", "-")">₹ @item.LineTotal.ToString("N0")</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-white p-5 shadow-premium rounded-4 border border-light sticky-top" style="top: 120px;">
+                        <h4 class="serif-font mb-4">Summary</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-bold text-dark" id="subtotal-text">₹ @((ViewBag.Total ?? 0).ToString("N0"))</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Shipping</span>
+                            <span class="text-success fw-bold">FREE</span>
+                        </div>
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between mb-5">
+                            <strong class="fs-5">Order Total</strong>
+                            <strong class="fs-4 text-maroon">₹ <span id="total-text">@((ViewBag.Total ?? 0).ToString("N0"))</span></strong>
+                        </div>
+                        <a asp-controller="product" asp-action="Checkout" asp-route-id="Index"
+                           class="btn w-100 py-3 fw-bold text-white rounded-pill hover-lift"
+                           style="background: #7B2B3E; letter-spacing: 2px;">
+                            CHECKOUT SECURELY
+                        </a>
+                        <div class="text-center mt-4 pt-3">
+                            <p class="small text-muted mb-0 italic-font"><i class="fas fa-lock me-2"></i> Secure SSL Encrypted Checkout</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-cart-state" class="@(Model != null && Model.Any() ? "d-none" : "") py-5 my-5 text-center" data-aos="fade-up">
+            <div class="mb-4">
+                <i class="fas fa-shopping-bag fa-4x mb-4" style="color: #7B2B3E; opacity: 0.2;"></i>
+            </div>
+            <h2 class="serif-font mb-3">Your boutique bag is empty</h2>
+            <p class="text-muted mb-5">Discover our latest heritage weaves and designer pieces.</p>
+            <a asp-action="NewArrivals" class="btn bg-maroon text-white rounded-pill px-5 py-3 fw-bold letter-spacing-1 shadow-sm">START SHOPPING</a>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+async function updateQty(productId, size, delta) {
+    const sizeSlug = size.replace(/\s+/g, '-');
+    const qtyEl = document.getElementById('qty-' + productId + '-' + sizeSlug);
+    if (!qtyEl) return;
+    const stockLimit = parseInt(qtyEl.getAttribute('data-stock')) || 999;
+    let current = parseInt(qtyEl.textContent);
+    let newQty = current + delta;
+    
+    if (newQty < 1) { removeItem(productId, size); return; }
+    if (newQty > stockLimit) {
+        Swal.fire({
+            title: 'Stock Limit Reached',
+            text: `Only ${stockLimit} pieces of this masterpiece are available.`,
+            icon: 'info',
+            confirmButtonColor: '#7B2B3E'
+        });
+        return;
+    }
+    
+    // Smooth update transition
+    qtyEl.style.opacity = '0.3';
+    
+    $.post('/product/UpdateQuantity', { productId: productId, size: size, quantity: newQty }, function(res) {
+        qtyEl.style.opacity = '1';
+        if (res.success) {
+            qtyEl.textContent = newQty;
+            
+            // Update Line Total
+            const lineTotalEl = document.getElementById('line-' + productId + '-' + sizeSlug);
+            if (lineTotalEl) {
+                lineTotalEl.textContent = '₹ ' + res.lineTotal.toLocaleString('en-IN');
+                gsap.from(lineTotalEl, { scale: 1.1, duration: 0.3, ease: "back.out" });
+            }
+            
+            updateTotalsUI(res.cartTotal, res.cartCount);
+        }
+    });
+}
+
+function updateTotalsUI(cartTotal, cartCount) {
+    const totalText = document.getElementById('total-text');
+    const subtotalText = document.getElementById('subtotal-text');
+    
+    if (totalText) totalText.textContent = cartTotal.toLocaleString('en-IN');
+    if (subtotalText) subtotalText.textContent = '₹ ' + cartTotal.toLocaleString('en-IN');
+    
+    // Update Nav Badge
+    $('.cart-count-badge').text(cartCount);
+    
+    if (cartCount === 0) {
+        showEmptyCart();
+    }
+}
+
+function showEmptyCart() {
+    gsap.to('#cart-container', { 
+        opacity: 0, 
+        y: 20, 
+        duration: 0.4, 
+        onComplete: () => {
+            document.getElementById('cart-container').classList.add('d-none');
+            const emptyState = document.getElementById('empty-cart-state');
+            emptyState.classList.remove('d-none');
+            gsap.from(emptyState, { opacity: 0, y: 20, duration: 0.6 });
+        } 
+    });
+}
+
+function removeItem(productId, size) {
+    const sizeSlug = size.replace(/\s+/g, '-');
+    Swal.fire({
+        title: 'Remove Piece?',
+        text: `Remove ${size} from your boutique bag?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#7B2B3E',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, remove it'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.post('/product/RemoveFromCart', { productId: productId, size: size }, function(res) {
+                if (res.success) {
+                    const itemRow = document.getElementById('cart-item-' + productId + '-' + sizeSlug);
+                    gsap.to(itemRow, {
+                        x: 50, opacity: 0, duration: 0.4, onComplete: () => {
+                            itemRow.remove();
+                            updateTotalsUI(res.cartTotal, res.cartCount);
+                        }
+                    });
+                }
+            });
+        }
+    });
+}
+</script>
+@Html.AntiForgeryToken()
+}

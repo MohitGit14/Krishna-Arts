@@ -1,0 +1,93 @@
+@model List<krishna_arts.Models.Order>
+@{
+    ViewData["Title"] = "My Orders - Krishna Arts";
+}
+
+<div class="shop-page-wrapper bg-white min-vh-100 py-5">
+    <div class="container-fluid px-md-5">
+        <h2 class="serif-font mb-2">My Orders</h2>
+        <p class="text-muted mb-4">Your complete order history</p>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success border-0 rounded-4 p-3 mb-4 anim-fade-up shadow-sm" style="background:#f0fdf4; color:#16a34a;">
+                <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger border-0 rounded-4 p-3 mb-4 anim-fade-up shadow-sm" style="background:#fef2f2; color:#dc2626;">
+                <i class="fas fa-exclamation-circle me-2"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-box-open fa-3x mb-4" style="color:#e0c5c9;"></i>
+                <h5 class="text-muted">You haven't placed any orders yet</h5>
+                <a asp-controller="product" asp-action="NewArrivals" asp-route-id="Index"
+                   class="btn text-white rounded-pill px-5 mt-3 py-2" style="background:#7B2B3E;">Explore Collections</a>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-4">
+                @foreach (var order in Model)
+                {
+                    <div class="border rounded-4 overflow-hidden">
+                        <div class="px-4 py-3 d-flex flex-wrap justify-content-between align-items-center" style="background:#fcf9f9; border-bottom: 1px solid #f2ecec;">
+                            <div class="mb-2 mb-md-0">
+                                <strong class="fs-5" style="color: #333; font-family: 'Playfair Display', serif;">Order #KR@(order.Id.ToString("D6"))</strong>
+                                <span class="text-muted small ms-md-3 d-block d-md-inline mt-1"><i class="far fa-calendar-alt me-1"></i> @order.CreatedDate.ToString("dd MMMM yyyy, hh:mm tt")</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <strong>₹@order.TotalAmount.ToString("N0")</strong>
+                                <span class="badge rounded-pill px-3 py-2 small fw-bold"
+                                      style="background: @(order.Status=="Delivered"?"#dcfce7":order.Status=="Shipped"?"#dbeafe":order.Status=="Cancelled"?"#fee2e2":"#fef3c7");
+                                             color: @(order.Status=="Delivered"?"#16a34a":order.Status=="Shipped"?"#1d4ed8":order.Status=="Cancelled"?"#dc2626":"#d97706");">
+                                    <i class="fas @(order.Status=="Delivered"?"fa-check-circle":order.Status=="Shipped"?"fa-truck":order.Status=="Cancelled"?"fa-times-circle":"fa-box") me-1"></i> @order.Status
+                                </span>
+                                
+                                @if(order.Status != "Cancelled" && order.Status != "Delivered")
+                                {
+                                    <div class="d-flex gap-2">
+                                        @if(order.Status == "Pending") {
+                                            <a asp-action="AmendOrderAddress" asp-route-id="@order.Id" 
+                                               class="btn btn-sm px-3 py-2 rounded-pill fw-bold transition-smooth"
+                                               style="border: 1px solid #7B2B3E; color: #7B2B3E; background-color: white; text-decoration: none;"
+                                               onmouseover="this.style.backgroundColor='#7B2B3E'; this.style.color='white';"
+                                               onmouseout="this.style.backgroundColor='white'; this.style.color='#7B2B3E';">
+                                                Update Address
+                                            </a>
+                                        }
+                                        <a href="/product/TrackOrder/Index?orderId=@order.Id" class="btn btn-sm px-4 py-2 rounded-pill fw-bold transition-smooth" 
+                                                style="border: 1px solid #7B2B3E; color: white; background-color: #7B2B3E; text-decoration: none;">
+                                            Track
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="px-4 py-3">
+                            @foreach (var d in order.OrderDetails)
+                            {
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="small">
+                                        <span class="text-dark fw-bold">@(d.Product?.Name ?? "Product")</span>
+                                        <span class="text-muted ms-2">Size: @(d.Size ?? "Free Size")</span>
+                                        <span class="text-muted ms-2">× @d.Quantity</span>
+                                    </div>
+                                    <span class="ms-auto small fw-bold">₹@((d.Price * d.Quantity).ToString("N0"))</span>
+                                </div>
+                            }
+                            <p class="text-muted small mt-3 mb-0">
+                                <i class="fas fa-map-marker-alt me-1" style="color:#7B2B3E;"></i> @order.ShippingAddress
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

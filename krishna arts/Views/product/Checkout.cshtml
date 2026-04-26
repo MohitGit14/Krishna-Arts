@@ -1,0 +1,395 @@
+@model krishna_arts.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout - Krishna Arts";
+}
+
+<div class="shop-page-wrapper bg-white min-vh-100 py-5">
+    <div class="container-fluid px-md-5">
+        <h2 class="serif-font mb-2">Checkout</h2>
+        <p class="text-muted mb-5">Complete your order details below</p>
+        <div class="row g-5">
+            <!-- Left: Shipping Form -->
+            <div class="col-lg-7">
+                <form asp-controller="product" asp-action="Checkout" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4"></div>
+
+                    <h5 class="fw-bold mb-4">Shipping Details</h5>
+                    <div class="row g-3 mb-5">
+                        <div class="col-12">
+                            <label asp-for="FullName" class="form-label small fw-bold text-uppercase text-muted letter-spacing-1"></label>
+                            <input asp-for="FullName" class="form-control py-3 px-4 rounded-3" placeholder="Your full name" style="border: 1.5px solid #e5e7eb;">
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Address" class="form-label small fw-bold text-uppercase text-muted letter-spacing-1"></label>
+                            <input asp-for="Address" class="form-control py-3 px-4 rounded-3" placeholder="Full street address" style="border: 1.5px solid #e5e7eb;">
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="City" class="form-label small fw-bold text-uppercase text-muted letter-spacing-1"></label>
+                            <input asp-for="City" class="form-control py-3 px-4 rounded-3" placeholder="City" style="border: 1.5px solid #e5e7eb;">
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ZipCode" class="form-label small fw-bold text-uppercase text-muted letter-spacing-1"></label>
+                            <input asp-for="ZipCode" class="form-control py-3 px-4 rounded-3" placeholder="PIN Code" style="border: 1.5px solid #e5e7eb;">
+                            <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Phone" class="form-label small fw-bold text-uppercase text-muted letter-spacing-1"></label>
+                            <input asp-for="Phone" class="form-control py-3 px-4 rounded-3" placeholder="+91 9876543210" style="border: 1.5px solid #e5e7eb;">
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mb-4">Choose Payment Method</h5>
+                    <div class="row g-3 mb-5">
+                        <!-- Cash on Delivery -->
+                        <div class="col-md-6">
+                            <label class="payment-card-wrapper w-100 h-100" for="method-cod">
+                                <input type="radio" asp-for="PaymentMethod" value="COD" id="method-cod" class="payment-radio d-none" checked>
+                                <div class="payment-card p-4 rounded-4 border bg-white h-100 transition-all cursor-pointer">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+                                            <i class="fas fa-money-bill-wave text-success"></i>
+                                        </div>
+                                        <span class="fw-bold">Cash on Delivery</span>
+                                    </div>
+                                    <p class="text-muted small mb-0">Pay when your items arrive</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Online Payment -->
+                        <div class="col-md-6">
+                            <label class="payment-card-wrapper w-100 h-100" for="method-online">
+                                <input type="radio" asp-for="PaymentMethod" value="Online" id="method-online" class="payment-radio d-none">
+                                <div class="payment-card p-4 rounded-4 border bg-white h-100 transition-all cursor-pointer">
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+                                            <i class="fas fa-credit-card text-primary"></i>
+                                        </div>
+                                        <span class="fw-bold">Online Payment</span>
+                                    </div>
+                                    <p class="text-muted small mb-0">Card, UPI, or Net Banking</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Online Payment Expansion UI (Method Specific Selection) -->
+                    <div id="online-payment-details" class="bg-light rounded-4 p-4 mb-5 d-none animate-slide-up">
+                        <ul class="nav nav-pills nav-fill mb-4 boutique-pills" id="paymentTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active rounded-pill py-2 small fw-bold" id="upi-tab" data-bs-toggle="pill" data-bs-target="#upi-pane" type="button" role="tab">
+                                    <i class="fas fa-mobile-alt me-2"></i> UPI SCAN / PAY
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded-pill py-2 small fw-bold" id="card-tab" data-bs-toggle="pill" data-bs-target="#card-pane" type="button" role="tab">
+                                    <i class="fas fa-credit-card me-2"></i> DEBIT / CREDIT CARD
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="paymentTabsContent">
+                             <!-- UPI Content -->
+                             <div class="tab-pane fade show active" id="upi-pane" role="tabpanel">
+                                 <div class="text-center py-4">
+                                     <div class="mb-4">
+                                          <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=krishnaarts@upi&pn=Krishna%20Arts&cu=INR" 
+                                               class="img-fluid mb-4 shadow-sm" 
+                                               style="max-width: 180px; border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 12px; background: #fff;" 
+                                               alt="Krishna Arts UPI QR">
+                                         <h6 class="serif-font letter-spacing-1">BOUTIQUE UPI PAY</h6>
+                                         <p class="small text-muted px-4">Scan the official Krishna Arts QR code at checkout or use the secure Card gateway for instant digital clearing.</p>
+                                         <p class="small fw-bold text-maroon">₹<span class="upi-amount">@Model.TotalAmount.ToString("N0")</span></p>
+                                     </div>
+                                     <div class="d-flex justify-content-center align-items-center gap-3 opacity-75">
+                                         <div class="d-flex align-items-center gap-1"><i class="fas fa-mobile-alt text-primary"></i> <span class="tiny fw-bold">BHIM</span></div>
+                                         <div class="d-flex align-items-center gap-1"><i class="fab fa-google text-danger"></i> <span class="tiny fw-bold">GPay</span></div>
+                                         <div class="d-flex align-items-center gap-1"><i class="fas fa-wallet text-info"></i> <span class="tiny fw-bold">PhonePe</span></div>
+                                     </div>
+                                 </div>
+                             </div>
+                            <!-- Card Content (High Fidelity) -->
+                            <div class="tab-pane fade" id="card-pane" role="tabpanel">
+                                <div class="p-3">
+                                    <div class="card-entry-container bg-white border rounded-4 p-4 shadow-sm mb-3">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <label class="tiny fw-bold uppercase letter-spacing-1 text-muted">Card Number</label>
+                                                <div id="card-brand-icon">
+                                                    <i class="fas fa-credit-card text-muted"></i>
+                                                </div>
+                                            </div>
+                                            <input type="text" id="CardNumber" class="form-control border-0 bg-light py-3 px-4 rounded-3 serif-font letter-spacing-2" placeholder="0000 0000 0000 0000" maxlength="19">
+                                        </div>
+                                        <div class="row g-3">
+                                            <div class="col-7">
+                                                <label class="tiny fw-bold uppercase letter-spacing-1 text-muted mb-2">Expiry Date</label>
+                                                <input type="text" id="CardExpiry" class="form-control border-0 bg-light py-3 px-4 rounded-3" placeholder="MM / YY" maxlength="7">
+                                            </div>
+                                            <div class="col-5">
+                                                <label class="tiny fw-bold uppercase letter-spacing-1 text-muted mb-2">CVV</label>
+                                                <input type="password" id="CardCVV" class="form-control border-0 bg-light py-3 px-4 rounded-3" placeholder="•••" maxlength="3">
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <label class="tiny fw-bold uppercase letter-spacing-1 text-muted mb-2">Cardholder Name</label>
+                                            <input type="text" id="CardName" class="form-control border-0 bg-light py-3 px-4 rounded-3 text-uppercase" placeholder="M S PATEL">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-center gap-3 opacity-50">
+                                        <i class="fab fa-cc-visa fa-lg"></i>
+                                        <i class="fab fa-cc-mastercard fa-lg"></i>
+                                        <i class="fab fa-cc-amex fa-lg"></i>
+                                        <i class="fas fa-shield-alt fa-lg text-success"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-top text-center">
+                            <p class="tiny text-muted uppercase letter-spacing-1 mb-0"><i class="fas fa-lock me-1"></i> Razorpay Secure Transaction Panel</p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="placeOrderBtn" class="btn btn-rajwadi-cta w-100 py-3 fw-bold text-white rounded-pill shadow-lg"
+                            style="background: #7B2B3E; letter-spacing: 1.5px; font-size: 1.1rem; height: 65px;">
+                        <i class="fas fa-lock me-2"></i> PLACE ORDER (₹<span id="displayTotal">@Model.TotalAmount.ToString("N0")</span>)
+                    </button>
+                    <input type="hidden" id="selectedMethod" value="upi" />
+                </form>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div class="col-lg-5 order-first order-lg-last">
+                <div class="bg-light p-4 rounded-4 sticky-lg-top" style="top: 160px; z-index: 10;">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="position-relative">
+                                <img src="@item.ProductImage" style="width:60px;height:70px;object-fit:cover;border-radius:10px;" alt="@item.ProductName">
+                                <span class="position-absolute top-0 end-0 badge bg-secondary rounded-circle"
+                                      style="font-size:0.65rem;transform:translate(30%,-30%);">@item.Quantity</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <p class="fw-bold mb-0 small">@item.ProductName</p>
+                                <p class="text-muted tiny mb-0">Size: @(item.Size ?? "Free Size")</p>
+                            </div>
+                            <span class="fw-bold small">₹@item.LineTotal.ToString("N0")</span>
+                        </div>
+                    }
+                    <hr class="my-3">
+                    <div id="cod-summary">
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span class="fs-5">₹@Model.TotalAmount.ToString("N0")</span>
+                        </div>
+                    </div>
+                    <div id="online-summary" class="d-none">
+                        <div class="d-flex justify-content-between text-muted small mb-2">
+                            <span>Subtotal</span>
+                            <span>₹@Model.TotalAmount.ToString("N0")</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-success fw-bold small mb-3">
+                            <span>Boutique Reward (5% OFF)</span>
+                            <span>-₹@((Model.TotalAmount * 0.05m).ToString("N0"))</span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Boutique Total</span>
+                            <span class="fs-5 text-maroon">₹@((Model.TotalAmount * 0.95m).ToString("N0") )</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Premium Payment Status Overlay (Real-time) -->
+<div id="payment-overlay" class="d-none" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,24,39,0.9); z-index:9999; display:flex; align-items:center; justify-content:center;">
+    <div class="text-center text-white">
+        <div class="spinner-border text-maroon mb-4" role="status" style="width: 3rem; height: 3rem;"></div>
+        <h4 class="serif-font mb-2 letter-spacing-1">INITIALIZING SECURE GATEWAY</h4>
+        <p class="text-muted small text-uppercase letter-spacing-2">Please do not refresh the page...</p>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        $(document).ready(function () {
+            const $placeOrderBtn = $('#placeOrderBtn');
+            const $paymentOverlay = $('#payment-overlay');
+            const totalAmount = @Model.TotalAmount;
+            const discountedTotal = totalAmount * 0.95;
+
+            $('input[name="PaymentMethod"]').change(function () {
+                const method = $(this).val();
+                if (method === 'Online') {
+                    $('#online-payment-details, #online-summary').removeClass('d-none');
+                    $('#cod-summary').addClass('d-none');
+                    const displayAmt = discountedTotal.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+                    $('#displayTotal').text(displayAmt);
+                    $('.upi-amount').text(displayAmt);
+                } else {
+                    $('#online-payment-details, #online-summary').addClass('d-none');
+                    $('#cod-summary').removeClass('d-none');
+                    $('#displayTotal').text(totalAmount.toLocaleString('en-IN', { maximumFractionDigits: 0 }));
+                }
+            });
+
+            // Tab Switching Logic
+            $('#upi-tab').on('shown.bs.tab', function () { $('#selectedMethod').val('upi'); });
+            $('#card-tab').on('shown.bs.tab', function () { $('#selectedMethod').val('card'); });
+
+            // Card Number Formatting & Brand Detection
+            $('#CardNumber').on('input', function() {
+                let val = $(this).val().replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formatted = "";
+                for(let i=0; i<val.length; i++) {
+                    if(i>0 && i%4===0) formatted += " ";
+                    formatted += val[i];
+                }
+                $(this).val(formatted);
+
+                // Detect Brand
+                let icon = '<i class="fas fa-credit-card text-muted"></i>';
+                if(val.startsWith('4')) icon = '<i class="fab fa-cc-visa text-primary fa-lg"></i>';
+                else if(val.startsWith('5')) icon = '<i class="fab fa-cc-mastercard text-danger fa-lg"></i>';
+                else if(val.startsWith('3')) icon = '<i class="fab fa-cc-amex text-info fa-lg"></i>';
+                else if(val.startsWith('6')) icon = '<i class="fas fa-credit-card text-success fa-lg"></i>'; // Mock for Rupay
+                $('#card-brand-icon').html(icon);
+            });
+
+            // Card Expiry Formatting
+            $('#CardExpiry').on('input', function() {
+                let val = $(this).val().replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                if(val.length > 2) {
+                    $(this).val(val.substring(0,2) + ' / ' + val.substring(2,4));
+                } else {
+                    $(this).val(val);
+                }
+            });
+
+            // SIMULATION TRIGGER FUNCTION
+            function triggerSimulation() {
+                const name = $('#FullName').val()?.trim();
+                const addr = $('#Address').val()?.trim();
+                const city = $('#City').val()?.trim();
+                const pin = $('#ZipCode').val()?.trim();
+                const ph = $('#Phone').val()?.trim();
+
+                if (!name || !addr || !city || !pin || !ph) {
+                    alert("PERSONAL DETAILS MISSING: Our heritage registry requires your shipping details before clearing.");
+                    if (!name) $('#FullName').addClass('border-danger');
+                    if (!addr) $('#Address').addClass('border-danger');
+                    if (!ph) $('#Phone').addClass('border-danger');
+                    return;
+                }
+
+                const method = $('#selectedMethod').val();
+                const displayMethod = method === 'card' ? 'SECURE CARD GATEWAY' : 'UPI HANDSHAKE';
+
+                if (method === 'card') {
+                    const cardNum = $('#CardNumber').val()?.replace(/\s+/g, '');
+                    if (!cardNum || cardNum.length < 16) {
+                        alert("INVALID CARD: Please provide a valid 16-digit card number.");
+                        $('#CardNumber').addClass('border-danger');
+                        return;
+                    }
+                }
+
+                const antiForgeryToken = $('input[name="__RequestVerificationToken"]').val();
+                $paymentOverlay.removeClass('d-none').html(`
+                    <div class="text-center text-white">
+                        <div class="spinner-border text-success mb-4" role="status" style="width: 3rem; height: 3rem;"></div>
+                        <h4 class="serif-font mb-2 letter-spacing-1">AUTHENTICATING ${displayMethod}</h4>
+                        <p class="text-muted small text-uppercase letter-spacing-2">Securing Heritage Transaction...</p>
+                    </div>
+                `);
+
+                $.ajax({
+                    url: '/Payment/SimulateVerifyPayment',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    headers: { 'RequestVerificationToken': antiForgeryToken },
+                    data: JSON.stringify({
+                        razorpayPaymentId: "sim_" + Math.random().toString(36).substring(7),
+                        razorpayOrderId: "sim_order_" + Math.random().toString(36).substring(7),
+                        razorpaySignature: "demo_signature",
+                        shippingAddress: `${name}, ${addr}, ${city} - ${pin}. Phone: ${ph}`,
+                        paymentMethod: method === 'card' ? 'Online (Credit Card)' : 'Online (UPI)'
+                    }),
+                    success: function (verifyRes) {
+                        if (verifyRes.success) {
+                            $paymentOverlay.html(`
+                                <div class="text-center text-white">
+                                    <i class="fas fa-check-double text-success mb-4" style="font-size: 4rem;"></i>
+                                    <h4 class="serif-font mb-2 letter-spacing-1">ORDER PAYMENT SUCCESFULLY DONE</h4>
+                                    <p class="text-muted small text-uppercase letter-spacing-2 mb-4">Patron confirmation email dispatched</p>
+                                    <div class="spinner-border spinner-border-sm text-muted"></div>
+                                    <p class="tiny text-muted uppercase mt-2">Redirecting to heritage summary...</p>
+                                </div>
+                            `);
+                            setTimeout(() => {
+                                window.location.href = '/product/OrderConfirmed/' + verifyRes.orderId;
+                            }, 3000);
+                        } else {
+                            alert("SIMULATION ERROR: " + verifyRes.message);
+                            $paymentOverlay.addClass('d-none');
+                        }
+                    },
+                    error: function(xhr) {
+                        alert("GATEWAY ERROR: Technical connection failed.");
+                        $paymentOverlay.addClass('d-none');
+                    }
+                });
+            }
+
+            // Main Button Click Handler
+            $placeOrderBtn.click(function (e) {
+                const method = $('input[name="PaymentMethod"]:checked').val();
+                if (method === 'COD') {
+                    const form = $('#placeOrderBtn').closest('form');
+                    if (form.valid()) {
+                        $paymentOverlay.removeClass('d-none').html(`
+                            <div class="text-center text-white">
+                                <div class="spinner-border text-maroon mb-4" role="status" style="width: 3rem; height: 3rem;"></div>
+                                <h4 class="serif-font mb-2 letter-spacing-1">SECURING HERITAGE ORDER</h4>
+                                <p class="text-muted small text-uppercase letter-spacing-2">Finalizing your masterpiece registry...</p>
+                            </div>
+                        `);
+                        setTimeout(() => {
+                            form.submit();
+                        }, 800); // Quick, satisfying pulse duration for COD
+                    } else {
+                        form.submit(); // Let default validation show errors
+                    }
+                    return;
+                }
+
+                // In demo mode, use simulation for all online payments
+                triggerSimulation();
+            });
+
+            // Initialize display
+            $('.upi-amount').text(discountedTotal.toLocaleString('en-IN', { maximumFractionDigits: 0 }));
+        });
+    </script>
+}
+
+<style>
+    .payment-radio:checked + .payment-card { border-color: #7B2B3E !important; background-color: #fff9fa !important; box-shadow: 0 4px 12px rgba(123, 43, 62, 0.1); }
+    .text-maroon { color: #7B2B3E; }
+    .bg-maroon { background-color: #7B2B3E; }
+    .cursor-pointer { cursor: pointer; }
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .tiny { font-size: 10px; }
+    .hover-scale-105:hover { transform: scale(1.05); }
+    .transition-all { transition: all 0.3s ease; }
+</style>

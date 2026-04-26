@@ -1,0 +1,74 @@
+====================================================
+  KRISHNA ARTS - HOW TO RESTORE THE DATABASE
+====================================================
+
+The "DatabaseBackup" folder contains everything you need
+to restore all the website data (products, accounts, etc.)
+on a new computer.
+
+CONTENTS OF THIS FOLDER:
+  - KrishnaArtsDb.bak     → The full database backup file
+  - RestoreDatabase.bat   → One-click restore tool
+  - HOW_TO_RESTORE.txt    → These instructions
+
+====================================================
+  REQUIREMENTS (must be installed on the new PC)
+====================================================
+
+1. Visual Studio 2022 (Community edition is free)
+   Download: https://visualstudio.microsoft.com/
+
+2. .NET 10 SDK (to run the project)
+   Download: https://dotnet.microsoft.com/download
+
+3. SQL Server LocalDB (for the database)
+   - This usually comes with Visual Studio automatically.
+   - If not: Download from https://aka.ms/sqllocaldb
+
+====================================================
+  STEP-BY-STEP INSTRUCTIONS
+====================================================
+
+STEP 1 - OPEN THE PROJECT
+--------------------------
+a. Extract the main project ZIP file.
+b. Inside the extracted folder, find the file:
+      "krishna arts.sln"
+c. Double-click "krishna arts.sln" to open it in Visual Studio.
+   ⚠️ NOTE: Use the .sln file (NOT the .slnx file).
+
+STEP 2 - RESTORE THE DATABASE (1-Click!)
+------------------------------------------
+a. Open the "DatabaseBackup" folder.
+b. Double-click "RestoreDatabase.bat" to run it.
+c. A black window will appear showing progress.
+d. Wait for it to say "SUCCESS! Database restored!"
+e. Press any key to close the window.
+
+STEP 3 - RUN THE WEBSITE
+--------------------------
+a. Go back to Visual Studio.
+b. Click the green PLAY (▶) button at the top.
+c. The browser will open automatically with the full website!
+
+====================================================
+  TROUBLESHOOTING
+====================================================
+
+PROBLEM: "The selected file is not a valid solution file"
+SOLUTION: Make sure you open "krishna arts.sln"
+          (not "krishna arts.slnx")
+
+PROBLEM: RestoreDatabase.bat fails or says ERROR
+SOLUTION: Make sure SQL LocalDB is installed.
+          Right-click the .bat file → "Run as Administrator"
+
+PROBLEM: Website shows a database connection error
+SOLUTION: Run RestoreDatabase.bat again, then restart
+          the project in Visual Studio.
+
+====================================================
+  CONTACT
+====================================================
+For help, contact the project developer.
+====================================================

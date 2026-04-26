@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Arts | Professional Project Thesis (Word Ready)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1a1a1a;
+        }
+
+        .manuscript {
+            width: 210mm;
+            margin: auto;
+            padding: 2.54cm;
+            /* Standard 1-inch Word margins */
+        }
+
+        /* Standard Academic Hierarchy */
+        h1 {
+            font-size: 20pt;
+            text-align: center;
+            text-transform: uppercase;
+            margin-top: 50px;
+        }
+
+        h2 {
+            font-size: 16pt;
+            text-transform: uppercase;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            font-size: 14pt;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 12pt;
+            font-size: 12pt;
+        }
+
+        .page-break {
+            page-break-after: always;
+            min-height: 100vh;
+        }
+
+        .center-content {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        /* THE INDEX TABLE - STRICTLY MATCHING REFERENCE */
+        .index-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            border: 2px solid #000;
+        }
+
+        .index-table th,
+        .index-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            font-size: 12pt;
+        }
+
+        .index-table .sr-col {
+            width: 10%;
+            text-align: center;
+        }
+
+        .index-table .page-col {
+            width: 15%;
+            text-align: center;
+        }
+
+        .index-table .topic-header {
+            background-color: #fcebe4;
+            font-weight: bold;
+        }
+
+        /* Matching the beige tint in screenshot */
+
+        /* Normal Content Tables */
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .content-table th,
+        .content-table td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .content-table th {
+            background-color: #f2f2f2;
+        }
+
+        .diagram-placeholder {
+            border: 2px dashed #999;
+            padding: 60px;
+            margin: 30px 0;
+            text-align: center;
+            font-style: italic;
+            background-color: #fafafa;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="manuscript">
+
+        <!-- COVER PAGE -->
+        <div class="page-break" style="border: 5px double #000; padding: 40px; box-sizing: border-box;">
+            <div class="center-content">
+                <h1 style="margin-top: 150px; font-size: 28pt;">PROJECT REPORT ON</h1>
+                <h1 style="font-size: 36pt; margin-top: 20px; color: #4A0404;">KRISHNA ARTS</h1>
+                <h2 style="border: none; margin-top: 20px;">HERITAGE SAREE BOUTIQUE PORTAL</h2>
+
+                <p style="margin-top: 100px; font-size: 14pt;">Submitted for partial fulfillment of Bachelor Degree
+                    in<br><span class="bold">COMPUTER APPLICATIONS / TECHNOLOGY</span></p>
+
+                <div style="margin-top: 150px;">
+                    <p style="font-size: 14pt;">SUBMITTED BY:</p>
+                    <h2 style="border: none;">[STUDENT NAME]</h2>
+                    <p>Roll No: [YOUR ROLL NO]</p>
+                </div>
+
+                <div style="margin-top: 150px;">
+                    <p class="bold">Academic Year: 2024 - 2025</p>
+                    <h3 style="border: none; margin-top: 10px;">[COLLEGE NAME]</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE INDEX TABLE (CHAPTER 0) -->
+        <div class="page-break">
+            <h1 style="border: none;">INDEX</h1>
+            <table class="index-table">
+                <thead>
+                    <tr>
+                        <th class="sr-col">Sr. No.</th>
+                        <th>Topic</th>
+                        <th class="page-col">Page No.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="topic-header">
+                        <td class="sr-col">01.</td>
+                        <td>Introduction</td>
+                        <td class="page-col">1</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>1.1 College Profile</td>
+                        <td class="page-col">1</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>1.2 Project Profile</td>
+                        <td class="page-col">2</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">02.</td>
+                        <td>Proposed System</td>
+                        <td class="page-col">4</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>2.1 Scope</td>
+                        <td class="page-col">4</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>2.2 Objective</td>
+                        <td class="page-col">6</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>2.3 Advantages</td>
+                        <td class="page-col">7</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>2.4 Limitation</td>
+                        <td class="page-col">8</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">03.</td>
+                        <td>Environment Specification</td>
+                        <td class="page-col">9</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>3.1 Hardware & Software Specification</td>
+                        <td class="page-col">9</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;3.1.1 Hardware Specification</td>
+                        <td class="page-col">9</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;3.1.2 Software Specification</td>
+                        <td class="page-col">9</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">04.</td>
+                        <td>System Planning</td>
+                        <td class="page-col">10</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>4.1 Requirement Analysis and Data Gathering</td>
+                        <td class="page-col">11</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>4.2 Feasibility Study</td>
+                        <td class="page-col">12</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>4.3 Risk Analysis</td>
+                        <td class="page-col">14</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>4.4 Project Schedule</td>
+                        <td class="page-col">15</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">05.</td>
+                        <td>System Analysis</td>
+                        <td class="page-col">16</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>5.1 Existing System</td>
+                        <td class="page-col">17</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>5.2 Need for New System</td>
+                        <td class="page-col">18</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>5.3 Detailed SRS (Software Requirement Specification)</td>
+                        <td class="page-col">19</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;5.3.1 Functional Requirements</td>
+                        <td class="page-col">19</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;5.3.2 Non-Functional Requirements</td>
+                        <td class="page-col">20</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">06.</td>
+                        <td>System Design</td>
+                        <td class="page-col">22</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>6.1 Diagrams</td>
+                        <td class="page-col">23</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;6.1.1 Use case Diagram</td>
+                        <td class="page-col">23</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;6.1.2 Activity Diagram</td>
+                        <td class="page-col">26</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;6.1.3 Class Diagram</td>
+                        <td class="page-col">33</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>&nbsp;&nbsp;&nbsp;6.1.4 E-R Diagram</td>
+                        <td class="page-col">34</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>6.5 Sequence Diagram</td>
+                        <td class="page-col">35</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">07.</td>
+                        <td>Software Design</td>
+                        <td class="page-col">36</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>7.1 Database Design</td>
+                        <td class="page-col">36</td>
+                    </tr>
+                    <tr>
+                        <td class="sr-col"></td>
+                        <td>7.2 User Interface Design</td>
+                        <td class="page-col">44</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">08.</td>
+                        <td>System Testing</td>
+                        <td class="page-col">111</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">09.</td>
+                        <td>Future Enhancement</td>
+                        <td class="page-col">113</td>
+                    </tr>
+                    <tr class="topic-header">
+                        <td class="sr-col">10.</td>
+                        <td>Bibliography</td>
+                        <td class="page-col">116</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Ch 01: INTRODUCTION -->
+        <div class="page-break">
+            <h2>01. INTRODUCTION</h2>
+            <h3>1.1 College Profile</h3>
+            <p>
+                [COLLEGE NAME] is a premier educational institution dedicated to excellence in computer applications and
+                information technology. With state-of-the-art laboratories and a focus on industry-ready projects, the
+                college provides a platform for students to tackle real-world digital challenges. Our department focuses
+                on holistic learning, bridging the gap between theoretical computer science and modern software
+                engineering.
+            </p>
+            <h3>1.2 Project Profile</h3>
+            <p>
+                <span class="bold">Project Name:</span> Krishna Arts<br>
+                <span class="bold">Domain:</span> Heritage Ethnic E-Commerce<br>
+                <span class="bold">Platform Type:</span> Full-Stack Web Application (ASP.NET Core MVC)<br>
+            </p>
+            <p>
+                Krishna Arts is a specialized boutique portal designed to preserve and promote the heritage of Indian
+                handlooms. Unlike generic e-commerce platforms, Krishna Arts utilizes a "Royal Rajwadi" design
+                philosophy to create a premium, interactive gallery for high-end craft masterpieces.
+            </p>
+        </div>
+
+        <!-- Ch 02: PROPOSED SYSTEM -->
+        <div class="page-break">
+            <h2>02. PROPOSED SYSTEM</h2>
+            <h3>2.1 Scope</h3>
+            <p>The scope of Krishna Arts encompasses the complete lifecycle of a heritage boutique transaction. This
+                includes discovery through AJax overlays, detailed inspection via QuickView modules, secure role-based
+                authentication using ASP.NET Identity, and an automated fulfillment pipeline for artisans.</p>
+            <h3>2.2 Objective</h3>
+            <p>The primary objective is to create a digital bridge between the local Rajasthani artisan and the global
+                connoisseur. We aim to justify the value of hand-woven masterpieces through a premium digital
+                experience, ensuring transparency in fabric quality and artisans' legacy.</p>
+            <h3>2.3 Advantages</h3>
+            <ul>
+                <li><strong>Role Empowerment:</strong> Distinct interfaces for Connoisseurs, Artisans, and the Council.
+                </li>
+                <li><strong>Architectural Integrity:</strong> Solid MVC foundation for scalability.</li>
+                <li><strong>Interactive Excellence:</strong> GSAP-driven cinematic discovery engine.</li>
+            </ul>
+        </div>
+
+        <!-- Ch 03: ENVIRONMENT SPECIFICATION -->
+        <div class="page-break">
+            <h2>03. ENVIRONMENT SPECIFICATION</h2>
+            <h3>3.1.1 Hardware Specification</h3>
+            <table class="content-table">
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum Requirement</th>
+                    <th>Recommended</th>
+                </tr>
+                <tr>
+                    <td>Processor</td>
+                    <td>Intel Core i3 2.0 GHz</td>
+                    <td>Intel Core i7 3.0 GHz+</td>
+                </tr>
+                <tr>
+                    <td>RAM</td>
+                    <td>4 GB</td>
+                    <td>16 GB</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    <td>20 GB Free Space</td>
+                    <td>SSD (NVMe)</td>
+                </tr>
+            </table>
+            <h3>3.1.2 Software Specification</h3>
+            <table class="content-table">
+                <tr>
+                    <th>Category</th>
+                    <th>Technology / Tool</th>
+                </tr>
+                <tr>
+                    <td>Operating System</td>
+                    <td>Windows 10 / 11</td>
+                </tr>
+                <tr>
+                    <td>Backend Framework</td>
+                    <td>ASP.NET Core 10.0 (C#)</td>
+                </tr>
+                <tr>
+                    <td>Database</td>
+                    <td>Microsoft SQL Server 2022</td>
+                </tr>
+                <tr>
+                    <td>Frontend Logic</td>
+                    <td>ES10 JavaScript / GSAP / AOS</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Ch 04: SYSTEM PLANNING -->
+        <div class="page-break">
+            <h2>04. SYSTEM PLANNING</h2>
+            <h3>4.1 Requirement Analysis</h3>
+            <p>Requirement gathering involved extensive interviews with heritage craft cooperatives and luxury retail
+                consultants. We identified the "Boutique Gap" where current platforms fail to showcase the intricate
+                textures and cultural stories of hand-woven sarees.</p>
+            <h3>4.3 Risk Analysis</h3>
+            <p>Key technical risks identified include Data Integrity during simultaneous checkout and Image Asset
+                Latency. Mitigation strategies involve SQL transactions for order consistency and Lazy-Loading physics
+                for image galleries.</p>
+            <h3>4.4 Project Schedule</h3>
+            <p>The development followed a 16-week cycle: 4 weeks for Analysis, 4 weeks for Database & Architectural
+                Design, 6 weeks for Implementation (Storefront & Admin), and 2 weeks for Stress Testing.</p>
+        </div>
+
+        <!-- Ch 05: SYSTEM ANALYSIS -->
+        <div class="page-break">
+            <h2>05. SYSTEM ANALYSIS</h2>
+            <h3>5.3.1 Functional Requirements</h3>
+            <p><strong>R.DISCOVERY:</strong> The system must feature a persistent search overlay that suggestions
+                heritage chips (Bandhani, Ikat, etc.) in real-time.</p>
+            <p><strong>R.TRANSACTION:</strong> All orders must be tied to a unique transaction code and tracked via the
+                Connoisseur's Dashboard.</p>
+        </div>
+
+        <!-- Ch 06: SYSTEM DESIGN -->
+        <div class="page-break">
+            <h2>06. SYSTEM DESIGN</h2>
+            <div class="diagram-placeholder">
+                [INSERT USE CASE DIAGRAM HERE]<br>
+                Narrative: Highlighting the interaction between Connoisseur and Heritage Catalog.
+            </div>
+            <div class="diagram-placeholder">
+                [INSERT ACTIVITY DIAGRAM HERE]<br>
+                Narrative: Detailing the flow of the Boutique Checkout process.
+            </div>
+            <div class="diagram-placeholder">
+                [INSERT SEQUENCE DIAGRAM HERE]<br>
+                Narrative: Showing the AJAX search query lifecycle between client and SQL Server.
+            </div>
+        </div>
+
+        <!-- Ch 07: SOFTWARE DESIGN -->
+        <div class="page-break">
+            <h2>07. SOFTWARE DESIGN</h2>
+            <h3>7.1 Database Design</h3>
+            <p>The database uses a highly normalized schema with 11 primary tables including Products, Categories,
+                OrderDetails, and IdentityUsers. Foreign key constraints ensure that no masterpiece is orphaned in the
+                catalog.</p>
+            <h3>7.2 User Interface Design</h3>
+            <div class="diagram-placeholder">
+                [INSERT HOMEPAGE SCREENSHOT HERE]<br>
+                Caption: The Royal Rajwadi home experience with Cinematic Hero Slider.
+            </div>
+        </div>
+
+        <!-- Ch 10: BIBLIOGRAPHY -->
+        <div class="page-break">
+            <h2>10. BIBLIOGRAPHY</h2>
+            <p>1. Microsoft .NET Documentation (2024). Web Platform Best Practices.</p>
+            <p>2. "Heritage Commerce: The Future of Handloom" - Indian Craft Council Report.</p>
+            <p>3. GreenSock GSAP Interactive Web Physics (v3.12).</p>
+        </div>
+
+    </div>
+</body>
+
+</html>

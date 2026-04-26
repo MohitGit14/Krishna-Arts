@@ -1,0 +1,130 @@
+@model krishna_arts.ViewModels.AmendOrderAddressViewModel
+@{
+    ViewData["Title"] = "Update Delivery Address - Krishna Arts";
+}
+
+<div class="shop-page-wrapper bg-white py-5 min-vh-100">
+    <div class="container py-lg-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="d-flex align-items-center mb-4">
+                    <a asp-action="OrderHistory" class="btn btn-link text-decoration-none text-muted p-0 me-3">
+                        <i class="fas fa-arrow-left fs-5"></i>
+                    </a>
+                    <div>
+                        <h2 class="serif-font mb-1">Update Delivery Address</h2>
+                        <p class="text-muted small mb-0">Updating coordinates for Order #KR@(Model.OrderId.ToString("D6"))</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+                    <form id="amendAddressForm" asp-action="AmendOrderAddress" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="OrderId" />
+
+                        <div class="row g-4">
+                            <!-- Full Name -->
+                            <div class="col-12">
+                                <label asp-for="FullName" class="form-label small fw-bold text-uppercase letter-spacing-1">Receiver's Full Name</label>
+                                <input asp-for="FullName" class="form-control rounded-pill px-4 py-2 border-secondary" style="--bs-border-opacity: .3;" placeholder="Enter complete name" />
+                                <span asp-validation-for="FullName" class="text-danger tiny-font"></span>
+                            </div>
+
+                            <!-- Street Address -->
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label small fw-bold text-uppercase letter-spacing-1">Street Address / Landmark</label>
+                                <textarea asp-for="Address" class="form-control rounded-4 px-4 py-3 border-secondary" style="--bs-border-opacity: .3;" rows="3" placeholder="Enter complete home or office address"></textarea>
+                                <span asp-validation-for="Address" class="text-danger tiny-font"></span>
+                            </div>
+
+                            <!-- City & State -->
+                            <div class="col-md-6">
+                                <label asp-for="City" class="form-label small fw-bold text-uppercase letter-spacing-1">City / Town</label>
+                                <input asp-for="City" class="form-control rounded-pill px-4 py-2 border-secondary" style="--bs-border-opacity: .3;" placeholder="e.g. Surat" />
+                                <span asp-validation-for="City" class="text-danger tiny-font"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="State" class="form-label small fw-bold text-uppercase letter-spacing-1">State</label>
+                                <input asp-for="State" class="form-control rounded-pill px-4 py-2 border-secondary" style="--bs-border-opacity: .3;" placeholder="e.g. Gujarat" />
+                                <span asp-validation-for="State" class="text-danger tiny-font"></span>
+                            </div>
+
+                            <!-- Zip Code & Phone -->
+                            <div class="col-md-6">
+                                <label asp-for="ZipCode" class="form-label small fw-bold text-uppercase letter-spacing-1">PIN Code</label>
+                                <input asp-for="ZipCode" class="form-control rounded-pill px-4 py-2 border-secondary" style="--bs-border-opacity: .3;" placeholder="6-digit PIN" maxlength="6" />
+                                <span asp-validation-for="ZipCode" class="text-danger tiny-font"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label small fw-bold text-uppercase letter-spacing-1">Contact Number</label>
+                                <input asp-for="Phone" class="form-control rounded-pill px-4 py-2 border-secondary" style="--bs-border-opacity: .3;" placeholder="10-digit mobile number" />
+                                <span asp-validation-for="Phone" class="text-danger tiny-font"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-3 border-top border-light d-flex gap-3">
+                            <button type="submit" id="btnConfirmUpdate" class="btn text-white rounded-pill px-5 py-3 fw-bold flex-grow-1" style="background: #7B2B3E;">
+                                Confirm & Update Address
+                            </button>
+                            <a asp-action="OrderHistory" class="btn btn-outline-secondary rounded-pill px-4 py-3 fw-bold">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mt-4 p-4 rounded-4" style="background: #fff9fa; border: 1px dashed #7B2B3E;">
+                    <div class="d-flex gap-3">
+                        <i class="fas fa-info-circle text-muted mt-1"></i>
+                        <p class="small text-muted mb-0 italic-font">
+                            <strong>Heritage Notice</strong>: You can only update the delivery coordinates while the order is in the <strong>Pending</strong> phase. Once the logistics team confirms the package for shipment, the address will be locked for security and synchronization reasons.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('#btnConfirmUpdate').click(function(e) {
+                e.preventDefault();
+                
+                // Form Validation Check
+                const form = $('#amendAddressForm');
+                if (!form.valid()) return;
+
+                Swal.fire({
+                    title: 'Refine Delivery Coordinates?',
+                    text: 'Noble Patron, are you sure you wish to update the arrival destination for this masterpiece?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#7B2B3E',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, Confirm Update',
+                    cancelButtonText: 'Not Yet'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Immediate Visual Feedback
+                        Swal.fire({
+                            title: 'Updating Heritage Logistics...',
+                            html: 'Applying your refined coordinates at this moment.',
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+                        
+                        // Submit Form (using native DOM element to ensure actual POST)
+                        form[0].submit();
+                    }
+                });
+            });
+        });
+    </script>
+}

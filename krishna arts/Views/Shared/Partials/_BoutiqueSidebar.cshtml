@@ -1,0 +1,193 @@
+@{
+    string actionName = ViewContext.RouteData.Values["action"]?.ToString() ?? "NewArrivals";
+    
+    // Helper for color swatches
+    string GetColorHex(string colorName) {
+        return colorName.ToLower() switch {
+            "ivory & white" => "#f9f9f9",
+            "soft pastels" => "#fdf3f5",
+            "blush pink" => "#feccd6",
+            "royal red" => "#9b111e",
+            "gilded gold" => "#d4af37",
+            "emerald green" => "#50c878",
+            "midnight black" => "#000000",
+            "multicolor weaves" => "linear-gradient(45deg, #ff0000, #00ff00, #0000ff)",
+            "turmeric orange" => "#ffb300",
+            "indigo blue" => "#00416a",
+            _ => "#ddd"
+        };
+    }
+}
+
+<div class="boutique-sidebar sticky-top" style="top: 175px; z-index: 1020;">
+    <div class="shop-filter-title">
+        <div class="d-flex align-items-center gap-2">
+            <span>FILTER BY</span>
+            <a asp-action="@actionName" class="text-decoration-none text-muted small ms-2" title="Reset All">
+                Reset <i class="fas fa-sync-alt ms-1" style="font-size: 0.7rem;"></i>
+            </a>
+        </div>
+        <button class="sidebar-toggle-circle d-none d-lg-flex" id="hideSidebar" title="Hide Sidebar">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <!-- Price Range Slider -->
+    <div class="filter-accordion-item active">
+        <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#priceCollapse">
+            PRICE RANGE <i class="fas fa-chevron-down ms-auto"></i>
+        </button>
+        <div id="priceCollapse" class="collapse show">
+            <div class="filter-content px-1">
+                <div class="price-input-group">
+                    <input type="number" class="price-field min-price-input" value="@(ViewBag.MinPrice ?? 1)" placeholder="Min">
+                    <input type="number" class="price-field max-price-input" value="@(ViewBag.MaxPrice ?? 60000)" placeholder="Max">
+                </div>
+                <div class="custom-range-slider">
+                    <div class="slider-track range-slider-track"></div>
+                    <input type="range" class="range-input min-range-slider" min="1" max="60000" value="@(ViewBag.MinPrice ?? 1)" step="100">
+                    <input type="range" class="range-input max-range-slider" min="1" max="60000" value="@(ViewBag.MaxPrice ?? 60000)" step="100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discount -->
+    <div class="filter-accordion-item">
+        <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#discountCollapse">
+            DISCOUNT <i class="fas fa-chevron-down ms-auto"></i>
+        </button>
+        <div id="discountCollapse" class="collapse">
+            <div class="filter-content">
+                <ul class="filter-list">
+                    <li>
+                        <label class="filter-label">
+                            <input type="checkbox" class="filter-checkbox" name="minDiscount" value="10" @(ViewBag.MinDiscount == 10 ? "checked" : "")> 
+                            10% and Above
+                        </label>
+                    </li>
+                    <li>
+                        <label class="filter-label">
+                            <input type="checkbox" class="filter-checkbox" name="minDiscount" value="20" @(ViewBag.MinDiscount == 20 ? "checked" : "")> 
+                            20% and Above
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fabric (Dynamic with Show More) -->
+    @if (ViewBag.FabricCounts != null)
+    {
+        var fabrics = (Dictionary<string, int>)ViewBag.FabricCounts;
+        <div class="filter-accordion-item">
+            <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#fabricCollapse">
+                FABRIC <i class="fas fa-chevron-down ms-auto"></i>
+            </button>
+            <div id="fabricCollapse" class="collapse show">
+                <div class="filter-content">
+                    <ul class="filter-list" id="fabricList">
+                        @foreach (var item in fabrics.OrderByDescending(x => x.Value))
+                        {
+                            <li class="fabric-item">
+                                <label class="filter-label">
+                                    <input type="checkbox" class="filter-checkbox" name="fabrics" value="@item.Key" @(Array.IndexOf((string[])ViewBag.Fabrics, item.Key) >= 0 ? "checked" : "")>
+                                    @item.Key
+                                    <span class="filter-count">(@item.Value)</span>
+                                </label>
+                            </li>
+                        }
+                    </ul>
+                    @if (fabrics.Count > 5)
+                    {
+                        <a href="javascript:void(0)" class="filter-view-more" onclick="toggleViewMore('fabricList', this)">+ @(fabrics.Count - 5) MORE</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Colour (Dynamic with Swatches) -->
+    @if (ViewBag.ColorCounts != null)
+    {
+        var colors = (Dictionary<string, int>)ViewBag.ColorCounts;
+        <div class="filter-accordion-item">
+            <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#colourCollapse">
+                COLOUR <i class="fas fa-chevron-down ms-auto"></i>
+            </button>
+            <div id="colourCollapse" class="collapse show">
+                <div class="filter-content">
+                    <ul class="filter-list">
+                        @foreach (var item in colors.OrderByDescending(x => x.Value))
+                        {
+                            <li>
+                                <label class="filter-label">
+                                    <input type="checkbox" class="filter-checkbox" name="colors" value="@item.Key" @(Array.IndexOf((string[])ViewBag.Colors, item.Key) >= 0 ? "checked" : "")>
+                                    <span class="color-swatch" style="background-color: @GetColorHex(item.Key)"></span>
+                                    @item.Key
+                                    <span class="filter-count">(@item.Value)</span>
+                                </label>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Occasion (New) -->
+    @if (ViewBag.OccasionCounts != null && ((Dictionary<string, int>)ViewBag.OccasionCounts).Any())
+    {
+        var occasions = (Dictionary<string, int>)ViewBag.OccasionCounts;
+        <div class="filter-accordion-item">
+            <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#occasionCollapse">
+                OCCASION <i class="fas fa-chevron-down ms-auto"></i>
+            </button>
+            <div id="occasionCollapse" class="collapse">
+                <div class="filter-content">
+                    <ul class="filter-list">
+                        @foreach (var item in occasions)
+                        {
+                            <li>
+                                <label class="filter-label">
+                                    <input type="checkbox" class="filter-checkbox" name="occasions" value="@item.Key" @(Array.IndexOf((string[])ViewBag.Occasions, item.Key) >= 0 ? "checked" : "")>
+                                    @item.Key
+                                    <span class="filter-count">(@item.Value)</span>
+                                </label>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Region (New) -->
+    @if (ViewBag.RegionCounts != null && ((Dictionary<string, int>)ViewBag.RegionCounts).Any())
+    {
+        var regions = (Dictionary<string, int>)ViewBag.RegionCounts;
+        <div class="filter-accordion-item">
+            <button class="filter-header" type="button" data-bs-toggle="collapse" data-bs-target="#regionCollapse">
+                HERITAGE REGION <i class="fas fa-chevron-down ms-auto"></i>
+            </button>
+            <div id="regionCollapse" class="collapse show">
+                <div class="filter-content">
+                    <ul class="filter-list">
+                        @foreach (var item in regions)
+                        {
+                            <li>
+                                <label class="filter-label">
+                                    <input type="checkbox" class="filter-checkbox" name="regions" value="@item.Key" @(Array.IndexOf((string[])ViewBag.RegionsSelected, item.Key) >= 0 ? "checked" : "")>
+                                    @item.Key
+                                    <span class="filter-count">(@item.Value)</span>
+                                </label>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

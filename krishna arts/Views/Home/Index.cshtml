@@ -1,0 +1,211 @@
+@model List<krishna_arts.ViewModels.ProductListViewModel>
+@{
+    ViewData["Title"] = "Premium Saree Boutique";
+}
+
+<!-- Grand Rajwadi Hero Section -->
+<div class="hero-section hero-swiper swiper" style="height: clamp(600px, 90vh, 1000px); background-color: var(--rajwadi-maroon);">
+    <div class="swiper-wrapper">
+        <!-- Slide 1: Heritage Silk -->
+        <div class="swiper-slide hero-slide" style="background-image: url('/images/Golden-Cocoon_WebBanner.jpg'); background-repeat: no-repeat; background-size: cover; background-position: center;">
+            <div class="hero-overlay" style="position: absolute; inset: 0; background: linear-gradient(75deg, rgba(74, 4, 4, 0.9) 0%, rgba(74, 4, 4, 0.2) 100%); z-index: 1;"></div>
+            <div class="container h-100 position-relative" style="z-index: 5;">
+                <div class="row h-100 align-items-center">
+                    <div class="col-lg-8 hero-content text-start">
+                        <div class="rajwadi-divider mb-4" style="filter: brightness(1.5); margin-left: 0; width: 140px;"></div>
+                        <h6 class="indian-accent-font text-rajwadi-gold text-uppercase mb-3 letter-spacing-3" data-aos="fade-right">Heritage Excellence</h6>
+                        <h1 class="rajwadi-heading display-1 mb-4 text-white" style="text-shadow: 0 10px 30px rgba(0,0,0,0.3);">The Imperial Selection</h1>
+                        <p class="indian-accent-font fs-5 text-white-50 mb-5 max-w-600" style="opacity: 0.9;">Step into a world where every handloom is a masterpiece of royal Rajasthani legacy.</p>
+                        <div class="d-flex gap-3">
+                            <a asp-controller="product" asp-action="Sarees" class="btn btn-rajwadi-gold py-3 px-5">EXPLORE CATALOG</a>
+                            <a asp-controller="product" asp-action="Collections" asp-route-id="Index" class="btn border-white text-white rounded-pill px-4 py-3 fw-bold letter-spacing-1">VIEW HERITAGE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Royal Weaves -->
+        <div class="swiper-slide hero-slide" style="background-image: url('/images/VOF_WebBanner__Web.jpg'); background-repeat: no-repeat; background-size: cover; background-position: center;">
+            <div class="hero-overlay" style="position: absolute; inset: 0; background: linear-gradient(75deg, rgba(74, 4, 4, 0.9) 0%, rgba(74, 4, 4, 0.2) 100%); z-index: 1;"></div>
+            <div class="container h-100 position-relative" style="z-index: 5;">
+                <div class="row h-100 align-items-center">
+                    <div class="col-lg-8 hero-content text-start">
+                        <div class="rajwadi-divider mb-4" style="filter: brightness(1.5); margin-left: 0; width: 140px;"></div>
+                        <h6 class="indian-accent-font text-rajwadi-gold text-uppercase mb-3 letter-spacing-3">Couture Weaves</h6>
+                        <h1 class="rajwadi-heading display-1 mb-4 text-white" style="text-shadow: 0 10px 30px rgba(0,0,0,0.3);">Majestic Craft</h1>
+                        <p class="indian-accent-font fs-5 text-white-50 mb-5 max-w-600">Discover hand-woven treasures from the heart of India's most celebrated artisan hubs.</p>
+                        <div class="d-flex gap-3">
+                            <a asp-controller="product" asp-action="NewArrivals" asp-route-id="Index" class="btn btn-rajwadi-gold py-3 px-5">NEW ARRIVALS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Swiper Interactivity -->
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next text-white"></div>
+    <div class="swiper-button-prev text-white"></div>
+</div>
+
+<!-- Shop by Collection Section -->
+<section class="py-5 bg-white">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="rajwadi-divider mx-auto mb-3"></div>
+            <h6 class="indian-accent-font text-rajwadi-gold text-uppercase letter-spacing-3 mb-2">Our Offerings</h6>
+            <h2 class="rajwadi-heading display-5">Explore Collections</h2>
+            <p class="text-muted small mt-2">Discover the finest handlooms across our signature categories.</p>
+        </div>
+
+        <div class="row g-3 g-md-4 justify-content-center">
+            @if (ViewBag.Categories != null)
+            {
+                var categories = (List<krishna_arts.Models.Category>)ViewBag.Categories;
+                foreach (var cat in categories)
+                {
+                    <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in">
+                        <a href="/product/@cat.Name.Replace(" ", "")" class="text-decoration-none group d-block h-100">
+                            <div class="category-circle-card text-center p-3 p-md-4 transition-smooth h-100 d-flex flex-column align-items-center justify-content-center border border-light rounded-4 bg-light shadow-sm hover-shadow-premium">
+                                <div class="category-icon-wrapper mb-2 mb-md-3 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: clamp(60px, 10vw, 80px); height: clamp(60px, 10vw, 80px);">
+                                    <i class="fas @(cat.Name == "Sarees" ? "fa-spa" : cat.Name == "Kurtas" ? "fa-female" : "fa-gem") text-rajwadi-gold fs-3 fs-md-2"></i>
+                                </div>
+                                <h6 class="serif-font text-dark mb-1 text-uppercase letter-spacing-2" style="font-size: clamp(0.7rem, 2vw, 0.8rem); font-weight: 700;">@cat.Name</h6>
+                                <span class="tiny-font text-muted text-uppercase letter-spacing-1 d-none d-md-inline">Discover Piece</span>
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .category-circle-card:hover {
+        background-color: #fffaf0 !important;
+        border-color: var(--rajwadi-gold) !important;
+        transform: translateY(-5px);
+    }
+    .category-icon-wrapper {
+        transition: all 0.4s ease;
+    }
+    .category-circle-card:hover .category-icon-wrapper {
+        transform: rotate(15deg) scale(1.1);
+        color: var(--rajwadi-maroon) !important;
+    }
+</style>
+
+@if(Model != null && Model.Any())
+{
+    <!-- Dynamic Featured Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="mb-5 text-center" data-aos="fade-up">
+                <h6 class="text-uppercase letter-spacing-2 text-muted mb-2">Exclusive Highlights</h6>
+                <h2 class="display-5 serif-font">The Boutique Collection</h2>
+                <div class="mx-auto bg-accent mt-3" style="width: 40px; height: 2px;"></div>
+            </div>
+
+            <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 g-4 g-md-5">
+                @foreach (var item in Model)
+                {
+                    <div class="col" data-aos="fade-up">
+                        <div class="product-card mb-0">
+                            <div class="taneira-card-img mb-2 mb-md-3 position-relative">
+                                <a asp-controller="product" asp-action="Details" asp-route-id="@item.Id" asp-route-slug="@item.Slug" class="d-block h-100">
+                                    <img src="@item.PrimaryImage" 
+                                         class="product-image w-100 h-100 object-fit-cover" 
+                                         alt="@item.Name"
+                                         onerror="this.src='/images/SAPP01AB6314_11.jpg';">
+                                </a>
+                                <div class="shop-hover-tools d-none d-md-flex">
+                                    <button class="shop-tool-btn" onclick="quickView(@item.Id)" title="Quick View">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                    <button class="shop-tool-btn" onclick="addToWishlistDb(@item.Id)" title="Add to Wishlist">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                    <button class="shop-tool-btn" onclick="addToCartDb(@item.Id)" title="Add to Bag">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </button>
+                                </div>
+                                <div class="mobile-product-actions d-md-none position-absolute bottom-0 end-0 p-2">
+                                     <button class="btn btn-white btn-sm rounded-circle shadow-sm text-maroon" onclick="addToCartDb(@item.Id)">
+                                         <i class="fas fa-plus"></i>
+                                     </button>
+                                </div>
+                            </div>
+                            <div class="px-1 text-center text-md-start">
+                                <span class="product-label-main mb-1">@(item.CategoryName ?? "Designer Pieces")</span>
+                                <h6 class="serif-font mb-1 text-dark text-truncate-2" style="font-weight:600; line-height: 1.3; font-size: clamp(0.85rem, 2vw, 1rem); min-height: 2.6rem;">@item.Name</h6>
+                                <div class="product-price-container mt-1">
+                                    <span class="product-price-maroon fs-6">₹ @item.Price.ToString("N0")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+@if (Model != null && Model.Count >= 3)
+{
+    var suggestions = Model.Take(3).ToList();
+    
+    <!-- Suggestions for You Modal -->
+    <div class="modal fade" id="suggestionModal" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(8px);">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content border-0 shadow-2xl rounded-4 overflow-hidden" style="background-color: #fffaf0;">
+                <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex justify-content-center position-relative">
+                    <h2 class="serif-font text-dark m-0" style="font-size: 1.75rem;">Suggestion for You</h2>
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-4 shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <div class="row g-4">
+                        @foreach (var item in suggestions)
+                        {
+                            <div class="col-md-4">
+                                <div class="bg-white rounded-4 p-3 h-100 shadow-sm transition-smooth hvr-lift border border-light">
+                                    <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 1/1;">
+                                        <img src="@item.PrimaryImage" alt="@item.Name" class="w-100 h-100 object-fit-cover hover-zoom">
+                                    </div>
+                                    <div class="text-center px-2">
+                                        <h6 class="serif-font mb-2 text-dark px-1" style="height: 3rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.5; font-size: 0.95rem;">@item.Name</h6>
+                                        <div class="text-muted small mb-3 letter-spacing-1">Price: ₹ @item.Price.ToString("N0")</div>
+                                        <a href="/product/Details/@item.Id" class="btn btn-suggestion-cta w-100 rounded-3 py-2 fw-bold small shadow-sm">
+                                            View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .btn-suggestion-cta { background-color: #ff6b6b; color: white !important; border: none; transition: background 0.3s ease; }
+        .btn-suggestion-cta:hover { background-color: #fa5252; box-shadow: 0 4px 12px rgba(255,107,107,0.3) !important; }
+        .hvr-lift:hover { transform: translateY(-8px); }
+        .hover-zoom { transition: transform 0.8s ease; }
+        .hover-zoom:hover { transform: scale(1.1); }
+    </style>
+
+    <script>
+        $(document).ready(function() {
+            // Check if user has seen suggestion in this session
+            if (!sessionStorage.getItem('suggestionShown')) {
+                setTimeout(function() {
+                    var myModal = new bootstrap.Modal(document.getElementById('suggestionModal'));
+                    myModal.show();
+                    sessionStorage.setItem('suggestionShown', 'true');
+                }, 5000); // 5 second delay for premium feel
+            }
+        });
+    </script>
+}

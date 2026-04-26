@@ -1,0 +1,139 @@
+@model List<krishna_arts.ViewModels.ProductListViewModel>
+@{
+    ViewData["Title"] = "Explore Our Heritage Collection - Krishna Arts";
+}
+
+<div class="heritage-exploration-wrapper bg-white min-vh-100 overflow-hidden">
+    <!-- Hero Section: The Soul of Krishna Arts -->
+    <section class="heritage-hero position-relative vh-100 d-flex align-items-center justify-content-center text-center overflow-hidden">
+        <div class="hero-bg position-absolute top-0 start-0 w-100 h-100" style="background: url('/images/SAPP01AB6314_11.jpg') no-repeat center center; background-size: cover; filter: brightness(0.4); transform: scale(1.1); transition: transform 10s linear;"></div>
+        
+        <div class="hero-content position-relative z-index-1 container" data-aos="fade-up" data-aos-duration="1500">
+            <h6 class="text-rajwadi-gold letter-spacing-5 text-uppercase fw-bold mb-4 opacity-75">Preserving the Rajasthani Legacy</h6>
+            <h1 class="serif-font display-1 text-white mb-4" style="line-height: 1.1;">Explore Our <br> <span class="text-rajwadi-gold italic-font">Heritage Collection</span></h1>
+            <p class="text-white-50 fs-5 mx-auto mb-5 italic-font" style="max-width: 700px;">Every thread woven in our looms carries the spirit of royal craftsmanship, passed down through generations of masters.</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#collections-anchor" class="btn btn-outline-rajwadi-gold rounded-pill px-5 py-3 fw-bold letter-spacing-2">START JOURNEY</a>
+            </div>
+        </div>
+
+        <!-- Scrolling Indicator -->
+        <div class="scroll-indicator position-absolute bottom-0 start-50 translate-middle-x mb-5 animate-bounce">
+            <i class="fas fa-chevron-down text-rajwadi-gold fs-4"></i>
+        </div>
+    </section>
+
+    <!-- Section 1: The Silk Route (Sarees) -->
+    <section id="collections-anchor" class="collection-intro py-5 mt-lg-5">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="/images/products/0bcec05a-5af2-4071-b874-0ee21c9782d0.jpg" alt="The Silk Route" class="w-100 rounded-4 shadow-lg">
+                        <div class="position-absolute bottom-0 end-0 m-4 bg-white p-3 rounded-3 shadow-sm d-none d-md-block">
+                            <span class="small text-muted text-uppercase letter-spacing-1 fw-bold">Featured Saree</span>
+                            <h5 class="serif-font m-0" style="color: #7B2B3E;">Royal Banarasi</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h6 class="text-rajwadi-gold text-uppercase fw-bold letter-spacing-2 mb-3">Chapter I</h6>
+                    <h2 class="serif-font display-4 mb-4" style="color: #4A0404;">The Silk Route</h2>
+                    <p class="text-muted fs-5 lh-lg mb-5">Our Banarasi and Kanjeevarum collections are more than just garments—they are masterpieces of intricate weaving. Each saree is a symphony of pure silk and gilded zari, designed for the modern connoisseur with a royal soul.</p>
+                    <a href="/product/Sarees" class="btn bg-rajwadi-maroon text-white rounded-pill px-5 py-3 fw-bold hvr-grow">VIEW ALL SAREES</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Heritage Weaves (Dress Materials) -->
+    <section class="collection-intro py-5 bg-light jaali-pattern-light">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+                    <div class="position-relative">
+                        <img src="/images/SAPP01AB6314_11.jpg" alt="Heritage Weaves" class="w-100 rounded-4 shadow-lg">
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1 pe-lg-5" data-aos="fade-right">
+                    <h6 class="text-rajwadi-gold text-uppercase fw-bold letter-spacing-2 mb-3">Chapter II</h6>
+                    <h2 class="serif-font display-4 mb-4" style="color: #4A0404;">Heritage Weaves</h2>
+                    <p class="text-muted fs-5 lh-lg mb-5">Discover the unstitched elegance of our Dress Materials. From breathable cotton for summer soirees to opulent silk cotton for festive occasions, these picks allow you to tailor your own story.</p>
+                    <a href="/product/DressMaterials" class="btn bg-rajwadi-maroon text-white rounded-pill px-5 py-3 fw-bold hvr-grow">EXPLORE FABRICS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masterpiece Gallery Section -->
+    <section class="gallery-showcase py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-rajwadi-gold text-uppercase fw-bold letter-spacing-2 mb-3">Curated Selection</h6>
+                <h2 class="serif-font display-4" style="color: #4A0404;">The Masterpiece Gallery</h2>
+                <div class="rajwadi-divider mx-auto my-4"></div>
+            </div>
+
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" data-aos="fade-up">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var product in Model)
+                    {
+                        <div class="col">
+                            <div class="card border-0 heritage-card h-100 hvr-grow">
+                                <a href="/product/Details/@product.Id" class="text-decoration-none">
+                                    <div class="overflow-hidden rounded-4 mb-3 position-relative" style="height: 350px;">
+                                        <img src="@product.PrimaryImage" alt="@product.Name" class="w-100 h-100 object-fit-cover shadow-sm transition-smooth hover-zoom">
+                                        <div class="card-overlay position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark">
+                                            <span class="badge bg-rajwadi-gold-light text-dark fw-bold rounded-pill">MASTERPIECE</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h6 class="serif-font text-dark mb-1">@product.Name</h6>
+                                        <span class="text-rajwadi-gold fw-bold">₹ @product.Price</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            
+            <div class="text-center mt-5 py-4">
+                <a href="/product/Collections" class="btn btn-outline-dark rounded-pill px-5 py-3 fw-bold letter-spacing-1">VIEW ALL COLLECTIONS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="heritage-cta py-5 text-center bg-rajwadi-maroon text-white jaali-pattern position-relative overflow-hidden">
+        <div class="container py-5 position-relative z-index-1">
+            <h2 class="serif-font display-3 mb-4" data-aos="fade-up">Become a Part of Our Story</h2>
+            <p class="fs-5 mx-auto mb-5 italic-font opacity-75" style="max-width: 600px;" data-aos="fade-up" data-aos-delay="100">Visit our boutiques to experience the textures and patterns of Rajasthani excellence in person.</p>
+            <a href="/Home/Contact" class="btn btn-rajwadi-cta rounded-pill px-5 py-3 fw-bold shadow-lg hvr-grow" data-aos="fade-up" data-aos-delay="200">LOCATE BOUTIQUE</a>
+        </div>
+    </section>
+</div>
+
+<style>
+    .letter-spacing-5 { letter-spacing: 5px; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .text-rajwadi-gold { color: #D4AF37 !important; }
+    .bg-rajwadi-gold-light { background-color: #f3e5ab !important; }
+    .bg-rajwadi-maroon { background-color: #4A0404 !important; }
+    .btn-rajwadi-cta { background: linear-gradient(45deg, #D4AF37, #B8860B); color: black !important; border: none; }
+    .btn-outline-rajwadi-gold { border: 2px solid #D4AF37 !important; color: #D4AF37 !important; }
+    .btn-outline-rajwadi-gold:hover { background-color: #D4AF37 !important; color: black !important; }
+    .bg-gradient-dark { background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); }
+    .transition-smooth { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    .hover-zoom:hover { transform: scale(1.1); }
+    .hvr-grow:hover { transform: scale(1.05); }
+    .animate-bounce { animation: bounce 2s infinite; }
+    @@keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+        40% {transform: translateY(-10px) translateX(-50%);}
+        60% {transform: translateY(-5px) translateX(-50%);}
+    }
+    .jaali-pattern-light { background-image: radial-gradient(#eee 1px, transparent 1px); background-size: 20px 20px; }
+</style>

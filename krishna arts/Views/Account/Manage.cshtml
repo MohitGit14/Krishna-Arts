@@ -1,0 +1,124 @@
+@model krishna_arts.ViewModels.ManageViewModel
+@{
+    ViewData["Title"] = "My Profile - Krishna Arts Boutique";
+}
+
+<div class="auth-portal-wrapper" style="background-image: url('/images/New folder/SAAS01BC3801_1.jpg'); background-position: center;">
+    <div class="auth-portal-overlay" style="background: linear-gradient(135deg, rgba(46, 12, 14, 0.9) 0%, rgba(123, 24, 27, 0.7) 100%);"></div>
+    
+    <!-- Decorative Ornaments -->
+    <div class="auth-heritage-ornament ornament-1 d-none d-md-block" style="top: 5%; right: 2%;">
+        <i class="fas fa-crown" style="font-size: 10rem; color: rgba(232, 211, 162, 0.2);"></i>
+    </div>
+
+    <div class="container py-5 min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="auth-glass-card anim-reveal w-100" style="max-width: 800px; border: 1px solid rgba(232, 211, 162, 0.3); backdrop-filter: blur(25px); background: rgba(255, 255, 255, 0.05);">
+            <div class="text-center mb-5">
+                <h2 class="serif-font text-white mb-1" style="letter-spacing: 2px;">MY PROFILE</h2>
+                <div class="mx-auto" style="width: 60px; height: 2px; background: var(--rajwadi-gold);"></div>
+                @if (TempData["StatusMessage"] != null)
+                {
+                    <div class="alert alert-success mt-4 bg-success bg-opacity-25 border-0 text-white small py-3 rounded-pill anim-pop">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["StatusMessage"]
+                    </div>
+                }
+            </div>
+
+            <form asp-controller="Account" asp-action="Manage" method="post" class="auth-form-light">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="text-danger small mb-4"></div>
+
+                <div class="row g-4">
+                    <!-- Identity Section -->
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">Full Name</label>
+                            <div class="input-group bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-white-50"><i class="far fa-user"></i></span>
+                                <input asp-for="FullName" class="form-control bg-transparent border-0 text-white py-3 shadow-none" placeholder="Connoisseur Name">
+                            </div>
+                            <span asp-validation-for="FullName" class="text-danger tiny-font"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">Email Identity</label>
+                            <div class="input-group bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-white-50"><i class="far fa-envelope"></i></span>
+                                <input asp-for="Email" readonly class="form-control bg-transparent border-0 text-white-50 py-3 shadow-none" style="cursor: not-allowed;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact/Address Section -->
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">Phone Collection</label>
+                            <div class="input-group bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-white-50"><i class="fas fa-mobile-alt"></i></span>
+                                <input asp-for="PhoneNumber" class="form-control bg-transparent border-0 text-white py-3 shadow-none" placeholder="+91 0000000000">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">City</label>
+                            <div class="input-group bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-white-50"><i class="fas fa-city"></i></span>
+                                <input asp-for="City" class="form-control bg-transparent border-0 text-white py-3 shadow-none" placeholder="Your City">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">Boutique Delivery Address</label>
+                            <div class="input-group bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 overflow-hidden">
+                                <span class="input-group-text bg-transparent border-0 text-white-50"><i class="fas fa-map-marked-alt"></i></span>
+                                <textarea asp-for="Address" class="form-control bg-transparent border-0 text-white py-3 shadow-none" rows="2" placeholder="Suite, Street, Landmark..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">State/Province</label>
+                            <input asp-for="State" class="form-control bg-white bg-opacity-10 border-white border-opacity-10 text-white py-3 shadow-none rounded-3" placeholder="Maharashtra, Assam, Kochi...">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label text-white-50 small text-uppercase">Zip/Pin Code</label>
+                            <input asp-for="ZipCode" class="form-control bg-white bg-opacity-10 border-white border-opacity-10 text-white py-3 shadow-none rounded-3" placeholder="000000">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 d-flex gap-3">
+                    <a href="/" class="btn btn-outline-light rounded-pill flex-grow-1 py-3 text-uppercase fw-bold letter-spacing-1 border-opacity-25 shadow-sm">
+                        Back to Gallery
+                    </a>
+                    <button type="submit" class="btn btn-rajwadi-gold rounded-pill flex-grow-2 py-3 text-uppercase fw-bold letter-spacing-1 shadow-lg" style="min-width: 250px;">
+                        Save My Legacy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            gsap.from(".anim-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+            gsap.from(".anim-pop", { scale: 0.9, opacity: 0, duration: 0.5, ease: "back.out(1.7)", delay: 0.5 });
+        });
+    </script>
+}
+
+<style>
+    .auth-form-light .form-control::placeholder { color: rgba(255,255,255,0.3); font-size: 0.9rem; }
+    .auth-form-light .form-control:focus { background-color: rgba(255,255,255,0.15) !important; color: white; }
+    .flex-grow-2 { flex-grow: 1.5; }
+</style>

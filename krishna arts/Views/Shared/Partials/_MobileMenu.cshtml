@@ -1,0 +1,73 @@
+@inject krishna_arts.Data.ApplicationDbContext _context
+@{
+    var categories = _context.Categories.ToList();
+}
+
+<div class="offcanvas offcanvas-start border-0 shadow-lg" tabindex="-1" id="mobileMenuOffcanvas" aria-labelledby="mobileMenuOffcanvasLabel" style="width: 320px; background-color: var(--rajwadi-cream);">
+    <div class="offcanvas-header py-4" style="background-color: var(--rajwadi-maroon);">
+        <h5 class="offcanvas-title serif-font text-white letter-spacing-2" id="mobileMenuOffcanvasLabel">BOUTIQUE MENU</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <!-- Brand Signature in Menu -->
+        <div class="p-4 text-center border-bottom bg-white">
+            <h4 class="brand-logo-text mb-1" style="font-size: 1.5rem;">KRISHNA ARTS</h4>
+            <p class="brand-subtext text-uppercase mb-0">The Royal Saree Legacy</p>
+        </div>
+
+        <div class="mobile-nav-list py-3">
+            <div class="mobile-nav-group-title px-4 py-2 small text-muted text-uppercase letter-spacing-1 fw-bold">Collections</div>
+            
+            @foreach (var cat in categories)
+            {
+                <a class="mobile-nav-link px-4 py-3 d-flex align-items-center justify-content-between text-decoration-none text-dark border-bottom" href="/product/@cat.Name.Replace(" ", "")">
+                    <span class="fw-bold"><i class="fas @(cat.Name == "Sarees" ? "fa-spa" : "fa-gem") me-3 text-maroon opacity-75"></i> @cat.Name</span>
+                    <i class="fas fa-chevron-right small text-muted"></i>
+                </a>
+            }
+
+            <a class="mobile-nav-link px-4 py-3 d-flex align-items-center justify-content-between text-decoration-none text-dark border-bottom" href="/product/NewArrivals/Index">
+                <span class="fw-bold"><i class="fas fa-star me-3 text-maroon opacity-75"></i> New Arrivals</span>
+                <i class="fas fa-chevron-right small text-muted"></i>
+            </a>
+            <a class="mobile-nav-link px-4 py-3 d-flex align-items-center justify-content-between text-decoration-none text-dark border-bottom" href="/product/Collections/Index">
+                <span class="fw-bold"><i class="fas fa-crown me-3 text-maroon opacity-75"></i> Curated Collections</span>
+                <i class="fas fa-chevron-right small text-muted"></i>
+            </a>
+
+            <div class="mobile-nav-group-title px-4 py-2 mt-4 small text-muted text-uppercase letter-spacing-1 fw-bold">Special Offers</div>
+            <a class="mobile-nav-link px-4 py-3 d-flex align-items-center justify-content-between text-decoration-none text-maroon border-bottom bg-white" href="/product/Sale/Index">
+                <span class="fw-bold"><i class="fas fa-percentage me-2"></i> Boutique Sale</span>
+                <i class="fas fa-chevron-right small opacity-50"></i>
+            </a>
+
+            <div class="mobile-nav-group-title px-4 py-2 mt-4 small text-muted text-uppercase letter-spacing-1 fw-bold">Support & Legal</div>
+            <a class="mobile-nav-link px-4 py-2 d-block text-decoration-none text-muted small" href="/Home/Faq">Frequently Asked Questions</a>
+            <a class="mobile-nav-link px-4 py-2 d-block text-decoration-none text-muted small" href="/product/TrackOrder">Track Order</a>
+            <a class="mobile-nav-link px-4 py-2 d-block text-decoration-none text-muted small" href="/Home/Privacy">Privacy Policy</a>
+        </div>
+
+        <div class="p-4 mt-4 text-center">
+            <div class="mb-3">
+                <i class="fas fa-crown text-maroon fs-1"></i>
+            </div>
+            <p class="small text-muted mb-0">Crafting Heritage Since 2026</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .mobile-nav-link {
+        transition: background-color 0.3s ease;
+        background-color: transparent;
+        position: relative;
+        z-index: 5;
+    }
+    .mobile-nav-link:active {
+        background-color: #f8f1f1;
+    }
+    .mobile-nav-group-title {
+        font-size: 0.7rem;
+        background-color: rgba(0,0,0,0.02);
+    }
+</style>

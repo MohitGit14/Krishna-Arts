@@ -1,0 +1,68 @@
+@if (TempData["RecoveryEmail"] == null)
+{
+    <script>window.location.href = '/Account/ForgotPassword';</script>
+}
+
+@{
+    ViewData["Title"] = "Security Verification - Krishna Arts";
+    ViewData["HideHeaderFooter"] = true;
+}
+
+<div class="auth-portal-wrapper" style="background-image: url('/images/Golden-Cocoon_WebBanner.jpg');">
+    <div class="auth-portal-blur-bg"></div>
+    <div class="auth-portal-overlay"></div>
+    
+    <div class="auth-glass-card anim-reveal">
+        <a href="/Account/ForgotPassword" class="auth-close-btn" title="Back">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <div class="text-center mb-4">
+            <h1 class="auth-title-brand m-0">KRISHNA ARTS</h1>
+            <p class="auth-subtitle-brand m-0">Heritage Boutique</p>
+        </div>
+
+        <div class="mb-4 text-center">
+            <h2 class="serif-font fw-bold mb-1" style="font-size: 1.8rem;">Identity Verification</h2>
+            <p class="small" style="color: rgba(255,255,255,0.65);">Please answer your selected security question to proceed.</p>
+        </div>
+
+        <div asp-validation-summary="All" class="alert alert-danger small mb-4 rounded-3 p-3 anim-shake bg-danger border-0 text-white" style="display:none; --bs-bg-opacity: .4; backdrop-filter: blur(10px);"></div>
+
+        <form asp-controller="Account" asp-action="VerifySecurityQuestion" method="post">
+            @Html.AntiForgeryToken()
+            
+            <div class="text-center mb-4 p-3 rounded-3" style="background-color: rgba(0,0,0,0.4); border: 1px solid rgba(212,175,55,0.2);">
+                <p class="tiny-font text-uppercase mb-1" style="color: #D4AF37; letter-spacing: 2px;">Your Security Question</p>
+                <h4 class="serif-font text-white m-0">@ViewBag.Question</h4>
+            </div>
+
+            <div class="rajwadi-input-group mb-4">
+                <label for="answer" class="rajwadi-label">Your Security Answer</label>
+                <input name="answer" type="text" class="form-control" placeholder="Enter your secret answer" required>
+            </div>
+
+            <button type="submit" class="btn btn-rajwadi-cta w-100 mb-4">
+                Verify Identity
+            </button>
+            
+            <div class="text-center">
+                <a href="/Account/Login" class="auth-link-premium small fw-bold">Cancel Recovery</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            gsap.from(".anim-reveal", { y: 50, opacity: 0, duration: 1.2, ease: "power4.out" });
+            if ($('.validation-summary-errors li').length > 0) {
+                $('.alert-danger').show();
+                gsap.from(".anim-shake", { x: 10, repeat: 5, yoyo: true, duration: 0.1 });
+            }
+        });
+    </script>
+}

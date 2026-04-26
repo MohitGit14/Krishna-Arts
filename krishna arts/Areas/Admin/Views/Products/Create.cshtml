@@ -1,0 +1,311 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Add New Product";
+}
+@model krishna_arts.ViewModels.ProductManageViewModel
+
+<div class="mb-4">
+    <h5 class="mb-1 fw-semibold">Add New Product</h5>
+    <small style="color:var(--admin-muted)">Fill in the details below to add a new item to the boutique.</small>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <form asp-area="Admin" asp-controller="Products" asp-action="Create" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-4">
+                    <!-- Context Primary Row -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Category *</label>
+                        <select id="CategoryId" name="CategoryId" asp-for="CategoryId" class="admin-form-control w-100">
+                            <option value="">-- Select Category --</option>
+                            @foreach (var cat in (List<krishna_arts.Models.Category>)ViewBag.Categories)
+                            {
+                                <option value="@cat.Id">@cat.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Base Model Code (Grouping)</label>
+                        <input asp-for="BaseModelCode" class="admin-form-control w-100" placeholder="e.g. BANARASI_V1">
+                        <small class="text-muted" style="font-size: 0.65rem;">Products with the same code appear as color variants.</small>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label fw-medium mb-2">Product Name *</label>
+                        <input asp-for="Name" class="admin-form-control w-100" placeholder="e.g. Midnight Kanjivaram Silk Saree">
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Commercial Row -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-medium mb-2">Sale Price (₹) *</label>
+                        <input asp-for="Price" type="number" step="0.01" class="admin-form-control w-100" placeholder="e.g. 14599">
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-medium mb-2">Original Price (₹)</label>
+                        <input asp-for="OriginalPrice" type="number" step="0.01" class="admin-form-control w-100" placeholder="e.g. 17999">
+                        <span asp-validation-for="OriginalPrice" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-medium mb-2">Stock Quantity *</label>
+                        <input asp-for="Stock" type="number" class="admin-form-control w-100" placeholder="e.g. 25">
+                        <span asp-validation-for="Stock" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Heritage Specification Block -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Fabric Type</label>
+                        <select asp-for="Fabric" class="admin-form-control w-100">
+                            <option value="">-- Select Fabric --</option>
+                            @foreach (var fabric in (List<string>)ViewBag.Fabrics)
+                            {
+                                <option value="@fabric">@fabric</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Fabric" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Color Palette</label>
+                        <select asp-for="Color" class="admin-form-control w-100">
+                            <option value="">-- Select Color --</option>
+                            @foreach (var color in (List<string>)ViewBag.Colors)
+                            {
+                                <option value="@color">@color</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Color" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Occasion</label>
+                        <select asp-for="Occasion" class="admin-form-control w-100">
+                            <option value="">-- Select Occasion --</option>
+                            @foreach (var occasion in (List<string>)ViewBag.Occasions)
+                            {
+                                <option value="@occasion">@occasion</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Occasion" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium mb-2">Heritage Region</label>
+                        <select asp-for="Region" class="admin-form-control w-100">
+                            <option value="">-- Select Region --</option>
+                            @foreach (var region in (List<string>)ViewBag.Regions)
+                            {
+                                <option value="@region">@region</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Region" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label fw-medium mb-2">Craft / Style</label>
+                        <select asp-for="Craft" class="admin-form-control w-100">
+                            <option value="">-- Select Craft --</option>
+                            @foreach (var craft in (List<string>)ViewBag.Crafts)
+                            {
+                                <option value="@craft">@craft</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Craft" class="text-danger small"></span>
+                    </div>
+                    <div id="lookContainer" class="col-md-12">
+                        <label class="form-label fw-medium mb-2">Shop By Look</label>
+                        <select asp-for="Look" class="admin-form-control w-100">
+                            <option value="">-- Select Look/Collection --</option>
+                            @foreach (var look in (List<string>)ViewBag.Looks)
+                            {
+                                <option value="@look">@look</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Look" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-medium mb-2">Description</label>
+                        <textarea asp-for="Description" class="admin-form-control w-100" rows="4"
+                                  placeholder="Describe the weave, texture, and heritage of this piece..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-medium mb-2">Product Images</label>
+                        <input asp-for="ImageFiles" type="file" accept="image/*" multiple="multiple" class="admin-form-control w-100"
+                               id="imageInput" onchange="previewImages(this)">
+                        <small class="text-muted mt-1 d-block">You can select up to 10 photos at a time.</small>
+                        <div id="imagePreviewContainer" class="d-flex flex-wrap gap-2 mt-3"></div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="IsFeatured" class="form-check-input" type="checkbox" id="isFeatured">
+                            <label class="form-check-label" for="isFeatured" style="color:var(--admin-muted);">
+                                Mark as Featured Product <i class="fas fa-star ms-1" style="color:#fbbf24"></i>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn-admin-primary px-5 py-2 rounded-3">
+                                <i class="fas fa-plus me-2"></i> Add Product
+                            </button>
+                            <a asp-area="Admin" asp-controller="Products" asp-action="Index"
+                               class="btn-admin-outline text-decoration-none px-4 py-2 rounded-3">Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Store original saree options from ViewBag
+    const sareeOptions = {
+        fabrics: @Html.Raw(Json.Serialize(ViewBag.Fabrics)),
+        colors: @Html.Raw(Json.Serialize(ViewBag.Colors)),
+        occasions: @Html.Raw(Json.Serialize(ViewBag.Occasions)),
+        regions: @Html.Raw(Json.Serialize(ViewBag.Regions)),
+        crafts: @Html.Raw(Json.Serialize(ViewBag.Crafts)),
+        looks: @Html.Raw(Json.Serialize(ViewBag.Looks))
+    };
+
+    const kurtaOptions = {
+        styles: ["Straight Fit", "A-Line Styles", "Anarkali Sets", "Short Kurtis"],
+        fabrics: ["Soft Cotton", "Pure Silk", "Comfort Rayon", "Chanderi Silk"],
+        occasions: ["Daily Wear", "Office Wear", "Festive Sets", "Evening Party"]
+    };
+
+    const blouseOptions = {
+        fabrics: ["Cotton Blouses", "Silk Blouses", "Viscose Silk", "Linen Mix"],
+        colors: ["Red & Pink", "Indigo Blue", "Midnight Black", "Classic Ivory"],
+        types: ["Embroidered", "Hand Printed", "Block Printed", "Chikankari"]
+    };
+
+    const dressMaterialOptions = {
+        fabrics: ["Viscose Suits", "Silk Cotton", "Tissue Silk", "Pure Cotton", "Organza Suits"],
+        colors: ["Blue Suits", "Pink Suits", "Red Suits", "Yellow Suits"]
+    };
+
+    function updateCategoryFields() {
+        const categorySelect = document.getElementById('CategoryId');
+        if (!categorySelect) return;
+
+        const selectedText = categorySelect.options[categorySelect.selectedIndex].text.toLowerCase();
+        const isKurta = selectedText.includes('kurta');
+        const isBlouse = selectedText.includes('blouse');
+        const isDress = selectedText.includes('dress material');
+
+        // Target Elements
+        const fabricSelect = document.getElementById('Fabric');
+        const colorSelect = document.getElementById('Color'); 
+        const occasionSelect = document.getElementById('Occasion');
+        const regionSelect = document.getElementById('Region');
+        const craftSelect = document.getElementById('Craft');
+
+        // Target Labels & Containers
+        const fabricLabel = fabricSelect.previousElementSibling;
+        const colorLabel = colorSelect.previousElementSibling;
+        const occasionLabel = occasionSelect.previousElementSibling;
+        const craftLabel = craftSelect.previousElementSibling;
+        const regionContainer = regionSelect.closest('.col-md-6');
+        const occasionContainer = occasionSelect.closest('.col-md-6');
+        const craftContainer = craftSelect.closest('div'); // col-md-12
+
+        // Reset Visibility
+        regionContainer.style.display = 'block';
+        occasionContainer.style.display = 'block';
+        craftContainer.style.display = 'block';
+        const lookContainer = document.getElementById('lookContainer');
+        if (lookContainer) lookContainer.style.display = 'block';
+
+        if (isKurta) {
+            fabricLabel.innerHTML = "Shop By Fabric";
+            colorLabel.innerHTML = "Shop By Style";
+            occasionLabel.innerHTML = "Shop By Occasion";
+            craftLabel.innerHTML = "Craft / Style";
+            regionContainer.style.display = 'none'; 
+
+            updateDropdown(fabricSelect, kurtaOptions.fabrics, "-- Select Fabric --");
+            updateDropdown(colorSelect, kurtaOptions.styles, "-- Select Style --");
+            updateDropdown(occasionSelect, kurtaOptions.occasions, "-- Select Occasion --");
+            updateDropdown(craftSelect, sareeOptions.crafts, "-- Select Craft --");
+        } 
+        else if (isBlouse) {
+            fabricLabel.innerHTML = "Shop By Fabric";
+            colorLabel.innerHTML = "Shop By Colour";
+            craftLabel.innerHTML = "Shop By Type";
+            occasionContainer.style.display = 'none';
+            regionContainer.style.display = 'none';
+
+            updateDropdown(fabricSelect, blouseOptions.fabrics, "-- Select Fabric --");
+            updateDropdown(colorSelect, blouseOptions.colors, "-- Select Colour --");
+            updateDropdown(craftSelect, blouseOptions.types, "-- Select Type --");
+        }
+        else if (isDress) {
+            fabricLabel.innerHTML = "Shop By Fabric";
+            colorLabel.innerHTML = "Shop By Colour";
+            occasionContainer.style.display = 'none';
+            regionContainer.style.display = 'none';
+            craftContainer.style.display = 'none';
+
+            updateDropdown(fabricSelect, dressMaterialOptions.fabrics, "-- Select Fabric --");
+            updateDropdown(colorSelect, dressMaterialOptions.colors, "-- Select Colour --");
+            if (lookContainer) lookContainer.style.display = 'none';
+        }
+        else {
+            if (lookContainer) lookContainer.style.display = 'block';
+            fabricLabel.innerHTML = "Fabric Type";
+            colorLabel.innerHTML = "Color Palette";
+            occasionLabel.innerHTML = "Occasion";
+            craftLabel.innerHTML = "Craft / Style";
+
+            updateDropdown(fabricSelect, sareeOptions.fabrics, "-- Select Fabric --");
+            updateDropdown(colorSelect, sareeOptions.colors, "-- Select Color --");
+            updateDropdown(occasionSelect, sareeOptions.occasions, "-- Select Occasion --");
+            updateDropdown(craftSelect, sareeOptions.crafts, "-- Select Craft --");
+        }
+    }
+
+    function updateDropdown(select, options, defaultText) {
+        const currentValue = select.value;
+        select.innerHTML = `<option value="">${defaultText}</option>`;
+        options.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt;
+            option.text = opt;
+            if (opt === currentValue) option.selected = true;
+            select.appendChild(option);
+        });
+    }
+
+    // Initialize listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('CategoryId');
+        if (categorySelect) {
+            categorySelect.addEventListener('change', updateCategoryFields);
+            updateCategoryFields(); // Run on load
+        }
+    });
+
+    function previewImages(input) {
+        const container = document.getElementById('imagePreviewContainer');
+        container.innerHTML = '';
+        
+        if (input.files) {
+            Array.from(input.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.maxHeight = '150px';
+                    img.style.borderRadius = '10px';
+                    img.style.border = '1px solid var(--admin-border)';
+                    img.style.objectFit = 'cover';
+                    container.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+</script>
+}

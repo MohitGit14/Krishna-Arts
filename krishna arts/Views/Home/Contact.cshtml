@@ -1,0 +1,131 @@
+@{
+    ViewData["Title"] = "Contact Us - Krishna Arts";
+}
+
+<div class="contact-page-wrapper bg-white py-5 min-vh-100">
+    <!-- Header Section -->
+    <div class="container text-center py-5">
+        <h1 class="serif-font display-4 mb-3" style="color: #7B2B3E;">Contact Us</h1>
+        <p class="text-muted italic-font fs-5">We are here to assist you. Reach out for any inquiries regarding our heritage collections.</p>
+    </div>
+
+    <!-- Contact Cards Section -->
+    <div class="container mb-5">
+        <div class="row g-4 justify-content-center">
+            <!-- Visit Us -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 p-4 text-center rounded-4 transition-smooth hvr-grow">
+                    <div class="icon-wrapper mb-3 mx-auto d-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: rgba(123, 43, 62, 0.05);">
+                        <i class="fas fa-map-marker-alt fs-4" style="color: #7B2B3E;"></i>
+                    </div>
+                    <h5 class="serif-font fw-bold mb-2">Visit Us</h5>
+                    <p class="text-muted small mb-0">
+                        Krishna Arts, Plot No-P/655,<br>
+                        1st & 2nd Floor, New GIDC,<br>
+                        Katargam, Surat.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Business Hours -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 p-4 text-center rounded-4 transition-smooth hvr-grow">
+                    <div class="icon-wrapper mb-3 mx-auto d-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: rgba(123, 43, 62, 0.05);">
+                        <i class="far fa-clock fs-4" style="color: #7B2B3E;"></i>
+                    </div>
+                    <h5 class="serif-font fw-bold mb-2">Business Hours</h5>
+                    <p class="text-muted small mb-0">
+                        Monday - Saturday<br>
+                        10:00 AM - 7:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+            </div>
+
+            <!-- Call Us -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 p-4 text-center rounded-4 transition-smooth hvr-grow">
+                    <div class="icon-wrapper mb-3 mx-auto d-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: rgba(123, 43, 62, 0.05);">
+                        <i class="fas fa-phone-alt fs-4" style="color: #7B2B3E;"></i>
+                    </div>
+                    <h5 class="serif-font fw-bold mb-2">Call Us</h5>
+                    <p class="text-muted small mb-0">
+                        <a href="tel:+919099716431" class="text-decoration-none text-muted">+91 90997 16431</a><br>
+                        Direct Industry Line
+                    </p>
+                </div>
+            </div>
+
+            <!-- Email Us -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100 p-4 text-center rounded-4 transition-smooth hvr-grow">
+                    <div class="icon-wrapper mb-3 mx-auto d-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: rgba(123, 43, 62, 0.05);">
+                        <i class="far fa-envelope fs-4" style="color: #7B2B3E;"></i>
+                    </div>
+                    <h5 class="serif-font fw-bold mb-2">Email Us</h5>
+                    <p class="text-muted small mb-0">
+                        <a href="mailto:krishnaarts32@gmail.com" class="text-decoration-none text-muted">krishnaarts32@gmail.com</a><br>
+                        Official Heritage Inquiries
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Form & Map Section -->
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Messaging Form -->
+            <div class="col-lg-6">
+                <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                    <h3 class="serif-font mb-4" style="color: #7B2B3E;">Send Us a Message</h3>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-uppercase letter-spacing-1">Your Name</label>
+                                <input type="text" class="form-control rounded-pill px-4" placeholder="Enter your full name" style="height: 50px; border-color: #eee;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase letter-spacing-1">Email Address</label>
+                                <input type="email" class="form-control rounded-pill px-4" placeholder="name@example.com" style="height: 50px; border-color: #eee;">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase letter-spacing-1">Contact Number</label>
+                                <input type="tel" class="form-control rounded-pill px-4" placeholder="10-digit mobile" style="height: 50px; border-color: #eee;">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-uppercase letter-spacing-1">Your Message</label>
+                                <textarea class="form-control rounded-4 p-4" rows="5" placeholder="Tell us how we can help you discovery heritage excellence..." style="border-color: #eee;"></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="button" class="btn text-white rounded-pill px-5 py-3 fw-bold w-100 shadow-sm transition-smooth hvr-grow" 
+                                        style="background: #7B2B3E;" onclick="alert('Thank you for reaching out! A boutique consultant will contact you shortly.')">
+                                    SEND MESSAGE
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="col-lg-6">
+                <div class="rounded-4 overflow-hidden shadow-sm h-100 border" style="min-height: 400px;">
+                    <!-- Embedded Map for Krishna Arts, Plot No-P/655, New GIDC, Katargam, Surat -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.730043130452!2d72.82736560000001!3d21.2405625!2m3!1f0!2f3!0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04f4347783353%3A0xc3ab5d4925832a84!2sKrishna%20Arts!5e0!3m2!1sen!2sin!4v1712671000000!5m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .transition-smooth { transition: all 0.3s ease; }
+    .hvr-grow:hover { transform: scale(1.02); }
+    .card { border: 1px solid rgba(0,0,0,0.05) !important; }
+</style>

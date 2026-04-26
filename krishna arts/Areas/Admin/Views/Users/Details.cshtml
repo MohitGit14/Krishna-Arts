@@ -1,0 +1,150 @@
+@model krishna_arts.Models.ApplicationUser
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Patron Details - " + (Model.FullName ?? Model.Email);
+    var roles = ViewBag.Roles as IList<string>;
+}
+
+<div class="mb-5">
+    <a asp-action="Index" class="btn-admin-outline text-decoration-none mb-4 d-inline-block">
+        <i class="fas fa-arrow-left me-2"></i> Back to Directory
+    </a>
+    <h1 class="serif-font display-5 mb-1">Patron Profile</h1>
+    <p class="text-muted small text-uppercase letter-spacing-2">In-depth view of boutique registered client</p>
+</div>
+
+<div class="row g-5">
+    <div class="col-lg-4">
+        <div class="admin-card text-center p-5">
+            <div class="avatar-lg rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" 
+                 style="width: 100px; height: 100px; background: rgba(123, 43, 62, 0.1); color: var(--admin-accent); font-size: 2.5rem; border: 2px solid var(--admin-border);">
+                @(Model.FullName?.Substring(0, 1) ?? Model.Email?.Substring(0, 1) ?? "U")
+            </div>
+            <h4 class="serif-font text-white mb-2">@(Model.FullName ?? "Unidentified Client")</h4>
+            <div class="badge-delivered border-0 mb-4" style="background: rgba(52, 152, 219, 0.1); color: #60a5fa !important;">
+                ID: @Model.Id.Substring(0, 8)
+            </div>
+            
+            <div class="mt-4 pt-4 border-top border-secondary">
+                <p class="text-muted small text-uppercase mb-2">Assigned Privileges</p>
+                @if (roles != null)
+                {
+                    foreach (var role in roles)
+                    {
+                        <span class="badge @(role == "Admin" ? "bg-maroon" : "bg-secondary") rounded-pill px-3 py-2 me-1">@role</span>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="admin-card h-100">
+            <h5 class="serif-font mb-4 border-bottom pb-3">Administrative Dossier</h5>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Electronic Mail</label>
+                    <div class="text-white fw-medium">@Model.Email</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Phone Correspondence</label>
+                    <div class="text-white fw-medium">@(Model.PhoneNumber ?? "No Number on Record")</div>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label d-block text-muted small mb-1">Residential Address</label>
+                    <div class="text-white fw-medium">
+                        @(string.IsNullOrEmpty(Model.Address) ? "No Address Provided" : Model.Address)<br />
+                        @Model.City, @Model.State @Model.ZipCode
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Email Verification</label>
+                    <div>
+                        @if (Model.EmailConfirmed)
+                        {
+                            <span class="text-success small"><i class="fas fa-check-circle me-1"></i> Verified</span>
+                        }
+                        else
+                        {
+                            <span class="text-warning small"><i class="fas fa-exclamation-triangle me-1"></i> Pending Verification</span>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Boutique Key (Plain)</label>
+                    @if (!string.IsNullOrEmpty(Model.PlainPassword))
+                    {
+                        <div class="password-hub d-inline-flex border-0 p-0 bg-transparent">
+                            <span class="password-mask fs-6" id="pwd-detail" data-pwd="@Model.PlainPassword">••••••••</span>
+                            <i class="fas fa-eye eye-toggle ms-2 mt-1" onclick="togglePasswordDetail(this)"></i>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-admin-accent fw-bold" style="letter-spacing: 1px; font-family: monospace; border-bottom: 1px dashed rgba(168, 48, 80, 0.3); display: inline-block;">
+                            Not Captured
+                        </div>
+                    }
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Standard Industry Hash</label>
+                    <div class="text-white-50 font-monospace small" style="word-break: break-all; opacity: 0.6; line-height: 1.2;">
+                        @Model.PasswordHash
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-block text-muted small mb-1">Security Status</label>
+                    <div>
+                        @if (Model.LockoutEnabled)
+                        {
+                            <span class="text-danger small"><i class="fas fa-lock me-1"></i> Lockout Active</span>
+                        }
+                        else
+                        {
+                            <span class="text-success small"><i class="fas fa-shield-alt me-1"></i> Standard Access</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5 pt-4 border-top border-secondary d-flex gap-3">
+                <form asp-action="ToggleAdmin" method="post" class="d-inline">
+                    <input type="hidden" name="userId" value="@Model.Id" />
+                    <button type="submit" class="btn-admin-primary rounded-pill">
+                        <i class="fas @(roles != null && roles.Contains("Admin") ? "fa-user-minus" : "fa-user-shield") me-2"></i>
+                        @(roles != null && roles.Contains("Admin") ? "Revoke Admin Access" : "Promote to Admin")
+                    </button>
+                </form>
+                <form asp-action="Delete" method="post" onsubmit="return confirm('Permanently remove this client from existence?')">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn-admin-outline text-danger border-danger rounded-pill">
+                        <i class="fas fa-trash-alt me-2"></i> Remove Record
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePasswordDetail(iconEl) {
+            const pwdSpan = document.getElementById('pwd-detail');
+            if (!pwdSpan) return;
+
+            const isMasked = pwdSpan.textContent === '••••••••';
+            if (isMasked) {
+                pwdSpan.textContent = pwdSpan.getAttribute('data-pwd');
+                iconEl.classList.remove('fa-eye');
+                iconEl.classList.add('fa-eye-slash');
+                iconEl.style.color = '#fff';
+            } else {
+                pwdSpan.textContent = '••••••••';
+                iconEl.classList.remove('fa-eye-slash');
+                iconEl.classList.add('fa-eye');
+                iconEl.style.color = '';
+            }
+        }
+    </script>
+}

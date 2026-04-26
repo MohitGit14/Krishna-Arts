@@ -1,0 +1,84 @@
+@model krishna_arts.ViewModels.ProductListViewModel
+
+<div class="product-card h-100" data-aos="fade-up">
+    <div class="taneira-card-img mb-3 position-relative overflow-hidden">
+        @if (Model.Stock <= 0)
+        {
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center z-2" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(2px);">
+                <span class="bg-maroon text-white px-3 py-1 fw-bold letter-spacing-2 small shadow-lg" style="transform: rotate(-15deg); border: 2px solid white;">SOLD OUT</span>
+            </div>
+        }
+
+        <!-- Signature Vertical Ribbon -->
+        @if (Model.IsFeatured || Model.Id % 5 == 0)
+        {
+            <div class="new-arrival-ribbon">
+                <i class="fas fa-star"></i>
+                NEW ARRIVAL
+            </div>
+        }
+
+        <!-- Product Image with Smart Path Logic -->
+        <a asp-controller="product" asp-action="Details" asp-route-id="@Model.Id" asp-route-slug="@Model.Slug">
+            @{
+                var imgPath = Model.PrimaryImage ?? "";
+                if (!string.IsNullOrEmpty(imgPath) && !imgPath.StartsWith("/") && !imgPath.StartsWith("http"))
+                {
+                    imgPath = "/images/" + imgPath;
+                }
+            }
+            <img src="@imgPath" 
+                 class="product-image w-100 h-100 object-fit-cover"
+                 alt="@Model.Name" 
+                 onerror="this.onerror=null; this.src='/images/SAPP01AB6314_11.jpg';">
+        </a>
+
+        <!-- Centered Floating Hover Tools -->
+        <div class="shop-hover-tools">
+            <button class="shop-tool-btn" title="Quick View" onclick="quickView(@Model.Id)"><i class="far fa-eye"></i></button>
+            <button class="shop-tool-btn" title="@(Model.IsInWishlist ? "Remove from Wishlist" : "Save to Wishlist")" onclick="addToWishlistDb(@Model.Id, this)"><i class="@(Model.IsInWishlist ? "fas text-maroon" : "far") fa-heart"></i></button>
+        </div>
+    </div>
+
+    <!-- Product Text Details -->
+    <div class="px-1 text-center">
+        <span class="product-label-main text-uppercase letter-spacing-1 small">@(Model.CategoryName ?? "BOUTIQUE")</span>
+        <h6 class="product-title-serif my-1">@Model.Name</h6>
+        
+        <!-- Premium Star Display -->
+        <div class="product-rating mb-2" style="font-size: 0.75rem;">
+            @for (int i = 1; i <= 5; i++)
+            {
+                if (Model.Rating >= i)
+                {
+                    <i class="fas fa-star text-warning"></i>
+                }
+                else if (Model.Rating >= i - 0.5m)
+                {
+                    <i class="fas fa-star-half-alt text-warning"></i>
+                }
+                else
+                {
+                    <i class="far fa-star text-muted opacity-25"></i>
+                }
+            }
+            @if(Model.Rating > 0) {
+                <span class="ms-1 text-muted opacity-75">(@Model.Rating.ToString("F1"))</span>
+            }
+        </div>
+        
+        <div class="product-price-container py-1">
+            <p class="product-price-maroon m-0">
+                <span class="fw-bold">₹@Model.Price.ToString("N0")</span>
+                @if (Model.OriginalPrice.HasValue && Model.OriginalPrice > Model.Price)
+                {
+                    <span class="original-price ms-2 text-muted text-decoration-line-through small">₹@Model.OriginalPrice.Value.ToString("N0")</span>
+                }
+            </p>
+            @if (Model.DiscountPercentage > 0)
+            {
+                <span class="discount-tag text-maroon fw-bold small">@(Model.DiscountPercentage)% OFF</span>
+            }
+        </div>
+    </div>
+</div>

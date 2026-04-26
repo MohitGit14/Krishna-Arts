@@ -1,0 +1,25 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Edit Category";
+}
+@model krishna_arts.Models.Category
+<div class="mb-4"><h5 class="mb-1 fw-semibold">Edit Category</h5></div>
+<div class="row"><div class="col-lg-6">
+<div class="admin-card">
+<form asp-area="Admin" asp-controller="Categories" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+@Html.AntiForgeryToken()
+<div class="mb-4">
+    <label class="form-label fw-medium mb-2">Category Name *</label>
+    <input asp-for="Name" class="admin-form-control w-100">
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+<div class="mb-4">
+    <label class="form-label fw-medium mb-2">Description</label>
+    <textarea asp-for="Description" class="admin-form-control w-100" rows="3"></textarea>
+</div>
+<div class="d-flex gap-3">
+    <button type="submit" class="btn-admin-primary px-5 py-2 rounded-3"><i class="fas fa-save me-2"></i>Save</button>
+    <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="btn-admin-outline text-decoration-none px-4 py-2 rounded-3">Cancel</a>
+</div>
+</form>
+</div></div></div>

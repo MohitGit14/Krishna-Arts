@@ -1,0 +1,386 @@
+/* --- Krishna Arts Boutique Global Admin Unified Theme --- */
+:root {
+    --admin-bg: #0f172a;
+    --admin-sidebar: #101827; 
+    --admin-card: #1e293b;
+    --admin-border: rgba(255, 255, 255, 0.08);
+    --admin-maroon: #7B2B3E;
+    --admin-accent: #a83050;
+    --admin-text: #f1f5f9; 
+    --admin-muted: #cbd5e1;
+    --admin-active: #ffffff;
+}
+
+body {
+    background-color: var(--admin-bg) !important;
+    color: var(--admin-text) !important;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    color: #ffffff !important;
+}
+
+p, span, div, td, th {
+    color: inherit;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: var(--admin-card) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 20px !important;
+    padding: 1.5rem !important;
+    color: var(--admin-text) !important;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+.stat-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+}
+
+.stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: #fff !important;
+    margin-bottom: 0.1rem;
+}
+
+.stat-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px;
+    font-weight: 700; color: var(--admin-muted) !important;
+}
+
+/* Admin Card (Standard) */
+.admin-card {
+    background: var(--admin-card) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 20px !important;
+    padding: 2rem !important;
+    color: var(--admin-text) !important;
+}
+
+/* Tables */
+.admin-table {
+    background: var(--admin-card) !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--admin-border) !important;
+    overflow: hidden;
+}
+
+.admin-table table { 
+    margin: 0; 
+    color: var(--admin-text) !important; 
+    background-color: transparent !important;
+}
+
+.admin-table tr, .admin-table td, .admin-table th {
+    background-color: transparent !important;
+    color: var(--admin-text) !important;
+}
+
+.admin-table th {
+    background: rgba(255,255,255,0.03) !important;
+    padding: 1.2rem 1.5rem !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: var(--admin-muted) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.admin-table td {
+    padding: 1.2rem 1.5rem !important;
+    font-size: 0.9rem !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    color: var(--admin-text) !important;
+    vertical-align: middle;
+}
+
+.admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* Buttons */
+.btn-admin-primary {
+    background: var(--admin-maroon) !important;
+    color: white !important;
+    border: none;
+    font-size: 0.85rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px;
+    padding: 12px 28px; border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-admin-primary:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(123, 43, 62, 0.4); }
+
+.btn-admin-outline {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid var(--admin-border) !important;
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 8px 20px; border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-admin-outline:hover { background: rgba(255,255,255,0.05) !important; border-color: var(--admin-accent) !important; }
+
+/* Status Badges */
+.badge-pending { background: rgba(245,158,11,0.1) !important; color: #fbbf24 !important; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.badge-shipped { background: rgba(59,130,246,0.1) !important; color: #60a5fa !important; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.badge-delivered { background: rgba(16,185,129,0.1) !important; color: #34d399 !important; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.badge-cancelled { background: rgba(239,68,68,0.1) !important; color: #f87171 !important; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+
+/* Typography */
+.serif-font { font-family: 'Playfair Display', serif; }
+.shadow-premium { box-shadow: 0 15px 45px rgba(0,0,0,0.3) !important; }
+.italic-font { font-style: italic; }
+
+/* Form Controls */
+.admin-form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--admin-border) !important;
+    color: var(--admin-text) !important;
+    padding: 12px 20px !important;
+    border-radius: 12px !important;
+    font-size: 0.9rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.admin-form-control:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--admin-accent) !important;
+    box-shadow: 0 0 0 4px rgba(168, 48, 80, 0.2) !important;
+    outline: none !important;
+}
+
+.admin-form-control::placeholder {
+    color: var(--admin-muted) !important;
+    opacity: 0.5 !important;
+}
+
+label.form-label {
+    color: var(--admin-muted) !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    font-weight: 700 !important;
+}
+
+select.admin-form-control option {
+    background: var(--admin-card) !important;
+    color: var(--admin-text) !important;
+}
+
+/* Validation */
+.field-validation-error {
+    color: #f87171 !important;
+    font-size: 0.75rem !important;
+    margin-top: 5px !important;
+    display: block !important;
+}
+
+/* --- Couture Boutique Refinements --- */
+.couture-card {
+    background: linear-gradient(135deg, #1e293b 0%, #111827 100%) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-top: 3px solid var(--admin-accent) !important;
+    border-radius: 20px !important;
+    padding: 2rem !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.couture-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.stat-pulse {
+    animation: text-glow 2s infinite alternate;
+}
+
+@keyframes text-glow {
+    from { text-shadow: 0 0 2px rgba(255,255,255,0.1); }
+    to { text-shadow: 0 0 10px rgba(168, 48, 80, 0.5); }
+}
+
+.order-timeline-v {
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+.order-timeline-v::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: var(--admin-border);
+}
+
+.timeline-step {
+    position: relative;
+    padding-bottom: 2rem;
+}
+
+.timeline-step:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2.3rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--admin-card);
+    border: 2px solid var(--admin-border);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.timeline-step.active .timeline-marker {
+    background: var(--admin-accent);
+    border-color: #fff;
+    box-shadow: 0 0 10px var(--admin-accent);
+}
+
+.timeline-step.completed .timeline-marker {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.timeline-time {
+    font-size: 0.75rem;
+    color: var(--admin-muted);
+}
+
+/* Scrollbar Customization for Tables */
+.admin-table::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+.admin-table::-webkit-scrollbar-thumb {
+    background: var(--admin-border);
+    border-radius: 10px;
+}
+
+.admin-table::-webkit-scrollbar-thumb:hover {
+    background: var(--admin-accent);
+}
+
+/* =============================================================
+   PREMIUM ADMIN SUITE (Couture Sidebar & Logic)
+   ============================================================= */
+
+/* Couture Status Indicator */
+.boutique-status {
+    font-size: 0.65rem;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffd700;
+    animation: statusPulse 2s infinite;
+}
+@keyframes statusPulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* Sidebar Hierarchy Refinement */
+.sidebar-luxury-nav {
+    padding: 10px 0;
+}
+.sidebar-link-gold:hover {
+    background: linear-gradient(90deg, rgba(123, 43, 62, 0.2) 0%, transparent 100%) !important;
+    border-left: 3px solid var(--admin-accent);
+}
+
+/* Rapid Status fulfillment Dropdown */
+.status-select-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.status-select {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    padding: 4px 24px 4px 12px;
+    border-radius: 20px;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.status-select:hover {
+    border-color: var(--admin-accent);
+    color: #fff;
+}
+.status-select-wrapper::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.6rem;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Password Visibility Toggle Hub */
+.password-hub {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.2);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px dashed rgba(255,255,255,0.1);
+}
+.password-mask {
+    font-family: monospace;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: var(--admin-accent);
+}
+.eye-toggle {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+.eye-toggle:hover {
+    opacity: 1;
+    color: #fff;
+}

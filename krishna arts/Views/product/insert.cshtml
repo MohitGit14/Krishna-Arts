@@ -1,0 +1,62 @@
+@model krishna_arts.Models.Product
+
+@{
+    ViewData["Title"] = "Curate New Masterpiece";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8" data-aos="fade-up">
+            <div class="card border-0 shadow-soft p-4 p-md-5 bg-white">
+                <div class="text-center mb-5">
+                    <h6 class="text-uppercase letter-spacing-2 text-muted mb-2">Inventory Management</h6>
+                    <h2 class="serif-font display-6">Curate New Masterpiece</h2>
+                    <div class="mx-auto bg-accent" style="width: 40px; height: 2px; margin-top: 15px;"></div>
+                </div>
+
+                <form method="post" asp-action="insert" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Product ID</label>
+                            <input type="number" name="id" class="form-control rounded-0 border-0 border-bottom bg-light px-2" placeholder="e.g. 5001" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Material / Craft ID</label>
+                            <input type="number" name="materialId" class="form-control rounded-0 border-0 border-bottom bg-light px-2" placeholder="e.g. 10" required />
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Saree Name / Title</label>
+                            <input type="text" name="name" class="form-control rounded-0 border-0 border-bottom bg-light px-2" placeholder="e.g. Midnight Kanjeevarum Silk" required />
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Category ID</label>
+                            <input type="number" name="catId" class="form-control rounded-0 border-0 border-bottom bg-light px-2" placeholder="e.g. 1 for Silk, 2 for Cotton" required />
+                        </div>
+
+                        <div class="col-12 mb-3">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Detailed Description</label>
+                            <textarea name="description" class="form-control rounded-0 border-0 border-bottom bg-light px-2" rows="3" placeholder="Describe the weave, texture, and heritage..." required></textarea>
+                        </div>
+
+                        <div class="col-12 mb-5">
+                            <label class="form-label text-uppercase small letter-spacing-1 fw-bold text-muted">Product Image Path</label>
+                            <input type="text" name="image" class="form-control rounded-0 border-0 border-bottom bg-light px-2" placeholder="/images/your-saree.jpg" required />
+                            <small class="text-muted mt-2 d-block">Please provide the local path from your boutique's image folder (e.g. /images/saree1.jpg).</small>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn-premium py-3">Add to Boutique Collection</button>
+                    </div>
+
+                    <div class="text-center">
+                        <a asp-action="product" class="text-muted small text-decoration-none border-bottom border-muted">Back to Inventory</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,213 @@
+@model List<krishna_arts.Models.Category>
+
+<div class="category-nav-row d-none d-lg-flex shadow-sm bg-white">
+    @foreach (var category in Model)
+    {
+        @if (category.Name == "Sarees")
+        {
+            <div class="cat-nav-item has-mega-menu">
+                <a class="category-nav-link" href="/product/Sarees">Sarees</a>
+                <div class="mega-menu-wrapper">
+                    <div class="mega-grid-container" style="--mega-cols: 6;">
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Style</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?occasions=Summer Sarees">Summer Sarees</a></li>
+                                <li><a href="/product/Sarees?occasions=Formal Sarees">Formal Sarees</a></li>
+                                <li><a href="/product/Sarees?occasions=Casual Sarees">Casual Sarees</a></li>
+                                <li><a href="/product/Sarees?occasions=Festive Sarees">Festive Sarees</a></li>
+                                <li><a href="/product/Sarees?occasions=Bridal Sarees">Bridal Sarees</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Occasion</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?occasions=Party Wear">Party Wear</a></li>
+                                <li><a href="/product/Sarees?occasions=Haldi%20%26%20Mehendi">Haldi & Mehendi</a></li>
+                                <li><a href="/product/Sarees?occasions=Engagement">Engagement</a></li>
+                                <li><a href="/product/Sarees?occasions=Graduation%20%26%20Farewell">Graduation & Farewell</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Fabric</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?fabrics=Pure%20Cotton">Pure Cotton</a></li>
+                                <li><a href="/product/Sarees?fabrics=Pure%20Silk">Pure Silk</a></li>
+                                <li><a href="/product/Sarees?fabrics=Kota%20Doria">Kota Doria</a></li>
+                                <li><a href="/product/Sarees?fabrics=Khadi%20Silk">Khadi Silk</a></li>
+                                <li><a href="/product/Sarees?fabrics=Mulmul%20Cotton">Mulmul Cotton</a></li>
+                                <li><a href="/product/Sarees?fabrics=Linen%20Heritage">Linen Heritage</a></li>
+                                <li><a href="/product/Sarees?fabrics=Crepe%20%26%20Georgette">Crepe & Georgette</a></li>
+                                <li><a href="/product/Sarees?fabrics=Tissue%20Silk">Tissue Silk</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Colour</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?colors=Ivory%20%26%20White">Ivory & White</a></li>
+                                <li><a href="/product/Sarees?colors=Soft%20Pastels">Soft Pastels</a></li>
+                                <li><a href="/product/Sarees?colors=Blush%20Pink">Blush Pink</a></li>
+                                <li><a href="/product/Sarees?colors=Royal%20Red">Royal Red</a></li>
+                                <li><a href="/product/Sarees?colors=Gilded%20Gold">Gilded Gold</a></li>
+                                <li><a href="/product/Sarees?colors=Emerald%20Green">Emerald Green</a></li>
+                                <li><a href="/product/Sarees?colors=Midnight%20Black">Midnight Black</a></li>
+                                <li><a href="/product/Sarees?colors=Multicolor%20Weaves">Multicolor Weaves</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Price</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?maxPrice=2500">Under ₹2,500</a></li>
+                                <li><a href="/product/Sarees?minPrice=2500&maxPrice=5000">₹2,500 - ₹5,000</a></li>
+                                <li><a href="/product/Sarees?minPrice=5000&maxPrice=10000">₹5,000 - ₹10,000</a></li>
+                                <li><a href="/product/Sarees?minPrice=10000">Above ₹10,000</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Look</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Sarees?search=Floral%20Garden">Floral Garden</a></li>
+                                <li><a href="/product/Sarees?search=Minimalist%20Handloom">Minimalist Handloom</a></li>
+                                <li><a href="/product/Sarees?search=Traditional%20Bandhani">Traditional Bandhani</a></li>
+                                <li><a href="/product/Sarees?search=Luxe%20Embroidery">Luxe Embroidery</a></li>
+                                <li><a href="/product/Sarees?search=Modern%20Geometric">Modern Geometric</a></li>
+                                <li><a href="/product/Sarees?search=Solid%20Elegance">Solid Elegance</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else if (category.Name == "Kurtas")
+        {
+            <div class="cat-nav-item has-mega-menu">
+                <a class="category-nav-link" href="/product/Kurtas">Kurtas</a>
+                <div class="mega-menu-wrapper">
+                    <div class="mega-grid-container" style="--mega-cols: 3;">
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Style</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Kurtas?search=straight">Straight Fit</a></li>
+                                <li><a href="/product/Kurtas?search=anarkali">Anarkali Sets</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Fabric</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Kurtas?fabrics=Pure%20Cotton">Soft Cotton</a></li>
+                                <li><a href="/product/Kurtas?fabrics=Pure%20Silk">Pure Silk</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Occasion</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Kurtas?occasions=Daily%20Wear">Daily Wear</a></li>
+                                <li><a href="/product/Kurtas?occasions=Festive%20Sets">Festive Sets</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else if (category.Name == "Dress Materials")
+        {
+            <div class="cat-nav-item has-mega-menu">
+                <a class="category-nav-link" href="/product/DressMaterials">Dress Materials</a>
+                <div class="mega-menu-wrapper">
+                    <div class="mega-grid-container" style="--mega-cols: 2;">
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Fabric</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/DressMaterials?fabrics=Viscose%20Suits">Viscose Suits</a></li>
+                                <li><a href="/product/DressMaterials?fabrics=Silk%20Cotton">Silk Cotton</a></li>
+                                <li><a href="/product/DressMaterials?fabrics=Tissue%20Silk">Tissue Silk</a></li>
+                                <li><a href="/product/DressMaterials?fabrics=Pure%20Cotton">Pure Cotton</a></li>
+                                <li><a href="/product/DressMaterials?fabrics=Organza%20Suits">Organza Suits</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Colour</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/DressMaterials?colors=Blue%20Suits">Blue Suits</a></li>
+                                <li><a href="/product/DressMaterials?colors=Pink%20Suits">Pink Suits</a></li>
+                                <li><a href="/product/DressMaterials?colors=Red%20Suits">Red Suits</a></li>
+                                <li><a href="/product/DressMaterials?colors=Yellow%20Suits">Yellow Suits</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else if (category.Name == "Blouses")
+        {
+            <div class="cat-nav-item has-mega-menu">
+                <a class="category-nav-link" href="/product/Blouses">Blouses</a>
+                <div class="mega-menu-wrapper">
+                    <div class="mega-grid-container" style="--mega-cols: 3;">
+                         <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Fabric</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Blouses?fabrics=Cotton%20Blouses">Cotton Blouses</a></li>
+                                <li><a href="/product/Blouses?fabrics=Silk%20Blouses">Silk Blouses</a></li>
+                                <li><a href="/product/Blouses?fabrics=Viscose%20Silk">Viscose Silk</a></li>
+                                <li><a href="/product/Blouses?fabrics=Linen%20Mix">Linen Mix</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Type</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Blouses?crafts=EMBROIDERED">Embroidered</a></li>
+                                <li><a href="/product/Blouses?crafts=Hand%20Printed">Hand Printed</a></li>
+                                <li><a href="/product/Blouses?crafts=Block%20Printed">Block Printed</a></li>
+                                <li><a href="/product/Blouses?crafts=Chikankari">Chikankari</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-menu-column">
+                            <span class="mega-menu-title">Shop By Colour</span>
+                            <ul class="mega-menu-list">
+                                <li><a href="/product/Blouses?colors=Red%20%26%20Pink">Red & Pink</a></li>
+                                <li><a href="/product/Blouses?colors=Indigo%20Blue">Indigo Blue</a></li>
+                                <li><a href="/product/Blouses?colors=Midnight%20Black">Midnight Black</a></li>
+                                <li><a href="/product/Blouses?colors=Classic%20Ivory">Classic Ivory</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="cat-nav-item">
+                <a class="category-nav-link" href="/product/@category.Name.Replace(" ", "")">@category.Name</a>
+            </div>
+        }
+    }
+
+    <!-- Special Static Links -->
+    <div class="cat-nav-item">
+        <a class="category-nav-link" href="/product/NewArrivals/Index">New Arrivals</a>
+    </div>
+    <div class="cat-nav-item dropdown">
+        <a class="category-nav-link dropdown-toggle border-0 bg-transparent px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Sale
+        </a>
+        <div class="dropdown-menu sale-dropdown shadow-lg border-0">
+            @foreach(var cat in Model.Take(3))
+            {
+                <a class="sale-dropdown-item" href="/product/Sale/Index?category=@cat.Name">@cat.Name Sale</a>
+            }
+        </div>
+    </div>
+    <div class="cat-nav-item">
+        <a class="category-nav-link text-rajwadi-gold fw-bold" href="/Home/Heritage">Explore Heritage</a>
+    </div>
+
+    <!-- Enhanced Sticky Filter Toggle -->
+    <div id="stickyHeaderFilter" class="cat-nav-item d-none opacity-0" style="transition: all 0.4s ease;">
+        <button class="btn btn-maroon rounded-pill px-4 py-2 small fw-bold shadow-sm d-flex align-items-center gap-2" 
+                type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileFilterDrawer"
+                style="height: 38px; font-size: 0.7rem; letter-spacing: 1px;">
+            <i class="fas fa-filter"></i> REFINE SELECTION
+        </button>
+    </div>
+</div>

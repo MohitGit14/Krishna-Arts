@@ -1,0 +1,347 @@
+@{
+    ViewData["Title"] = "Track Your Order - Krishna Arts Boutique";
+}
+
+<style>
+    .tracking-progress-fill {
+        background: linear-gradient(90deg, #7B2B3E, #c0392b, #7B2B3E) !important;
+        background-size: 200% 100% !important;
+        animation: liquid-flow 2s linear infinite !important;
+        box-shadow: 0 0 15px rgba(123, 43, 62, 0.4);
+        border-radius: 10px;
+    }
+    
+    @@keyframes liquid-flow {
+        0% { background-position: 200% 0; }
+        100% { background-position: 0% 0; }
+    }
+    
+    .step-active .step-icon {
+        background-color: #7B2B3E !important;
+        color: white !important;
+        transform: scale(1.1);
+        box-shadow: 0 0 0 5px rgba(123, 43, 62, 0.2);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .step-current-pulse .step-icon {
+        animation: pulse-maroon 2s infinite !important;
+        box-shadow: 0 0 0 0px rgba(123, 43, 62, 0.4);
+    }
+    
+    @@keyframes pulse-maroon {
+        0% { box-shadow: 0 0 0 0px rgba(123, 43, 62, 0.5); }
+        70% { box-shadow: 0 0 0 15px rgba(123, 43, 62, 0); }
+        100% { box-shadow: 0 0 0 0px rgba(123, 43, 62, 0); }
+    }
+
+    .tracking-step { opacity: 0.5; transition: opacity 0.5s ease; }
+    .tracking-step.step-active { opacity: 1; }
+</style>
+
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            @if (ViewBag.AutoTrackId == null)
+            {
+                <!-- Restricted Access Message -->
+                <div class="card border-0 shadow-premium mb-5 p-4 p-md-5 text-center" style="border-radius: 20px; background-color: #faf9f6;" data-aos="fade-up">
+                    <div class="mb-4">
+                        <i class="fas fa-user-shield text-maroon fs-1 opacity-50"></i>
+                    </div>
+                    <h2 class="serif-font mb-3">Secure Tracking Only</h2>
+                    <p class="text-muted mb-4 px-md-5">For your security and privacy, real-time tracking of your handcrafted orders is only available via your personalized dashboard.</p>
+                    <div class="mx-auto mb-4" style="width: 50px; height: 2px; background-color: var(--luxury-maroon);"></div>
+                    
+                    <a href="/product/OrderHistory/Index" class="btn btn-maroon px-5 py-3 rounded-pill shadow-premium transition-smooth" style="font-weight: 600; letter-spacing: 1px;">
+                        GO TO ORDER HISTORY
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Tracking Form Card (Hidden Input for Auto-tracking) -->
+                <div class="card border-0 shadow-premium mb-5 p-4 p-md-5 d-none" style="border-radius: 20px; background-color: #faf9f6;" id="trackingInputCard">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-7">
+                            <input type="text" id="orderIdInput" value="@ViewBag.AutoTrackId" class="form-control d-none">
+                        </div>
+                        <div class="col-md-3">
+                            <button id="trackBtn" class="d-none">TRACK</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State placeholder during auto-track -->
+                <!-- Loading State placeholder during auto-track -->
+                <div id="trackLoading" class="text-center py-5 d-none">
+                    <div class="spinner-border text-maroon mb-3" role="status"></div>
+                    <p class="text-muted italic-font">Retrieving your masterpiece status...</p>
+                </div>
+
+                <!-- Error Message (Global) -->
+                <div id="trackError" class="alert alert-danger d-none mt-4 border-0 rounded-3 small py-3 px-4 text-center anim-shake"></div>
+            }
+
+            <!-- Tracking Result Section (Initially Hidden) -->
+            <div id="trackResult" class="d-none">
+                
+                <!-- Order Overview -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 16px; border-left: 5px solid var(--luxury-maroon) !important;">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h5 class="serif-font mb-0" id="resCustomerName">Hi Customer Name</h5>
+                                <p class="text-muted small mb-0">Order ID: <span class="fw-bold text-dark" id="resOrderId">#10245</span> | <span id="resOrderDate">06 Apr 2026</span></p>
+                            </div>
+                            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                                <div class="d-inline-block px-3 py-1 bg-light rounded-pill border small fw-bold text-maroon" id="resStatusLabel">
+                                    PENDING
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Details Card (Inject dynamically) -->
+                <div id="resShippingDets" class="card border-0 shadow-premium overflow-hidden mb-4 d-none" style="border-radius: 16px; background: linear-gradient(135deg, #fff 0%, #fffbf2 100%);">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <i class="fas fa-shipping-fast text-maroon fs-4"></i>
+                            <h6 class="serif-font mb-0 text-uppercase letter-spacing-1">Delivery Bridge Information</h6>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <span class="tiny-font text-muted text-uppercase d-block mb-1">Logistics Partner</span>
+                                <div class="fw-bold text-dark" id="resCarrier">Delhivery</div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="tiny-font text-muted text-uppercase d-block mb-1">Tracking ID</span>
+                                <div class="fw-bold text-dark" id="resTrackingNum">1234567890</div>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="tiny-font text-muted text-uppercase d-block mb-1">Est. Arrival</span>
+                                <div class="fw-bold text-admin-accent" id="resEstDate">12 Apr 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Timeline (Amazon/Flipkart Style) -->
+                <div class="card border-0 shadow-premium overflow-hidden mb-4" style="border-radius: 16px;">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="tracking-timeline-container">
+                            <div class="tracking-progress-line">
+                                <div class="tracking-progress-fill" id="statusProgressFill" style="width: 0%;"></div>
+                            </div>
+                            
+                            <div class="row g-0 justify-content-between position-relative" style="z-index: 1;">
+                                <!-- Step 1: Order Placed -->
+                                <div class="col text-center tracking-step step-active" id="step1">
+                                    <div class="step-icon">
+                                        <i class="fas fa-shopping-basket"></i>
+                                    </div>
+                                    <div class="step-content mt-3">
+                                        <h6 class="small mb-1 fw-bold">Order Placed</h6>
+                                        <p class="tiny-font text-muted mb-0">Success</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 2: Confirmed -->
+                                <div class="col text-center tracking-step" id="step2">
+                                    <div class="step-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="step-content mt-3">
+                                        <h6 class="small mb-1 fw-bold">Confirmed</h6>
+                                        <p class="tiny-font text-muted mb-0">Validated</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 3: Shipped -->
+                                <div class="col text-center tracking-step" id="step3">
+                                    <div class="step-icon">
+                                        <i class="fas fa-shipping-fast"></i>
+                                    </div>
+                                    <div class="step-content mt-3">
+                                        <h6 class="small mb-1 fw-bold">Shipped</h6>
+                                        <p class="tiny-font text-muted mb-0">In Transit</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 4: Out for Delivery -->
+                                <div class="col text-center tracking-step" id="step4">
+                                    <div class="step-icon">
+                                        <i class="fas fa-truck-moving"></i>
+                                    </div>
+                                    <div class="step-content mt-3">
+                                        <h6 class="small mb-1 fw-bold">Out for Delivery</h6>
+                                        <p class="tiny-font text-muted mb-0">Near You</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 5: Delivered -->
+                                <div class="col text-center tracking-step" id="step5">
+                                    <div class="step-icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div class="step-content mt-3">
+                                        <h6 class="small mb-1 fw-bold">Delivered</h6>
+                                        <p class="tiny-font text-muted mb-0">Arrival</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="card border-0 shadow-sm" style="border-radius: 16px;">
+                    <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                        <h6 class="fw-bold text-dark text-uppercase letter-spacing-1 small mb-0">Item(s) In This Order</h6>
+                    </div>
+                    <div class="card-body p-4" id="orderItemsContainer">
+                        <!-- Items will be injected here -->
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <p class="text-muted small italic-font">Need help with your order? <a href="/Home/Contact" class="text-maroon fw-bold text-decoration-none">Contact Boutique Support</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Check for Auto Track ID from URL parameters
+            const autoTrackId = "@ViewBag.AutoTrackId";
+            if (autoTrackId && autoTrackId !== "") {
+                $('#orderIdInput').val(autoTrackId);
+                $('#trackLoading').removeClass('d-none');
+                setTimeout(() => { $('#trackBtn').click(); }, 300);
+            }
+
+            $('#trackBtn').click(function() {
+                const orderId = $('#orderIdInput').val().trim();
+                const btn = $(this);
+                const btnText = btn.find('.btn-text');
+                const spinner = btn.find('.spinner-border');
+                const errorDiv = $('#trackError');
+
+                if (!orderId) {
+                    showError("Please enter a valid Order ID.");
+                    return;
+                }
+
+                // Loading State
+                btn.prop('disabled', true);
+                btnText.addClass('d-none');
+                spinner.removeClass('d-none');
+                errorDiv.addClass('d-none');
+                $('#trackResult').addClass('d-none');
+                $('#trackLoading').removeClass('d-none');
+
+                // AJAX Call
+                $.post('/product/GetOrderStatus', { orderId: parseInt(orderId) }, function(res) {
+                    if (res.success) {
+                        displayTrackingResult(res);
+                    } else {
+                        showError(res.message);
+                    }
+                }).fail(function() {
+                    showError("An unexpected error occurred. Please try again.");
+                }).always(function() {
+                    btn.prop('disabled', false);
+                    btnText.removeClass('d-none');
+                    spinner.addClass('d-none');
+                    $('#trackLoading').addClass('d-none');
+                });
+            });
+
+            function showError(msg) {
+                $('#trackError').text(msg).removeClass('d-none');
+                gsap.from("#trackError", { x: 10, repeat: 5, yoyo: true, duration: 0.1 });
+            }
+
+            function displayTrackingResult(data) {
+                $('#resCustomerName').text("Hi " + data.customerName + "!");
+                $('#resOrderId').text("#" + data.orderId);
+                $('#resOrderDate').text(data.orderDate);
+                $('#resStatusLabel').text(data.status.toUpperCase());
+                
+                // Update Timeline
+                const step = data.statusStep || 1;
+                updateTimelineSteps(step);
+
+                // Update Shipping Details
+                if (data.trackingNumber) {
+                    $('#resCarrier').text(data.carrier || "Heritage Logistics");
+                    $('#resTrackingNum').text(data.trackingNumber);
+                    $('#resEstDate').text(data.estimatedDeliveryDate || "Contact Support");
+                    $('#resShippingDets').removeClass('d-none');
+                } else {
+                    $('#resShippingDets').addClass('d-none');
+                }
+
+                // Inject Items
+                let itemsHtml = '';
+                data.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="d-flex gap-4 align-items-center mb-4 last-mb-0 p-3 bg-light rounded-3">
+                            <img src="${item.image}" alt="${item.name}" class="rounded shadow-sm" style="width: 80px; height: 110px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-1 fw-bold italic-font">${item.name}</h6>
+                                <p class="text-muted small mb-1">Qty: ${item.quantity}</p>
+                                <span class="fw-bold text-maroon">₹ ${item.price.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                $('#orderItemsContainer').html(itemsHtml);
+
+                // Reveal Result
+                $('#trackResult').removeClass('d-none');
+                gsap.from("#trackResult", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+
+                // Start Auto-Refresh Polling if not delivered
+                if (data.status !== "Delivered") {
+                    if (window.trackingInterval) clearInterval(window.trackingInterval);
+                    window.trackingInterval = setInterval(() => {
+                        console.log("Auto-refreshing masterpiece status...");
+                        const orderId = $('#orderIdInput').val().trim();
+                        $.post('/product/GetOrderStatus/Index', { orderId: parseInt(orderId) }, function(res) {
+                            if (res.success) {
+                                displayTrackingResult(res);
+                                if (res.status === "Delivered") {
+                                    clearInterval(window.trackingInterval);
+                                    // Optional: Show a toast or sound
+                                }
+                            }
+                        });
+                    }, 10000); // Check every 10 seconds
+                }
+            }
+
+            function updateTimelineSteps(currentStep) {
+                $('.tracking-step').removeClass('step-active').removeClass('step-current-pulse');
+                for (let i = 1; i <= currentStep; i++) {
+                    $('#step' + i).addClass('step-active');
+                }
+                
+                // Add pulse to the current (last active) step if not delivered
+                if (currentStep < 5) {
+                    $('#step' + currentStep).addClass('step-current-pulse');
+                } else if (currentStep === 5) {
+                    $('#step5').addClass('step-active'); // Final state
+                }
+                
+                // Animate progress line
+                const progressWidth = ((currentStep - 1) / 4) * 100;
+                gsap.to("#statusProgressFill", { width: progressWidth + "%", duration: 1.5, ease: "power2.inOut" });
+            }
+        });
+    </script>
+}

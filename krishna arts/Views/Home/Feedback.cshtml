@@ -1,0 +1,168 @@
+@model IEnumerable<krishna_arts.Models.BoutiqueFeedback>
+@{
+    ViewData["Title"] = "Boutique Experience Feedback - Krishna Arts";
+}
+
+<div class="feedback-page-wrapper bg-white py-5 min-vh-100">
+    <!-- Header Section -->
+    <div class="container text-center py-5">
+        <h1 class="serif-font display-4 mb-3" style="color: #7B2B3E;">Feedback</h1>
+        <p class="text-muted italic-font fs-5">We value your opinion. Please share your experience with Krishna Arts.</p>
+    </div>
+
+    <div class="container py-lg-4">
+        <div class="row g-5">
+            <!-- Left Side: Testimonial Feed -->
+            <div class="col-lg-7 order-2 order-lg-1">
+                <h3 class="serif-font mb-4" style="color: #7B2B3E;">Customer Reviews</h3>
+                
+                <div id="feedbackFeed" class="d-flex flex-column gap-5">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var feedback in Model)
+                        {
+                            <div class="feedback-item anim-fade-up border-bottom pb-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <div class="fw-bold fs-5 serif-font">@feedback.UserName</div>
+                                        <div class="text-warning small mt-1">
+                                            @for(int i = 1; i <= 5; i++) {
+                                                <i class="@(i <= feedback.Rating ? "fas" : "far") fa-star"></i>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="text-muted tiny-font">@feedback.CreatedAt.ToString("dd MMM yyyy")</div>
+                                </div>
+                                <p class="text-muted lh-lg italic-font" style="font-size: 1.05rem;">
+                                    "@feedback.Comment"
+                                </p>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 border rounded-4 bg-light" style="border-style: dashed !important;">
+                            <i class="far fa-heart fa-3x text-muted mb-3 opacity-50"></i>
+                            <h5 class="serif-font text-muted">First Impressions Await</h5>
+                            <p class="text-muted small italic-font mb-0">Be the first patron to share your overall boutique experience.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Right Side: Submission Form -->
+            <div class="col-lg-5 order-1 order-lg-2">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+                        <h3 class="serif-font mb-4" style="color: #7B2B3E;">Give Feedback</h3>
+                        
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <form id="feedbackForm">
+                                @Html.AntiForgeryToken()
+                                <div class="mb-4 text-center">
+                                    <label class="tiny-font text-muted text-uppercase fw-bold letter-spacing-1 d-block mb-3">Rate your Overall Experience</label>
+                                    <div class="testimonial-stars fs-1 text-secondary d-flex justify-content-center gap-2" style="cursor: pointer;">
+                                        <i class="far fa-star hvr-star" data-val="1"></i>
+                                        <i class="far fa-star hvr-star" data-val="2"></i>
+                                        <i class="far fa-star hvr-star" data-val="3"></i>
+                                        <i class="far fa-star hvr-star" data-val="4"></i>
+                                        <i class="far fa-star hvr-star" data-val="5"></i>
+                                    </div>
+                                    <input type="hidden" id="feedbackRating" name="rating" value="0">
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="tiny-font text-muted text-uppercase fw-bold letter-spacing-1 d-block mb-3">Your Testimonial</label>
+                                    <textarea id="feedbackComment" name="comment" class="form-control rounded-4 p-3 border-light shadow-sm" rows="5" style="background: #fafafa; border: 1px solid #eee;" placeholder="How was your journey with our collections and service?"></textarea>
+                                </div>
+
+                                <button type="button" class="btn text-white rounded-pill px-5 py-3 fw-bold w-100 shadow-sm transition-smooth hvr-grow" 
+                                        style="background: #7B2B3E;" onclick="submitBoutiqueFeedback()">
+                                    PUBLISH EXPERIENCE
+                                </button>
+                                <p class="text-center tiny-font text-muted italic-font mt-3">Your feedback helps us sustain the legacy of excellence.</p>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="fas fa-lock text-muted mb-3 fs-3"></i>
+                                <h5 class="serif-font">Sign in to share</h5>
+                                <p class="text-muted small mb-4">Only verified patrons can contribute to the boutique's heritage record.</p>
+                                <a href="/Account/Login?returnUrl=/Home/Feedback" class="btn btn-outline-dark rounded-pill px-5 py-3 fw-bold w-100">
+                                    LOGIN / SIGNUP
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hvr-star { transition: color 0.2s ease, transform 0.2s ease; }
+    .hvr-star:hover { transform: scale(1.2); color: #f59e0b !important; }
+    .hvr-star.fas { color: #f59e0b !important; }
+    .letter-spacing-1 { letter-spacing: 1px; }
+    .transition-smooth { transition: all 0.3s ease; }
+    .hvr-grow:hover { transform: scale(1.02); }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Star rating interaction
+            $('.hvr-star').click(function() {
+                var val = $(this).data('val');
+                $('#feedbackRating').val(val);
+                
+                $('.hvr-star').each(function() {
+                    if ($(this).data('val') <= val) {
+                        $(this).removeClass('far').addClass('fas');
+                    } else {
+                        $(this).removeClass('fas').addClass('far');
+                    }
+                });
+            });
+        });
+
+        function submitBoutiqueFeedback() {
+            var rating = $('#feedbackRating').val();
+            var comment = $('#feedbackComment').val();
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            if (rating == 0) {
+                alert("Please provide a rating for your experience.");
+                return;
+            }
+            if (!comment.trim()) {
+                alert("Please share a few words about your journey with us.");
+                return;
+            }
+
+            $.ajax({
+                url: '/Home/SubmitFeedback',
+                type: 'POST',
+                data: {
+                    rating: rating,
+                    comment: comment,
+                    __RequestVerificationToken: token
+                },
+                success: function(response) {
+                    if (response.success) {
+                        alert(response.message);
+                        location.reload();
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function() {
+                    alert("A logistical error occurred while submitting your feedback. Please try again.");
+                }
+            });
+        }
+    </script>
+}

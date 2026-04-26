@@ -1,0 +1,24 @@
+{
+  "short_name": "Krishna Arts",
+  "name": "Krishna Arts: Royal Saree Boutique",
+  "icons": [
+    {
+      "src": "/images/app-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/app-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FFFAF0",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#8c2a38",
+  "description": "Premium Heritage Saree Boutique - The Royal Saree Legacy"
+}

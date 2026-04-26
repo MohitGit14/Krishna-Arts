@@ -1,0 +1,240 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Manage Orders";
+}
+@model List<krishna_arts.Models.Order>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="mb-1 fw-semibold">Orders</h5>
+        <small style="color:var(--admin-muted)">Review and manage customer orders</small>
+    </div>
+    <div class="text-end d-flex flex-column align-items-end gap-3">
+        <a asp-action="Create" class="btn-admin-primary px-4 py-2 rounded-pill text-decoration-none shadow-premium transition-smooth hover-lift">
+            <i class="fas fa-plus-circle me-2"></i> Create Manual Order
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <div class="text-end">
+                <div class="stat-value text-white" style="font-size: 1.5rem; line-height: 1;">@Model.Count</div>
+                <div class="stat-label text-white-50 tiny-font text-uppercase letter-spacing-1">Transactions Recorded</div>
+            </div>
+            <div class="mx-2" style="width:1px; height:30px; background: rgba(255,255,255,0.1);"></div>
+            <div class="d-flex align-items-center gap-2 p-1 px-3 couture-card" style="border-radius: 8px;">
+                <i class="fas fa-calendar-alt text-muted small"></i>
+                <input type="date" id="orderRegistryDate" class="admin-form-control py-1 border-0 bg-transparent text-white small" 
+                       value="@ViewBag.FilterDate"
+                       onchange="applyDateFilter(this.value)"
+                       style="font-size: 0.7rem; width: 110px; cursor: pointer; outline: none;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-4 anim-fade-up">
+    @foreach (var s in new[]{"Pending","Shipped","Delivered","Cancelled"})
+    {
+        <a asp-area="Admin" asp-controller="Orders" asp-action="Index" asp-route-status="@s" asp-route-date="@ViewBag.FilterDate"
+           class="btn-admin-outline text-decoration-none px-3 py-1 rounded-pill @(ViewBag.FilterStatus==s?"active":"")">@s</a>
+    }
+    <a asp-area="Admin" asp-controller="Orders" asp-action="Index" asp-route-date="@ViewBag.FilterDate"
+       class="btn-admin-outline text-decoration-none px-3 py-1 rounded-pill @(ViewBag.FilterStatus==null?"active":"")">All Transactions</a>
+</div>
+
+<div class="admin-table">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td><span style="color:#a78bfa">@(o.OrderCode ?? $"# {o.Id}")</span></td>
+                        <td>@(o.User?.FullName ?? o.User?.Email ?? "Unknown")</td>
+                        <td>
+                            <div class="small fw-medium">@(o.PaymentMethod == "Online" ? "Online Payment" : "Cash on Delivery")</div>
+                            @if (o.IsPaid) {
+                                <span class="badge bg-success mt-1" style="font-size:0.6rem;opacity:0.8;">PAID</span>
+                            } else {
+                                <span class="badge bg-secondary mt-1" style="font-size:0.6rem;opacity:0.6;">PENDING PAYMENT</span>
+                            }
+                        </td>
+                        <td><span style="color:#34d399">₹@o.TotalAmount.ToString("N0")</span></td>
+                        <td>
+                            <div class="status-select-wrapper">
+                                <select class="status-select" data-current-status="@o.Status" onchange="updateOrderStatusAjax(@o.Id, this.value)" @(o.Status?.Trim() == "Delivered" || o.Status?.Trim() == "Cancelled" ? "disabled" : "")>
+                                    @foreach (var s in new[] { "Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled" })
+                                    {
+                                        int GetRank(string? val) => val?.Trim() switch { "Pending" => 1, "Confirmed" => 2, "Shipped" => 3, "Out for Delivery" => 4, "Delivered" => 5, "Cancelled" => 99, _ => 0 };
+                                        int targetRank = GetRank(s);
+                                        int currentRank = GetRank(o.Status);
+                                        <option value="@s" selected="@(o.Status == s)" disabled="@(currentRank > targetRank && s != "Cancelled")">@s</option>
+                                    }
+                                </select>
+                            </div>
+                        </td>
+                        <td>
+                            <a href="?date=@o.CreatedDate.ToString("yyyy-MM-dd")" class="text-decoration-none transition-all hover:text-admin-accent" style="color:var(--admin-muted)">
+                                @o.CreatedDate.ToString("dd MMM yy")
+                            </a>
+                        </td>
+                        <td>
+                            <a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id"
+                               class="btn-admin-outline text-decoration-none px-3 py-1 rounded-3">
+                                <i class="fas fa-eye me-1"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center py-5" style="color:var(--admin-muted)">No orders found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function applyDateFilter(date) {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (date) {
+                urlParams.set('date', date);
+            } else {
+                urlParams.delete('date');
+            }
+            window.location.search = urlParams.toString();
+        }
+
+        async function updateOrderStatusAjax(orderId, newStatus) {
+            let trackingData = {};
+
+            // Client-side Workflow Validation
+            const selectEl = event.target;
+            const currentStatus = selectEl.getAttribute('data-current-status');
+
+            if (newStatus === "Out for Delivery" && currentStatus !== "Shipped" && currentStatus !== "Out for Delivery") {
+                Swal.fire({
+                    title: 'Logistics Constraint',
+                    text: 'Heritage pieces must be officially "Shipped" before they can be marked as "Out for Delivery". This ensures all tracking parameters are recorded.',
+                    icon: 'warning',
+                    confirmButtonColor: '#6366f1'
+                });
+                selectEl.value = currentStatus; // Reset
+                return;
+            }
+
+            // If status is Shipped, ask for tracking info
+            if (newStatus === "Shipped") {
+                const { value: formValues } = await Swal.fire({
+                    title: `<span class="serif-font">Logistics Details</span>`,
+                    html:
+                        `<div class="mb-3 text-start">
+                            <label class="small text-white-50 mb-1 text-uppercase letter-spacing-1" style="font-size: 0.6rem;">Delivery Partner (Carrier)</label>
+                            <input id="swal-carrier" class="swal2-input m-0 w-100" placeholder="e.g. BlueDart, Delhivery" style="font-size: 0.8rem; background: #0f172a; color: #fff; border-color: rgba(255,255,255,0.1);">
+                        </div>` +
+                        `<div class="mb-3 text-start">
+                            <label class="small text-white-50 mb-1 text-uppercase letter-spacing-1" style="font-size: 0.6rem;">Tracking ID / AWB</label>
+                            <input id="swal-tracking" class="swal2-input m-0 w-100" placeholder="AWB Number" style="font-size: 0.8rem; background: #0f172a; color: #fff; border-color: rgba(255,255,255,0.1);">
+                        </div>` +
+                        `<div class="text-start">
+                            <label class="small text-white-50 mb-1 text-uppercase letter-spacing-1" style="font-size: 0.6rem;">Est. Delivery Arrival</label>
+                            <input id="swal-estdate" type="date" min="${new Date().toISOString().split('T')[0]}" class="swal2-input m-0 w-100" style="font-size: 0.8rem; background: #0f172a; color: #fff; border-color: rgba(255,255,255,0.1);">
+                        </div>`,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Update Status',
+                    confirmButtonColor: '#6366f1',
+                    background: '#1e293b',
+                    color: '#fff',
+                    preConfirm: () => {
+                        return {
+                            carrier: document.getElementById('swal-carrier').value,
+                            trackingNumber: document.getElementById('swal-tracking').value,
+                            estimatedDeliveryDate: document.getElementById('swal-estdate').value
+                        }
+                    }
+                });
+
+                if (formValues) {
+                    trackingData = formValues;
+                } else {
+                    // User cancelled, reset the dropdown to previous value (or just return)
+                    location.reload(); 
+                    return;
+                }
+            }
+
+            $.ajax({
+                url: '/Admin/Orders/UpdateStatusAjax',
+                type: 'POST',
+                data: { 
+                    id: orderId, 
+                    status: newStatus,
+                    carrier: trackingData.carrier,
+                    trackingNumber: trackingData.trackingNumber,
+                    estimatedDeliveryDate: trackingData.estimatedDeliveryDate
+                },
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire({
+                            title: 'Status Updated',
+                            text: res.message,
+                            icon: 'success',
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true
+                        });
+                        // Update local tracking state to allow further transitions without reload
+                        selectEl.setAttribute('data-current-status', newStatus);
+                    } else {
+                        Swal.fire('Error', res.message, 'error');
+                        location.reload();
+                    }
+                },
+                error: function () {
+                    Swal.fire('Error', 'Communication with the boutique registry failed.', 'error');
+                }
+            });
+        }
+
+        // Auto-refresh the registry if there are orders in transit
+        $(document).ready(function() {
+            const hasTransitOrders = $('select.status-select').filter(function() {
+                return $(this).val() === 'Out for Delivery';
+            }).length > 0;
+
+            if (hasTransitOrders) {
+                console.log("Boutique Registry: Monitoring active deliveries...");
+                setTimeout(() => {
+                    location.reload();
+                }, 30000); // Refresh every 30 seconds to catch the 1-minute auto-delivery
+            }
+        });
+    </script>
+}
+
+@if ((int)ViewBag.TotalPages > 1)
+{
+    <div class="d-flex gap-2 mt-4 justify-content-center">
+        @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i" asp-route-status="@ViewBag.FilterStatus"
+               class="btn-admin-outline text-decoration-none px-3 py-2 rounded-3 @(i==(int)ViewBag.CurrentPage?"active":"")">@i</a>
+        }
+    </div>
+}

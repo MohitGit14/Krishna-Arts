@@ -1,0 +1,124 @@
+@{
+    Layout = "_Layout";
+}
+
+@{ ViewData["Title"] = "Manage Products"; }
+@model List<krishna_arts.Models.Product>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="mb-1 fw-semibold">Products</h5>
+        <small style="color:var(--admin-muted)">Manage your boutique catalogue</small>
+    </div>
+    <a asp-area="Admin" asp-controller="Products" asp-action="Create" class="btn-admin-primary text-decoration-none px-4 py-2 rounded-3">
+        <i class="fas fa-plus me-2"></i>Add Product
+    </a>
+</div>
+
+<!-- Search -->
+<div class="admin-card mb-4">
+    <form method="get" class="d-flex gap-3">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Search products..." class="admin-form-control flex-grow-1">
+        <button type="submit" class="btn-admin-primary px-4 rounded-3">Search</button>
+    </form>
+</div>
+
+<div class="admin-table">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product Code</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Attributes</th>
+                    <th>Rating</th>
+                    <th>Price (Sale/MRP)</th>
+                    <th>Stock</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    var img = p.Images.FirstOrDefault(i => i.IsPrimary)?.ImageUrl ?? p.Images.FirstOrDefault()?.ImageUrl ?? "/images/SAPP01AB6314_11.jpg";
+                    <tr>
+                        <td>
+                            <img src="@img" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" alt="@p.Name">
+                        </td>
+                        <td>
+                            <span class="small text-admin-accent opacity-75 font-monospace">@(p.ProductCode ?? $"LEGACY-{p.Id}")</span>
+                        </td>
+                        <td>
+                            <div class="fw-medium">@p.Name</div>
+                        </td>
+                        <td><span style="color:var(--admin-muted)">@(p.Category?.Name ?? "-")</span></td>
+                        <td>
+                            <div class="small" style="color:rgba(255,255,255,0.5)">Fabric: <span class="text-white fw-bold">@(p.Fabric ?? "N/A")</span></div>
+                            <div class="small" style="color:rgba(255,255,255,0.5)">Color: <span class="text-white fw-bold">@(p.Color ?? "N/A")</span></div>
+                            <div class="small" style="color:rgba(255,255,255,0.5)">Occasion: <span class="text-white fw-bold">@(p.Occasion ?? "N/A")</span></div>
+                            <div class="small" style="color:rgba(255,255,255,0.5)">Craft: <span class="text-white fw-bold">@(p.Craft ?? "N/A")</span></div>
+                        </td>
+                        <td>
+                            <div class="text-warning small"><i class="fas fa-star me-1"></i>@p.Rating.ToString("F1")</div>
+                        </td>
+                        <td>
+                            <div style="color:#34d399" class="fw-bold">₹@p.Price.ToString("N0")</div>
+                            @if (p.OriginalPrice.HasValue)
+                            {
+                                <small class="text-decoration-line-through" style="color:rgba(255,255,255,0.4)">₹@p.OriginalPrice.Value.ToString("N0")</small>
+                            }
+                        </td>
+                        <td>
+                            @if (p.Stock < 5)
+                            {
+                                <span class="badge-cancelled">@p.Stock Low</span>
+                            }
+                            else
+                            {
+                                <span>@p.Stock</span>
+                            }
+                        </td>
+                        <td>
+                            @if (p.IsFeatured) { <i class="fas fa-star" style="color:#fbbf24"></i> }
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id"
+                                   class="btn-admin-outline text-decoration-none px-3 py-1 rounded-3">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form asp-area="Admin" asp-controller="Products" asp-action="Delete" asp-route-id="@p.Id" method="post"
+                                      onsubmit="return confirm('Delete this product?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-admin-outline px-3 py-1 rounded-3 border-0" style="color:#f87171">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="10" class="text-center py-5" style="color:var(--admin-muted)">
+                        No products found. <a asp-area="Admin" asp-controller="Products" asp-action="Create" style="color:#f472b6">Add your first product!</a>
+                    </td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if ((int)ViewBag.TotalPages > 1)
+{
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search"
+               class="btn-admin-outline text-decoration-none px-3 py-2 rounded-3 @(i == (int)ViewBag.CurrentPage ? "active" : "")">@i</a>
+        }
+    </div>
+}
